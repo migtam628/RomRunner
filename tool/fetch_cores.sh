@@ -22,9 +22,19 @@ BB="https://buildbot.libretro.com/nightly"
 CORES="${CORES:-fceumm gambatte mgba melondsds snes9x mednafen_vb genesis_plus_gx picodrive mednafen_pce_fast mednafen_ngp mednafen_wswan stella prosystem handy fbneo pcsx_rearmed}"
 FAILED=()
 
-for tool in curl unzip; do
-  command -v "$tool" >/dev/null || { echo "missing: $tool" >&2; exit 1; }
-done
+command -v curl >/dev/null || { echo "missing: curl" >&2; exit 1; }
+# Unpacker: unzip, or 7-Zip / Python where unzip isn't installed (newer
+# Windows runner images dropped unzip from Git Bash).
+if command -v unzip >/dev/null; then
+  extract() { unzip -o -q "$1" -d "$2"; }
+elif command -v 7z >/dev/null; then
+  extract() { 7z x -y -o"$2" "$1" >/dev/null; }
+elif command -v python3 >/dev/null || command -v python >/dev/null; then
+  PY=$(command -v python3 || command -v python)
+  extract() { "$PY" -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$1" "$2"; }
+else
+  echo "missing: unzip (or 7z or python)" >&2; exit 1
+fi
 
 # fetch <url> <file inside zip> <destination path>
 fetch() {
@@ -36,7 +46,7 @@ fetch() {
   local attempt ok=0
   for attempt in 1 2 3; do
     if curl -fsSL --connect-timeout 30 --retry 5 --retry-delay 3 --retry-all-errors -o "$tmp/core.zip" "$url" &&
-       unzip -o -q "$tmp/core.zip" -d "$tmp" && [ -f "$tmp/$inner" ]; then
+       extract "$tmp/core.zip" "$tmp" && [ -f "$tmp/$inner" ]; then
       ok=1
       break
     fi

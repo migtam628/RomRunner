@@ -226,6 +226,8 @@ static struct {
 
   // Input
   volatile uint32_t buttons[4];
+  // Analog sticks: [port][left/right][x/y], -0x7fff..0x7fff (+y = down).
+  volatile int32_t analog[4][2][2];
   // Touch/mouse (e.g. DS touchscreen), libretro coordinates -0x7fff..0x7fff.
   volatile int pointer_x, pointer_y, pointer_down;
 
@@ -517,6 +519,10 @@ static int16_t RETRO_CALLCONV input_state_cb(unsigned port, unsigned device, uns
     if (id == RETRO_DEVICE_ID_MOUSE_LEFT) return (int16_t)g.pointer_down;
     return 0;
   }
+  if (base == RETRO_DEVICE_ANALOG) {
+    if (index > RETRO_DEVICE_INDEX_ANALOG_RIGHT || id > RETRO_DEVICE_ID_ANALOG_Y) return 0;
+    return (int16_t)g.analog[port][index][id];
+  }
   if (base != RETRO_DEVICE_JOYPAD) return 0;
   uint32_t b = g.buttons[port];
   if (id == RETRO_DEVICE_ID_JOYPAD_MASK) return (int16_t)(b & 0xFFFF);
@@ -807,6 +813,7 @@ int rr_load_game(const char* rom_path) {
     }
   }
   memset((void*)g.buttons, 0, sizeof g.buttons);
+  memset((void*)g.analog, 0, sizeof g.analog);
   return 0;
 }
 
@@ -867,6 +874,14 @@ void rr_set_button(int port, int id, int pressed) {
 void rr_set_buttons(int port, uint32_t mask) {
   if (port < 0 || port > 3) return;
   g.buttons[port] = mask & 0xFFFF;
+}
+
+static int32_t clamp_axis(int32_t v) { return v < -0x7fff ? -0x7fff : v > 0x7fff ? 0x7fff : v; }
+
+void rr_set_analog(int port, int stick, int32_t x, int32_t y) {
+  if (port < 0 || port > 3 || stick < 0 || stick > 1) return;
+  g.analog[port][stick][0] = clamp_axis(x);
+  g.analog[port][stick][1] = clamp_axis(y);
 }
 
 void rr_set_pointer(int32_t x, int32_t y, int pressed) {

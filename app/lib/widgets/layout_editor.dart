@@ -190,8 +190,8 @@ class _LayoutEditorBarState extends State<LayoutEditorBar> {
                       ),
                     ),
                     IconButton(
-                      tooltip: _l.hiddenOf(id) ? 'Show' : 'Hide',
-                      icon: Icon(_l.hiddenOf(id) ? Icons.visibility_off_rounded : Icons.visibility_rounded),
+                      tooltip: _l.hiddenOf(id, widget.console) ? 'Show' : 'Hide',
+                      icon: Icon(_l.hiddenOf(id, widget.console) ? Icons.visibility_off_rounded : Icons.visibility_rounded),
                       onPressed: () {
                         final p = _l.items[id];
                         if (p != null) p.hidden = !p.hidden;

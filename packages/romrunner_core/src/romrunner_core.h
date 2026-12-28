@@ -49,6 +49,10 @@ RR_EXPORT void rr_set_button(int port, int id, int pressed);
 // Set all 16 buttons of a port at once as a bitmask (bit n = button n).
 RR_EXPORT void rr_set_buttons(int port, uint32_t mask);
 
+// Analog stick for a port: stick 0 = left, 1 = right; x and y in
+// -32767..32767 (+y = down), as libretro's RETRO_DEVICE_ANALOG.
+RR_EXPORT void rr_set_analog(int port, int stick, int32_t x, int32_t y);
+
 // Touchscreen / pointer for port 0, in libretro coordinates: -32767..32767
 // across the whole frame (top-left = -32767,-32767). Used by DS games.
 RR_EXPORT void rr_set_pointer(int32_t x, int32_t y, int pressed);

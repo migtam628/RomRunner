@@ -17,6 +17,7 @@ class TouchController extends StatefulWidget {
     required this.layout,
     required this.screenRect,
     required this.onChanged,
+    this.onAnalog,
     this.onMenu,
     this.onFastForward,
     this.fastForward = false,
@@ -30,6 +31,9 @@ class TouchController extends StatefulWidget {
   final ControlLayout layout;
   final Rect screenRect;
   final ValueChanged<int> onChanged;
+
+  /// The on-screen stick, -1..1 on each axis (+y down); zero when let go.
+  final ValueChanged<Offset>? onAnalog;
   final VoidCallback? onMenu;
   final VoidCallback? onFastForward;
   final bool fastForward;
@@ -48,6 +52,10 @@ class _TouchControllerState extends State<TouchController> {
   final Set<int> _consumed = {}; // pointers that hit an icon button
   int _mask = 0;
   Size _area = Size.zero;
+
+  // The analog stick follows the pointer that touched it first.
+  int? _stickPointer;
+  Offset _stick = Offset.zero;
 
   // Edit-mode pinch.
   double? _pinchStart;
@@ -68,11 +76,36 @@ class _TouchControllerState extends State<TouchController> {
 
   // ---- play mode ----
 
+  ControlSpec? get _stickSpec => _specs.where((s) => s.kind == ControlKind.stick).firstOrNull;
+
+  /// Radius the knob travels to reach full deflection.
+  double _stickTravel(ControlSpec s) => _l.unit(_area) * _l.scaleOf(s.id) * 1.05;
+
+  bool _onStick(Offset pos) {
+    final s = _stickSpec;
+    if (s == null || _l.hiddenOf(s.id, widget.console)) return false;
+    final c = _l.centerOf(s, widget.console, _area);
+    return (pos - c).distance < _l.unit(_area) * _l.scaleOf(s.id) * 1.45 * 1.25;
+  }
+
+  void _setStick(Offset? pos) {
+    final s = _stickSpec;
+    var v = Offset.zero;
+    if (pos != null && s != null) {
+      final d = (pos - _l.centerOf(s, widget.console, _area)) / _stickTravel(s);
+      v = d.distance > 1 ? d / d.distance : d;
+      if (v.distance < 0.12) v = Offset.zero; // small dead zone around the centre
+    }
+    if (v == _stick) return;
+    setState(() => _stick = v);
+    widget.onAnalog?.call(v);
+  }
+
   int _maskFor(Offset pos) {
     var mask = 0;
     final u = _l.unit(_area);
     for (final s in _specs) {
-      if (s.kind == ControlKind.icon || _l.hiddenOf(s.id)) continue;
+      if (s.kind == ControlKind.icon || s.kind == ControlKind.stick || _l.hiddenOf(s.id, widget.console)) continue;
       final c = _l.centerOf(s, widget.console, _area);
       final k = u * _l.scaleOf(s.id);
       if (s.kind == ControlKind.dpad) {
@@ -99,7 +132,7 @@ class _TouchControllerState extends State<TouchController> {
 
   ControlSpec? _iconAt(Offset pos) {
     for (final s in _specs) {
-      if (s.kind != ControlKind.icon || _l.hiddenOf(s.id)) continue;
+      if (s.kind != ControlKind.icon || _l.hiddenOf(s.id, widget.console)) continue;
       if (_l.boundsOf(s, widget.console, _area).inflate(10).contains(pos)) return s;
     }
     return null;
@@ -108,7 +141,7 @@ class _TouchControllerState extends State<TouchController> {
   void _update() {
     var mask = 0;
     for (final e in _pointers.entries) {
-      if (!_consumed.contains(e.key)) mask |= _maskFor(e.value);
+      if (!_consumed.contains(e.key) && e.key != _stickPointer) mask |= _maskFor(e.value);
     }
     if (mask != _mask) {
       if (mask & ~_mask != 0 && _l.haptics) HapticFeedback.selectionClick();
@@ -120,6 +153,8 @@ class _TouchControllerState extends State<TouchController> {
   void _release() {
     _pointers.clear();
     _consumed.clear();
+    _stickPointer = null;
+    _setStick(null);
     if (_mask != 0) {
       _mask = 0;
       widget.onChanged(0);
@@ -129,6 +164,12 @@ class _TouchControllerState extends State<TouchController> {
   void _down(PointerDownEvent e) {
     if (widget.editing) return _editDown(e);
     _pointers[e.pointer] = e.localPosition;
+    if (_stickPointer == null && _onStick(e.localPosition)) {
+      _stickPointer = e.pointer;
+      if (_l.haptics) HapticFeedback.selectionClick();
+      _setStick(e.localPosition);
+      return;
+    }
     final icon = _iconAt(e.localPosition);
     if (icon != null) {
       _consumed.add(e.pointer);
@@ -141,12 +182,18 @@ class _TouchControllerState extends State<TouchController> {
   void _move(PointerMoveEvent e) {
     if (widget.editing) return _editMove(e);
     _pointers[e.pointer] = e.localPosition;
+    if (e.pointer == _stickPointer) return _setStick(e.localPosition);
     _update();
   }
 
   void _up(PointerEvent e) {
     _pointers.remove(e.pointer);
     _consumed.remove(e.pointer);
+    if (e.pointer == _stickPointer) {
+      _stickPointer = null;
+      _setStick(null);
+      return;
+    }
     if (widget.editing) {
       _pinchStart = null;
       return;
@@ -232,6 +279,7 @@ class _TouchControllerState extends State<TouchController> {
             layout: _l,
             specs: _specs,
             mask: _mask,
+            stick: _stick,
             fastForward: widget.fastForward,
             editing: widget.editing,
             selected: widget.selected,
@@ -264,6 +312,7 @@ class PadPainter extends CustomPainter {
     required this.layout,
     required this.specs,
     required this.mask,
+    this.stick = Offset.zero,
     required this.fastForward,
     required this.editing,
     required this.selected,
@@ -275,6 +324,7 @@ class PadPainter extends CustomPainter {
   final ControlLayout layout;
   final List<ControlSpec> specs;
   final int mask;
+  final Offset stick;
   final bool fastForward;
   final bool editing;
   final String? selected;
@@ -293,7 +343,7 @@ class PadPainter extends CustomPainter {
     if (editing) _paintGuides(canvas, size);
     final u = layout.unit(size);
     for (final s in specs) {
-      final hidden = layout.hiddenOf(s.id);
+      final hidden = layout.hiddenOf(s.id, console);
       if (hidden && !editing) continue;
       final c = layout.centerOf(s, console, size);
       final k = u * layout.scaleOf(s.id);
@@ -301,6 +351,8 @@ class PadPainter extends CustomPainter {
       switch (s.kind) {
         case ControlKind.dpad:
           _paintDpad(canvas, c, k);
+        case ControlKind.stick:
+          _paintStick(canvas, c, k);
         case ControlKind.face:
           _paintRound(canvas, c, k * 0.52, s, mask & s.mask != 0);
         case ControlKind.shoulder:
@@ -469,6 +521,29 @@ class PadPainter extends CustomPainter {
     tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
   }
 
+  /// A round well with a knob that follows the thumb.
+  void _paintStick(Canvas canvas, Offset c, double k) {
+    final well = k * 1.45;
+    final wellRect = Rect.fromCircle(center: c, radius: well);
+    canvas.drawCircle(c, well * 1.04, Paint()..color = Colors.black.withValues(alpha: 0.22 * _op));
+    canvas.drawCircle(c, well, _body(wellRect, pressed: false));
+    canvas.drawCircle(c, well, _rim);
+    // Notches at the eight gates of the N64 stick.
+    final notch = Paint()..color = Colors.white.withValues(alpha: 0.18 * _op);
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4;
+      canvas.drawCircle(c + Offset(math.cos(a), math.sin(a)) * well * 0.86, well * 0.035, notch);
+    }
+    final active = stick != Offset.zero;
+    final knobC = c + stick * (k * 1.05);
+    final knobR = k * 0.62;
+    final knobRect = Rect.fromCircle(center: knobC, radius: knobR);
+    _shadow(canvas, Path()..addOval(knobRect), 8);
+    canvas.drawCircle(knobC, knobR, _body(knobRect, pressed: active, tint: console.color));
+    canvas.drawCircle(knobC, knobR, _rim);
+    canvas.drawCircle(knobC, knobR * 0.55, Paint()..color = Colors.black.withValues(alpha: 0.18 * _op));
+  }
+
   void _paintDpad(Canvas canvas, Offset c, double k) {
     final arm = k * 1.35;
     final w = arm * 0.66;
@@ -522,6 +597,7 @@ class PadPainter extends CustomPainter {
       revision != null ||
       old.revision != null ||
       old.mask != mask ||
+      old.stick != stick ||
       old.fastForward != fastForward ||
       old.layout != layout ||
       old.selected != selected ||

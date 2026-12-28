@@ -12,6 +12,8 @@ import android.os.Build
 import android.os.Environment
 import android.provider.OpenableColumns
 import android.provider.Settings
+import android.view.InputDevice
+import android.view.MotionEvent
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -28,13 +30,19 @@ import io.flutter.plugin.common.MethodChannel
  * emulator gets a one-time read grant for that one file.
  *
  * "romrunner/storage" asks for the access needed to scan game folders.
+ *
+ * "romrunner/gamepad" sends analog stick positions to Dart: Flutter only
+ * delivers gamepad buttons as key events, not the sticks.
  */
 class MainActivity : FlutterActivity() {
     private var pendingPick: MethodChannel.Result? = null
     private var pendingAccess: MethodChannel.Result? = null
+    private var gamepad: MethodChannel? = null
+    private val lastAxes = FloatArray(4)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        gamepad = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, GAMEPAD_CHANNEL)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ICON_CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "setIcon" -> {
@@ -309,7 +317,26 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /** Left stick (X/Y) and right stick (Z/RZ) of a gamepad, as -1..1. */
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        val joystick = event.isFromSource(InputDevice.SOURCE_JOYSTICK) && event.action == MotionEvent.ACTION_MOVE
+        if (joystick) {
+            val axes = floatArrayOf(
+                event.getAxisValue(MotionEvent.AXIS_X),
+                event.getAxisValue(MotionEvent.AXIS_Y),
+                event.getAxisValue(MotionEvent.AXIS_Z),
+                event.getAxisValue(MotionEvent.AXIS_RZ),
+            )
+            if (axes.indices.any { kotlin.math.abs(axes[it] - lastAxes[it]) > 0.01f }) {
+                axes.copyInto(lastAxes)
+                gamepad?.invokeMethod("axes", axes.map { it.toDouble() })
+            }
+        }
+        return super.dispatchGenericMotionEvent(event) || joystick
+    }
+
     companion object {
+        private const val GAMEPAD_CHANNEL = "romrunner/gamepad"
         private const val ICON_CHANNEL = "romrunner/icon"
         private const val CHANNEL = "romrunner/external"
         private const val STORAGE_CHANNEL = "romrunner/storage"

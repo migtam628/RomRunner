@@ -7,7 +7,7 @@ import 'dart:ui';
 
 import 'console.dart';
 
-enum ControlKind { dpad, face, shoulder, small, icon }
+enum ControlKind { dpad, stick, face, shoulder, small, icon }
 
 /// What a touch control is: its id in a layout, how it's drawn and which
 /// RetroPad buttons it presses (icons trigger actions instead).
@@ -25,11 +25,16 @@ class ControlSpec {
 const menuId = 'menu';
 const fastForwardId = 'ff';
 const screenId = 'screen';
+const stickId = 'stick';
+
+/// Systems whose controller had an analog stick, which the touch pad draws.
+bool hasStick(Console c) => c == Console.n64;
 
 final _dpadMask = Pad.up.bit | Pad.down.bit | Pad.left.bit | Pad.right.bit;
 
 List<ControlSpec> controlSpecs(Console c) => [
       ControlSpec('dpad', ControlKind.dpad, '', _dpadMask, 'D-pad'),
+      if (hasStick(c)) const ControlSpec(stickId, ControlKind.stick, '', 0, 'Analog stick'),
       for (final b in c.face) ControlSpec('face_${b.pad.name}', ControlKind.face, b.label, b.pad.bit, '${b.label} button'),
       for (final b in c.shoulders)
         ControlSpec('sh_${b.pad.name}', ControlKind.shoulder, b.label, b.pad.bit, '${b.label} button'),
@@ -47,6 +52,7 @@ double baseUnit(Size area) => math.min(area.shortestSide / 7.5, 72.0);
 /// Half-extent of a control, in multiples of the unit.
 Size controlExtent(ControlKind k) => switch (k) {
       ControlKind.dpad => const Size(1.45, 1.45),
+      ControlKind.stick => const Size(1.45, 1.45),
       ControlKind.face => const Size(0.52, 0.52),
       ControlKind.shoulder => const Size(0.8, 0.31),
       ControlKind.small => const Size(0.56, 0.2),
@@ -60,6 +66,9 @@ Offset defaultCenter(ControlSpec s, Console c, Size area, double unit) {
   final bottom = portrait ? h - u * 2.25 : h - u * 1.95;
   switch (s.kind) {
     case ControlKind.dpad:
+      // With a stick, the D-pad (hidden until the player shows it) sits above it.
+      return Offset(u * 1.95, hasStick(c) ? bottom - u * 3.3 : bottom);
+    case ControlKind.stick:
       return Offset(u * 1.95, bottom);
     case ControlKind.face:
       final face = c.face;
@@ -177,12 +186,14 @@ class ControlLayout {
   }
 
   double scaleOf(String id) => items[id]?.scale ?? 1;
-  bool hiddenOf(String id) => items[id]?.hidden ?? false;
+  /// Whether [id] is hidden. On systems with an analog stick the D-pad
+  /// starts hidden (the stick does its job); the editor can show it.
+  bool hiddenOf(String id, [Console? c]) => items[id]?.hidden ?? (id == 'dpad' && c != null && hasStick(c));
 
   /// Make [id] customised (so it can be moved/resized), keeping its place.
   ControlPos pin(ControlSpec s, Console c, Size area) => items[s.id] ??= () {
         final o = defaultCenter(s, c, area, unit(area));
-        return ControlPos(o.dx / area.width, o.dy / area.height);
+        return ControlPos(o.dx / area.width, o.dy / area.height, hidden: hiddenOf(s.id, c));
       }();
 
   /// The rectangle a control occupies (for drawing and hit tests).

@@ -75,6 +75,8 @@ final _setAudioEnabled = _lib.lookupFunction<_VoidIntC, _VoidInt>('rr_set_audio_
 final _reset = _lib.lookupFunction<_VoidVoidC, _VoidVoid>('rr_reset');
 final _setButton = _lib.lookupFunction<Void Function(Int32, Int32, Int32), void Function(int, int, int)>('rr_set_button');
 final _setButtons = _lib.lookupFunction<Void Function(Int32, Uint32), void Function(int, int)>('rr_set_buttons');
+final _setAnalog = _lib.lookupFunction<Void Function(Int32, Int32, Int32, Int32), void Function(int, int, int, int)>(
+    'rr_set_analog');
 final _setPointer =
     _lib.lookupFunction<Void Function(Int32, Int32, Int32), void Function(int, int, int)>('rr_set_pointer');
 final _copyFrame = _lib.lookupFunction<
@@ -145,6 +147,11 @@ class RomRunnerCore {
   void setButton(RetroButton b, bool pressed, {int port = 0}) =>
       _setButton(port, b.id, pressed ? 1 : 0);
   void setButtons(int mask, {int port = 0}) => _setButtons(port, mask);
+
+  /// Analog stick position, -1..1 on each axis (+y = down). [stick] 0 is the
+  /// left stick, 1 the right.
+  void setAnalog(double x, double y, {int stick = 0, int port = 0}) =>
+      _setAnalog(port, stick, (x.clamp(-1.0, 1.0) * 0x7fff).round(), (y.clamp(-1.0, 1.0) * 0x7fff).round());
 
   /// Touch/mouse position as fractions of the frame (0..1), e.g. for the
   /// DS touchscreen. [down] false releases it.

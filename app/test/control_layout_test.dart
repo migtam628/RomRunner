@@ -12,7 +12,8 @@ void main() {
     for (final c in [...Console.builtIn, Console.n64]) {
       for (final area in [phonePortrait, phoneLandscape]) {
         final l = ControlLayout();
-        final specs = controlSpecs(c);
+        // Controls hidden by default (the D-pad next to a stick) aren't drawn.
+        final specs = controlSpecs(c).where((s) => !l.hiddenOf(s.id, c));
         final rects = {for (final s in specs) s.id: l.boundsOf(s, c, area)};
         for (final MapEntry(key: id, value: r) in rects.entries) {
           expect((Offset.zero & area).inflate(2).contains(r.topLeft) && (Offset.zero & area).inflate(2).contains(r.bottomRight),
@@ -27,6 +28,20 @@ void main() {
         }
       }
     }
+  });
+
+  test('N64 gets an analog stick, with the D-pad hidden until shown', () {
+    final l = ControlLayout();
+    final ids = controlSpecs(Console.n64).map((s) => s.id);
+    expect(ids, contains(stickId));
+    expect(controlSpecs(Console.snes).map((s) => s.id), isNot(contains(stickId)));
+    expect(l.hiddenOf('dpad', Console.n64), isTrue);
+    expect(l.hiddenOf(stickId, Console.n64), isFalse);
+    expect(l.hiddenOf('dpad', Console.snes), isFalse);
+    // Showing the D-pad in the editor sticks.
+    final dpad = controlSpecs(Console.n64).firstWhere((s) => s.id == 'dpad');
+    l.pin(dpad, Console.n64, phonePortrait).hidden = false;
+    expect(ControlLayout.fromJson(l.toJson()).hiddenOf('dpad', Console.n64), isFalse);
   });
 
   test('screen: fits width at the top in portrait, centred in landscape', () {

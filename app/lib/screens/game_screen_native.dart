@@ -60,6 +60,11 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
   bool _editing = false;
   String? _selected;
 
+  // Analog sticks: the on-screen one, and a gamepad's (Android).
+  static const _gamepad = MethodChannel('romrunner/gamepad');
+  Offset _touchStick = Offset.zero;
+  Offset _padLeft = Offset.zero, _padRight = Offset.zero;
+
   Console get _console => widget.game.console;
 
   /// The AI help conversation for this play session (kept between opens).
@@ -75,6 +80,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
     // with a swipe from the edge.
     if (Platform.isAndroid || Platform.isIOS) SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _loadLayouts();
+    if (Platform.isAndroid) _gamepad.setMethodCallHandler(_onGamepad);
     AiSettings.load().then((s) {
       if (mounted) setState(() => _showHelpButton = s.showButton);
     });
@@ -173,6 +179,26 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
   }
 
   void _pushInput() => _core.setButtons(_keyMask | _touchMask);
+
+  static Offset _deadZone(double x, double y) {
+    final o = Offset(x, y);
+    return o.distance < 0.15 ? Offset.zero : o;
+  }
+
+  Future<void> _onGamepad(MethodCall call) async {
+    if (call.method != 'axes' || !_running) return;
+    final a = (call.arguments as List).cast<num>().map((v) => v.toDouble()).toList();
+    _padLeft = _deadZone(a[0], a[1]);
+    _padRight = _deadZone(a[2], a[3]);
+    _pushSticks();
+  }
+
+  /// A gamepad stick that's being moved wins over the on-screen one.
+  void _pushSticks() {
+    final left = _padLeft != Offset.zero ? _padLeft : _touchStick;
+    _core.setAnalog(left.dx, left.dy);
+    _core.setAnalog(_padRight.dx, _padRight.dy, stick: 1);
+  }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (_editing) return KeyEventResult.handled;
@@ -338,6 +364,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    if (Platform.isAndroid) _gamepad.setMethodCallHandler(null);
     _shutdown();
     if (Platform.isAndroid || Platform.isIOS) SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     _image?.dispose();
@@ -387,7 +414,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                                 onPressed: _openHelp,
                               ),
                             ),
-                          if (!_touchVisible || _layout(MediaQuery.sizeOf(context)).hiddenOf(menuId))
+                          if (!_touchVisible || _layout(MediaQuery.sizeOf(context)).hiddenOf(menuId, _console))
                             Padding(
                               padding: const EdgeInsets.only(left: 8),
                               child: IconButton.filledTonal(
@@ -491,6 +518,10 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
               onChanged: (mask) {
                 _touchMask = mask;
                 _pushInput();
+              },
+              onAnalog: (o) {
+                _touchStick = o;
+                _pushSticks();
               },
               onMenu: _openMenu,
               onFastForward: () => _setFastForward(!_fastForward),

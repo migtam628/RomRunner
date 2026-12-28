@@ -1,8 +1,49 @@
-# RomRunner
+<p align="center">
+  <img src="docs/assets/img/banner.svg" alt="RomRunner: one library for your games, on every screen you own" width="100%">
+</p>
 
-[![CI](https://github.com/migtam628/RomRunner/actions/workflows/ci.yml/badge.svg)](https://github.com/migtam628/RomRunner/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://github.com/migtam628/RomRunner/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/migtam628/RomRunner?label=download&color=7C5CFF"></a>
+  <a href="https://github.com/migtam628/RomRunner/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/migtam628/RomRunner/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Android%20%C2%B7%20Fire%20TV%20%C2%B7%20iOS%20%C2%B7%20macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20Web-2E3142">
+</p>
+
+<p align="center">
+  <b><a href="https://github.com/migtam628/RomRunner/releases/latest">Download</a></b> ·
+  <b><a href="https://migtam628.github.io/RomRunner/">Website</a></b> ·
+  <a href="#systems">Systems</a> ·
+  <a href="#playing">Playing</a> ·
+  <a href="#ai-help">AI help</a> ·
+  <a href="#how-it-works">How it works</a>
+</p>
 
 Play your own games on **Android, Fire TV, iOS, macOS, Windows, Linux and the web** from one library. RomRunner plays 17 systems itself through [libretro](https://www.libretro.com/) cores. For 11 more (PS2, PS3, Switch, GameCube/Wii, Xbox and others), it opens games in a dedicated emulator, and on desktop and Android it can download that emulator for you.
+
+<p align="center">
+  <img src="docs/assets/img/hero.png" alt="The RomRunner library on desktop, and a game with touch controls on a phone" width="900">
+</p>
+
+## Highlights
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/img/phone-play.png" alt="A game with on-screen touch controls" width="240"><br><b>Touch controls for each system</b><br><sub>D-pad, face and shoulder buttons laid out per console, with haptics. They hide when a controller is used.</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/img/phone-pause.png" alt="The pause menu with save-state slots" width="240"><br><b>Pause menu and save states</b><br><sub>Four slots that show when each was saved, fast-forward, reset and quit. Opens with Esc, Guide or the TV Back button.</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/img/phone-editor.png" alt="Editing the touch layout" width="240"><br><b>Make the layout yours</b><br><sub>Drag and pinch any button or the game screen. Saved per system, separately for portrait and landscape.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/img/phone-help.png" alt="AI help answering where to go next" width="240"><br><b>AI help when you're stuck</b><br><sub>The AI sees the paused screen and answers in short steps, checking guides on the web.</sub></td>
+    <td align="center"><img src="docs/assets/img/phone-aisetup.png" alt="Picking an AI provider" width="240"><br><b>Your choice of AI</b><br><sub>Claude, ChatGPT, Gemini, Grok, Kimi, DeepSeek, OpenRouter, or a local model through Ollama.</sub></td>
+    <td align="center"><img src="docs/assets/img/phone-ai.png" alt="AI help settings" width="240"><br><b>Your keys, on your device</b><br><sub>Each provider keeps its own key and model. Point it at your own proxy or local server instead.</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/assets/img/landscape.png" alt="A game in landscape with the controls at the sides" width="720"><br>
+  <sub>Landscape puts the controls at the sides of the picture. Fire TV and desktop use a remote, gamepad or keyboard instead.</sub>
+</p>
+
+<sub>Screenshots show RomRunner's real interface with original stand-in game art (no commercial games). `app/tool/screenshots/` rebuilds them.</sub>
 
 ---
 
@@ -80,6 +121,11 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
 
 ---
 
+<p align="center">
+  <img src="docs/assets/img/desktop-library.png" alt="The library on desktop, filtered by system" width="62%">
+  <img src="docs/assets/img/desktop-settings.png" alt="Settings: cover art, app icon and game folders" width="34%">
+</p>
+
 ## Adding games
 
 - **Add ROMs** copies files into RomRunner's library. `.zip` files are unpacked. A lone `.bin` asks which system it belongs to, and a `.cue` sheet keeps its `.bin` tracks together.
@@ -102,7 +148,7 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
 ## Playing
 
 - **Pause menu:** Esc, the gamepad Guide button, the TV Back button, or the ⏸ button. It has 4 save-state slots, fast-forward (4×), reset and quit. On web, EmulatorJS has its own menu and save states, and in-game saves stay in the browser.
-- **AI help when you're stuck:** tap ✨ (top right), press F2, or pick **Ask for help (AI)** in the pause menu. The game pauses, and Claude sees the screen, the game's title and system, and your question ("Where do I go next?", "How do I beat this boss?"). It checks walkthroughs on the web and answers in short steps with links to its sources. Follow-up questions keep the conversation for that play session. It needs your own Anthropic API key (**Settings → AI help**, or paste it the first time you open help; create one at [console.anthropic.com](https://console.anthropic.com/settings/keys)). The key stays on the device; each question costs a fraction of a cent to a few cents depending on the model. **Custom endpoint** points it at your own proxy instead, so no key has to be on the device. Native apps only (the browser player doesn't expose its screen).
+- **AI help when you're stuck:** tap ✨, press F2, or pick **Ask for help (AI)** in the pause menu. See [AI help](#ai-help) below.
 - **Updates:** RomRunner checks GitHub for a new release when the library opens (at most twice a day; turn it off in **Settings → Updates**). On Android, **Update** downloads the APK for your device's CPU (the small armv7 one on 32-bit Fire TV sticks) and opens Android's installer, which updates in place: games, saves and settings stay. The first time, Android asks you to allow RomRunner to install apps. On desktop and iOS it downloads the new build for you to unzip or sideload. **Skip this version** stops the reminder until the next release.
 - **Battery saves** (`.srm`) are written about every 10 seconds and when you quit.
 - **Touch controls** appear on phones and tablets, with a layout per system. They hide once a controller or keyboard is used; the pause menu brings them back. The game runs full screen; swipe from the edge for the system bars.
@@ -125,6 +171,34 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
 | Pause menu | Esc | Guide | Back |
 | Fast-forward | Tab | – | Fast-forward |
 | AI help | F2 | – | pause menu |
+
+---
+
+## AI help
+
+<p align="center"><img src="docs/assets/img/ai-help.svg" alt="How AI help works: the game pauses, you ask, the AI you picked answers in short steps" width="100%"></p>
+
+The game pauses, and the AI sees the screen, the game's title and system, and your question ("Where do I go next?", "How do I beat this boss?"). It answers in short numbered steps, names buttons as on the original controller, and doesn't spoil more than you asked. Follow-up questions keep the conversation for that play session. Native apps only (the browser player doesn't expose its screen).
+
+Pick the AI in **Settings → AI help**, or the first time you open help:
+
+| Provider | Key from | Sees the screen | Web search + sources |
+|---|---|:-:|:-:|
+| **Claude** (Anthropic) | [console.anthropic.com](https://console.anthropic.com/settings/keys) | ✓ | ✓ |
+| **ChatGPT** (OpenAI) | [platform.openai.com](https://platform.openai.com/api-keys) | ✓ | – |
+| **Gemini** (Google) | [aistudio.google.com](https://aistudio.google.com/apikey) | ✓ | – |
+| **Grok** (xAI) | [console.x.ai](https://console.x.ai) | ✓ | – |
+| **Kimi** (Moonshot AI) | [platform.moonshot.ai](https://platform.moonshot.ai/console/api-keys) | ✓ | – |
+| **DeepSeek** | [platform.deepseek.com](https://platform.deepseek.com/api_keys) | text only | – |
+| **OpenRouter** (hundreds of models, one key) | [openrouter.ai](https://openrouter.ai/keys) | ✓ ¹ | ✓ |
+| **Ollama** (local, free) | no key: runs on your computer | ✓ ¹ | – |
+| **Other** | any OpenAI-compatible server (LM Studio, vLLM, LiteLLM…) | ✓ ¹ | – |
+
+¹ With a vision model, e.g. `qwen3-vl` on Ollama.
+
+- **Models:** each provider has suggested models; you can also type any model id, or **Load the list** of every model your key can use.
+- **Keys stay on the device**, one per provider, so switching back and forth keeps them. Each question costs a fraction of a cent to a few cents depending on the model; local models are free.
+- **Custom endpoint / Server address** sends requests to your own proxy instead, so no key has to be on the device. For Ollama on a phone or TV, use your computer's address (e.g. `http://192.168.1.20:11434`) and start Ollama with `OLLAMA_HOST=0.0.0.0`.
 
 ---
 
@@ -218,17 +292,7 @@ Without a signing key in the repo secrets, each release APK is signed with a thr
 
 ## How it works
 
-```
- Flutter UI (app/lib)                one codebase, all 7 targets
-   ├─ library, folders, settings, pause menu, touch pad, TV focus
-   ├─ native targets ──► romrunner_core (C, FFI plugin)
-   │                       ├─ dlopen()s a libretro core
-   │                       ├─ emulation thread, audio-paced (miniaudio)
-   │                       ├─ converts frames to RGBA; Dart paints them each vsync
-   │                       └─ input bitmask, save states, battery saves
-   ├─ web target ─────► EmulatorJS iframe (the same libretro cores, built to WASM)
-   └─ Switch ─────────► launches the user's installed emulator (process / Android intent)
-```
+<p align="center"><img src="docs/assets/img/architecture.svg" alt="Architecture: the Flutter app talks to the C libretro host over FFI, which runs libretro and in-house cores; the web build uses EmulatorJS; other systems open in dedicated emulators" width="100%"></p>
 
 The emulation loop and audio run natively, so a slow UI frame never stutters the game.
 
@@ -241,7 +305,7 @@ app/                    Flutter app, with runners for all 7 platforms
   lib/services/         library (native/web), game folders, disc sniffing, core download,
                         external emulator catalog + launcher, emulator download sources + installer
   lib/screens/          library, settings, game screen (native and web)
-  lib/widgets/          touch controller, pause menu
+  lib/widgets/          touch controller, pause menu, layout editor, AI help sheet and settings
   lib/input/            keyboard / gamepad / TV-remote bindings
   android/…/MainActivity.kt   emulator intents, APK install, storage access, file provider
   tool/check_downloads.dart   resolves every emulator download (run by CI)
@@ -253,6 +317,8 @@ tool/fetch_cores.sh     downloads prebuilt cores from the libretro buildbot, per
 tool/build_n64.sh       builds RomRunner's own N64 core and puts it where the app looks
 tool/test_bridge.sh     builds the bridge headless and runs a ROM through a core
 tool/android_signing.sh creates the Android release key and stores it in repo secrets
+docs/                   the website (GitHub Pages) and the README's images
+app/tool/screenshots/   rebuilds the screenshots: harness scenes, original stand-in art, device frames
 ```
 
 ### Building locally (optional)

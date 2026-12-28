@@ -17,3 +17,6 @@ app/ios/cores/*.dylib
 *.ppm
 build-n64/
 cores/ps1/build/
+
+# Written by the Pages workflow at deploy time
+docs/release.json

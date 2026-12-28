@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14112A"/><stop offset="1" stop-color="#0F1015"/></linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.35" r="0.6"><stop offset="0" stop-color="#7C5CFF" stop-opacity="0.45"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#F472B6" stop-opacity="0.25"/><stop offset="1" stop-color="#F472B6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B794F6"/><stop offset="1" stop-color="#F472B6"/></linearGradient>
+    <pattern id="px" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#FFFFFF" opacity="0.05"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bgb)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#px)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#glow)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#glow2)"/>
+  <g transform="translate(70 80)">
+    <rect width="200" height="200" rx="45" fill="url(#ic)"/>
+    <path transform="scale(0.1953)" d="M300 200 H560 Q760 200 760 400 Q760 540 650 580 L790 820 H620 L500 600 H450 V820 H300 Z" fill="#FFFFFF"/>
+    <path transform="scale(0.1953)" d="M480 310 L630 400 L480 490 Z" fill="#D06BD9" stroke="#D06BD9" stroke-width="26" stroke-linejoin="round"/>
+  </g>
+  <text x="320" y="160" font-size="84" font-weight="800" fill="#FFFFFF" letter-spacing="-2">RomRunner</text>
+  <text x="324" y="210" font-size="27" fill="#C9C3E6">One library for your games, on every screen you own.</text>
+  <g font-size="17" font-weight="600" fill="#FFFFFF">
+    <g transform="translate(324 245)">
+      <rect width="104" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="52" y="24" text-anchor="middle">Android</text>
+      <rect x="114" width="92" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="160" y="24" text-anchor="middle">Fire TV</text>
+      <rect x="216" width="64" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="248" y="24" text-anchor="middle">iOS</text>
+      <rect x="290" width="92" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="336" y="24" text-anchor="middle">macOS</text>
+      <rect x="392" width="104" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="444" y="24" text-anchor="middle">Windows</text>
+      <rect x="506" width="78" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="545" y="24" text-anchor="middle">Linux</text>
+      <rect x="594" width="72" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="630" y="24" text-anchor="middle">Web</text>
+    </g>
+  </g>
+  <g transform="translate(324 304)" font-size="15" fill="#9E98BD">
+    <text>28 systems · touch controls · gamepads · save states · AI game help</text>
+  </g>
+</svg>

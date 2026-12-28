@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8F88B8"/></marker>
+    <linearGradient id="ui" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#5A3FE0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="640" rx="24" fill="#0F1015"/>
+  <text x="40" y="52" font-size="24" font-weight="700" fill="#FFFFFF">How RomRunner works</text>
+  <text x="40" y="80" font-size="15" fill="#9E98BD">One Flutter app on seven platforms; the emulation runs natively, so a slow UI frame never stutters the game.</text>
+
+  <!-- Flutter app -->
+  <rect x="40" y="110" width="1120" height="120" rx="18" fill="url(#ui)"/>
+  <text x="64" y="146" font-size="20" font-weight="700" fill="#FFFFFF">Flutter app</text>
+  <text x="64" y="170" font-size="14" fill="#E4DEFF">app/lib · Android · Fire TV · iOS · macOS · Windows · Linux · Web</text>
+  <g font-size="14" font-weight="600" fill="#FFFFFF">
+    <rect x="64" y="184" width="118" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="123" y="204" text-anchor="middle">Library</text>
+    <rect x="192" y="184" width="150" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="267" y="204" text-anchor="middle">Touch controls</text>
+    <rect x="352" y="184" width="128" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="416" y="204" text-anchor="middle">Pause menu</text>
+    <rect x="490" y="184" width="138" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="559" y="204" text-anchor="middle">Layout editor</text>
+    <rect x="638" y="184" width="110" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="693" y="204" text-anchor="middle">AI help</text>
+    <rect x="758" y="184" width="104" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="810" y="204" text-anchor="middle">Updater</text>
+    <rect x="872" y="184" width="118" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="931" y="204" text-anchor="middle">Cover art</text>
+    <rect x="1000" y="184" width="136" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.16"/><text x="1068" y="204" text-anchor="middle">TV / gamepad</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#8F88B8" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M260 232 V284"/>
+    <path d="M700 232 V284"/>
+    <path d="M1010 232 V284"/>
+    <path d="M200 400 V452"/>
+    <path d="M440 400 V452"/>
+  </g>
+  <g font-size="12" fill="#8F88B8">
+    <text x="270" y="264">native: Dart FFI</text>
+    <text x="710" y="264">web</text>
+    <text x="1020" y="264">28 systems total</text>
+  </g>
+
+  <!-- bridge -->
+  <rect x="40" y="288" width="560" height="112" rx="18" fill="#181A24" stroke="#2E3142"/>
+  <text x="64" y="322" font-size="18" font-weight="700" fill="#FFFFFF">romrunner_core</text>
+  <text x="222" y="322" font-size="14" fill="#9E98BD">C libretro host · one file · rr_* API</text>
+  <g font-size="14" fill="#C9C3E6">
+    <text x="64" y="350">• emulation thread, paced by audio (miniaudio)</text>
+    <text x="64" y="372">• frames → RGBA, painted by Flutter every vsync</text>
+    <text x="64" y="394" font-size="14">• input bitmask, save states, battery saves</text>
+  </g>
+
+  <!-- web -->
+  <rect x="620" y="288" width="260" height="112" rx="18" fill="#181A24" stroke="#2E3142"/>
+  <text x="644" y="322" font-size="18" font-weight="700" fill="#FFFFFF">EmulatorJS</text>
+  <text x="644" y="350" font-size="14" fill="#C9C3E6">The same libretro cores,</text>
+  <text x="644" y="372" font-size="14" fill="#C9C3E6">built to WebAssembly,</text>
+  <text x="644" y="394" font-size="14" fill="#C9C3E6">in a full-window frame</text>
+
+  <!-- external -->
+  <rect x="900" y="288" width="260" height="276" rx="18" fill="#181A24" stroke="#2E3142"/>
+  <text x="924" y="322" font-size="18" font-weight="700" fill="#FFFFFF">Dedicated emulators</text>
+  <text x="924" y="346" font-size="13" fill="#9E98BD">found or installed for you,</text>
+  <text x="924" y="364" font-size="13" fill="#9E98BD">then launched with the game</text>
+  <g font-size="14" fill="#C9C3E6">
+    <text x="924" y="396">PS2 · PCSX2</text>
+    <text x="924" y="420">PSP · PPSSPP</text>
+    <text x="924" y="444">GameCube / Wii · Dolphin</text>
+    <text x="924" y="468">Switch · Eden</text>
+    <text x="924" y="492">3DS · Azahar · Wii U · Cemu</text>
+    <text x="924" y="516">PS3 · RPCS3 · Vita · Vita3K</text>
+    <text x="924" y="540">Xbox · xemu · 360 · Xenia</text>
+  </g>
+
+  <!-- cores -->
+  <rect x="40" y="456" width="320" height="148" rx="18" fill="#181A24" stroke="#2E3142"/>
+  <text x="64" y="490" font-size="18" font-weight="700" fill="#FFFFFF">libretro cores</text>
+  <g font-size="14" fill="#C9C3E6">
+    <text x="64" y="518">FCEUmm · Gambatte · mGBA</text>
+    <text x="64" y="540">melonDS DS · Snes9x · Beetle</text>
+    <text x="64" y="562">Genesis Plus GX · PicoDrive</text>
+    <text x="64" y="584">Stella · FBNeo · PCSX-ReARMed</text>
+  </g>
+  <rect x="380" y="456" width="500" height="148" rx="18" fill="#1B1530" stroke="#5A3FE0"/>
+  <text x="404" y="490" font-size="18" font-weight="700" fill="#FFFFFF">In-house cores</text>
+  <text x="552" y="490" font-size="13" fill="#B8A8FF">written from hardware docs</text>
+  <g font-size="14" fill="#C9C3E6">
+    <text x="404" y="520"><tspan font-weight="700" fill="#FFFFFF">N64</tspan> · CPU, RSP, software RDP, Flash/EEPROM saves</text>
+    <text x="404" y="544">     238 of 323 hardware test cartridges pass</text>
+    <text x="404" y="574"><tspan font-weight="700" fill="#FFFFFF">PS1</tspan> · CPU, DMA, timers, GPU rasteriser</text>
+    <text x="404" y="596">     pixel-exact on all 11 ps1-tests drawing tests</text>
+  </g>
+</svg>

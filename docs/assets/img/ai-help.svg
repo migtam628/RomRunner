@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8F88B8"/></marker>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#F472B6"/></linearGradient>
+  </defs>
+  <rect width="1200" height="330" rx="24" fill="#0F1015"/>
+  <text x="40" y="52" font-size="24" font-weight="700" fill="#FFFFFF">AI help when you're stuck</text>
+  <text x="40" y="80" font-size="15" fill="#9E98BD">Tap ✨, press F2 or pick it from the pause menu. Your key, your choice of AI.</text>
+  <g stroke="#8F88B8" stroke-width="2" marker-end="url(#a2)">
+    <line x1="262" y1="190" x2="298" y2="190"/><line x1="562" y1="190" x2="598" y2="190"/><line x1="862" y1="190" x2="898" y2="190"/>
+  </g>
+  <g>
+    <rect x="40" y="112" width="220" height="160" rx="18" fill="#181A24" stroke="#2E3142"/>
+    <text x="64" y="148" font-size="30">⏸</text>
+    <text x="64" y="186" font-size="18" font-weight="700" fill="#FFFFFF">Game pauses</text>
+    <text x="64" y="212" font-size="14" fill="#C9C3E6">The screen is captured</text>
+    <text x="64" y="234" font-size="14" fill="#C9C3E6">with the title and system</text>
+  </g>
+  <g>
+    <rect x="300" y="112" width="260" height="160" rx="18" fill="#181A24" stroke="#2E3142"/>
+    <text x="324" y="148" font-size="30">💬</text>
+    <text x="324" y="186" font-size="18" font-weight="700" fill="#FFFFFF">You ask</text>
+    <text x="324" y="212" font-size="14" fill="#C9C3E6">"Where do I go next?"</text>
+    <text x="324" y="234" font-size="14" fill="#C9C3E6">"How do I beat this boss?"</text>
+  </g>
+  <g>
+    <rect x="600" y="112" width="260" height="160" rx="18" fill="url(#g2)"/>
+    <text x="624" y="148" font-size="30">✨</text>
+    <text x="624" y="186" font-size="18" font-weight="700" fill="#FFFFFF">The AI you picked</text>
+    <text x="624" y="212" font-size="13" fill="#FFFFFF">Claude · ChatGPT · Gemini · Grok</text>
+    <text x="624" y="232" font-size="13" fill="#FFFFFF">Kimi · DeepSeek · OpenRouter</text>
+    <text x="624" y="252" font-size="13" fill="#FFFFFF">Ollama (local) · any compatible API</text>
+  </g>
+  <g>
+    <rect x="900" y="112" width="260" height="160" rx="18" fill="#181A24" stroke="#2E3142"/>
+    <text x="924" y="148" font-size="30">🗺️</text>
+    <text x="924" y="186" font-size="18" font-weight="700" fill="#FFFFFF">Short steps back</text>
+    <text x="924" y="212" font-size="14" fill="#C9C3E6">Checked against guides on</text>
+    <text x="924" y="234" font-size="14" fill="#C9C3E6">the web, with the sources</text>
+    <text x="924" y="256" font-size="14" fill="#C9C3E6">(Claude and OpenRouter)</text>
+  </g>
+  <text x="40" y="306" font-size="13" fill="#8F88B8">Keys stay on the device. Follow-up questions keep the conversation for that play session.</text>
+</svg>

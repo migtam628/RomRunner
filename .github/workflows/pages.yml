@@ -1,0 +1,50 @@
+name: Website
+
+# Publishes docs/ to GitHub Pages, with the latest release's download links
+# baked in (docs/release.json), whenever the site changes or a release is
+# published. One-time setup: Settings → Pages → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/pages.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Latest release → docs/release.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/releases/latest" > latest.json 2>/dev/null; then
+            jq '{tag: .tag_name, published: .published_at,
+                 assets: [.assets[] | {name, url: .browser_download_url, size}]}' latest.json > docs/release.json
+            echo "Release $(jq -r .tag docs/release.json)"
+          else
+            echo "No release yet; download cards link to the releases page."
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

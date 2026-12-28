@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RomRunner: one library for your games, on every screen you own</title>
+<meta name="description" content="Play your own games on Android, Fire TV, iOS, macOS, Windows, Linux and the web. 28 systems, touch controls, save states and AI help when you're stuck.">
+<meta property="og:title" content="RomRunner">
+<meta property="og:description" content="One library for your games, on every screen you own.">
+<meta property="og:image" content="assets/img/hero.png">
+<meta name="theme-color" content="#0F1015">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0B0C10;
+    --panel: #14161D;
+    --panel-2: #1A1C25;
+    --line: #262938;
+    --text: #F2F0FA;
+    --muted: #A39DC2;
+    --dim: #6F6A8C;
+    --accent: #8B6CFF;
+    --accent-2: #F472B6;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(11, 12, 16, .72);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -.3px; }
+  .brand img { width: 30px; height: 30px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+  nav .links a { text-decoration: none; color: var(--muted); }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 760px) { nav .links a:not(.btn) { display: none; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px; border-radius: 999px;
+    font-weight: 650; text-decoration: none; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #6A4BEF); color: #fff; box-shadow: 0 8px 30px rgba(124, 92, 255, .35); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+  .btn-ghost:hover { border-color: #3A3E55; }
+  nav .btn { padding: 8px 16px; font-size: 14px; }
+
+  /* hero */
+  header.hero { position: relative; overflow: hidden; padding: 84px 0 40px; }
+  header.hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto -10%; height: 760px; z-index: -1;
+    background:
+      radial-gradient(600px 380px at 18% 20%, rgba(124, 92, 255, .35), transparent 70%),
+      radial-gradient(520px 340px at 85% 30%, rgba(244, 114, 182, .18), transparent 70%);
+  }
+  header.hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+    background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.02fr 1.3fr; gap: 40px; align-items: center; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: rgba(255,255,255,.03); }
+  .eyebrow b { color: var(--text); font-weight: 650; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -2px; margin: 18px 0 18px; font-weight: 850; }
+  h1 .grad { background: linear-gradient(100deg, #C9B8FF, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 540px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta-note { font-size: 13px; color: var(--dim); margin-top: 14px; }
+  .hero-img { filter: drop-shadow(0 30px 60px rgba(0,0,0,.5)); }
+
+  .platforms { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .chip { font-size: 13px; font-weight: 600; color: #DAD5F2; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+
+  /* sections */
+  section { padding: 86px 0; }
+  .kicker { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; }
+  h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.2px; line-height: 1.1; margin: 10px 0 14px; font-weight: 800; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 30px; }
+  .stats div { background: var(--panel); padding: 26px 24px; }
+  .stats b { display: block; font-size: 34px; letter-spacing: -1px; font-weight: 800; }
+  .stats span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* feature rows */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 70px; }
+  .feature.flip .copy { order: 2; }
+  @media (max-width: 860px) { .feature, .feature.flip { grid-template-columns: 1fr; } .feature.flip .copy { order: 0; } }
+  .feature h3 { font-size: 28px; letter-spacing: -.6px; margin: 8px 0 12px; line-height: 1.2; }
+  .feature p { color: var(--muted); margin: 0 0 14px; }
+  .feature ul { margin: 0; padding: 0; list-style: none; }
+  .feature li { padding: 8px 0 8px 30px; position: relative; color: #D8D3EE; border-top: 1px solid rgba(255,255,255,.05); }
+  .feature li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 10px; height: 10px; border-radius: 3px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .phones { display: flex; justify-content: center; gap: 4px; }
+  .phones img { width: 48%; max-width: 270px; }
+  .phones img:nth-child(2) { transform: translateY(34px); }
+
+  /* AI providers */
+  .providers { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+  .provider { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+  .provider i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal;
+    font-size: 12px; font-weight: 800; }
+
+  /* systems */
+  .sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-top: 34px; }
+  .sys { position: relative; padding: 16px 16px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
+  .sys::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c); }
+  .sys::after { content: ""; position: absolute; right: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%;
+    background: var(--c); opacity: .14; filter: blur(8px); }
+  .sys b { display: block; font-size: 16px; padding-right: 72px; }
+  .sys span { font-size: 12.5px; color: var(--muted); }
+  .sys em { position: absolute; right: 12px; top: 14px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; color: var(--dim); text-transform: uppercase; }
+  .sys em.in { color: #B8A8FF; }
+  .legend { display: flex; gap: 18px; margin-top: 16px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--accent); }
+  .legend span.ext::before { background: var(--dim); }
+
+  /* download */
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 34px; }
+  .dl { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line);
+    text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+  .dl:hover { border-color: #3D3460; transform: translateY(-2px); }
+  .dl.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .dl .os { font-weight: 750; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  .dl .os small { font-size: 11px; font-weight: 700; color: var(--accent); background: rgba(139,108,255,.14); padding: 2px 8px; border-radius: 999px; }
+  .dl .file { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); word-break: break-all; }
+  .dl .how { font-size: 13.5px; color: #CFCAE6; }
+  .release-line { margin-top: 18px; color: var(--dim); font-size: 14px; }
+
+  /* diagram */
+  .diagram { margin-top: 30px; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); }
+
+  /* faq */
+  details { border-top: 1px solid var(--line); padding: 18px 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 650; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 12px 0 0; max-width: 820px; }
+  code { font: 13.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 6px; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  footer a { color: var(--muted); text-decoration: none; }
+  .small { font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/img/logo.svg" alt="">RomRunner</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#ai">AI help</a>
+      <a href="#systems">Systems</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/migtam628/RomRunner">GitHub</a>
+      <a class="btn btn-primary" href="#download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><b id="ver">New</b> AI help with your choice of 9 providers</span>
+      <h1>Your games.<br><span class="grad">Every screen.</span></h1>
+      <p class="lead">RomRunner keeps one library of the games you own and plays them on your phone, your TV, your computer and in the browser, with touch controls, save states and an AI guide for when you're stuck.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="cta-main" href="#download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+          <span id="cta-label">Download</span>
+        </a>
+        <a class="btn btn-ghost" href="#download">All platforms</a>
+      </div>
+      <div class="cta-note" id="cta-note">Free. Bring your own game dumps.</div>
+      <div class="platforms">
+        <span class="chip">Android</span><span class="chip">Fire TV</span><span class="chip">iOS</span><span class="chip">macOS</span>
+        <span class="chip">Windows</span><span class="chip">Linux</span><span class="chip">Web</span>
+      </div>
+    </div>
+    <img class="hero-img" src="assets/img/hero.png" alt="The RomRunner library on a desktop, and a game with touch controls on a phone">
+  </div>
+</header>
+
+<section id="features" style="padding-top:40px">
+  <div class="wrap">
+    <div class="stats">
+      <div><b>28</b><span>systems, from NES to Switch</span></div>
+      <div><b>7</b><span>platforms from one codebase</span></div>
+      <div><b>9</b><span>AI providers for game help</span></div>
+      <div><b>4</b><span>save-state slots per game</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="copy">
+        <div class="kicker">Play anywhere</div>
+        <h3>Controls made for each console</h3>
+        <p>On phones and tablets RomRunner draws the controller that system had: a D-pad, the right face buttons in the right colours, shoulders, Start and Select. Pick up a gamepad or keyboard and they step aside.</p>
+        <ul>
+          <li>Portrait and landscape layouts, saved per system</li>
+          <li>Drag and pinch any button, or the game screen itself</li>
+          <li>Fit, pixel-perfect or stretch, with optional smoothing</li>
+          <li>Fire TV remotes and Android gamepads work out of the box</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <img src="assets/img/phone-play.png" alt="A game with touch controls" loading="lazy">
+        <img src="assets/img/phone-editor.png" alt="Editing the touch layout" loading="lazy">
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="copy">
+        <div class="kicker">Pick up where you left off</div>
+        <h3>Save anywhere, in four slots</h3>
+        <p>The pause menu opens with Esc, the gamepad Guide button, the TV Back button or the on-screen pause. It shows which slots hold a save and how long ago you made it.</p>
+        <ul>
+          <li>Battery saves written every few seconds and when you quit</li>
+          <li>Fast-forward at 4×, reset, and back to the library</li>
+          <li>Linked game folders rescan themselves, so new games just appear</li>
+          <li>Cover art for each game, kept offline once downloaded</li>
+        </ul>
+      </div>
+      <img src="assets/img/landscape.png" alt="Playing in landscape" loading="lazy">
+    </div>
+
+    <div class="feature">
+      <div class="copy">
+        <div class="kicker">On your desk and your TV</div>
+        <h3>A library that fills itself</h3>
+        <p>Add ROMs or link whole folders. RomRunner sorts games by system, tells PS1, PS2, GameCube and Xbox discs apart by looking inside them, and fetches box art. On the big screen the whole app works with a remote.</p>
+        <ul>
+          <li>Zips are unpacked; <code>.cue</code> sheets keep their tracks together</li>
+          <li>BIOS files are recognised and installed automatically</li>
+          <li>Twelve app icons to choose from</li>
+          <li>In-app updates from GitHub releases, including on Fire TV</li>
+        </ul>
+      </div>
+      <img src="assets/img/desktop-library.png" alt="The library on desktop" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="ai" style="background: linear-gradient(180deg, transparent, rgba(124,92,255,.06) 30%, transparent)">
+  <div class="wrap">
+    <div class="feature flip" style="margin-top:0">
+      <div class="copy">
+        <div class="kicker">AI help</div>
+        <h2>Stuck? Ask.</h2>
+        <p class="sub" style="margin-bottom:16px">Tap ✨ and the game pauses. The AI sees exactly what's on your screen, knows the game and system, and tells you where to go next in a few short steps, without spoiling more than you asked.</p>
+        <div class="providers">
+          <span class="provider"><i style="background:#D9775733;color:#D97757">C</i>Claude</span>
+          <span class="provider"><i style="background:#10A37F33;color:#10A37F">C</i>ChatGPT</span>
+          <span class="provider"><i style="background:#4F8DF733;color:#4F8DF7">G</i>Gemini</span>
+          <span class="provider"><i style="background:#9AA0A633;color:#C9CDD2">G</i>Grok</span>
+          <span class="provider"><i style="background:#6C5CE733;color:#A79BFF">K</i>Kimi</span>
+          <span class="provider"><i style="background:#4D6BFE33;color:#7F95FF">D</i>DeepSeek</span>
+          <span class="provider"><i style="background:#8B5CF633;color:#B89BFF">O</i>OpenRouter</span>
+          <span class="provider"><i style="background:#E0E0E033;color:#E0E0E0">O</i>Ollama</span>
+          <span class="provider"><i style="background:#607D8B33;color:#9FB4BF">+</i>Any compatible API</span>
+        </div>
+        <p class="small">Use your own API key, which stays on the device, or run a model on your own computer with Ollama for free. Claude and OpenRouter check walkthroughs on the web and list their sources.</p>
+      </div>
+      <div class="phones">
+        <img src="assets/img/phone-help.png" alt="AI help answering a question about the current screen" loading="lazy">
+        <img src="assets/img/phone-aisetup.png" alt="Choosing an AI provider" loading="lazy">
+      </div>
+    </div>
+    <img class="diagram" src="assets/img/ai-help.svg" alt="How AI help works" loading="lazy">
+  </div>
+</section>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="kicker">Systems</div>
+    <h2>28 systems, one library</h2>
+    <p class="sub">Seventeen play right inside RomRunner. The rest open in the best dedicated emulator for your device, which RomRunner can find or install for you on desktop and Android.</p>
+    <div class="legend"><span>Plays inside RomRunner</span><span class="ext">Opens in a dedicated emulator</span></div>
+    <div class="sys-grid" id="sys"></div>
+  </div>
+</section>
+
+<section id="download" style="background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker">Download</div>
+    <h2>Get RomRunner</h2>
+    <p class="sub">Every build comes straight from GitHub Actions. Pick your device; the one that matches this browser is highlighted.</p>
+    <div class="dl-grid" id="dl"></div>
+    <div class="release-line" id="release-line">Checksums are in <code>SHA256SUMS.txt</code> on each release.</div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">Under the hood</div>
+    <h2>Native where it matters</h2>
+    <p class="sub">A Flutter app on every platform talks to a small C host over FFI. The emulation loop and audio run on their own native thread, and RomRunner is growing its own N64 and PS1 emulators, written from public hardware documentation.</p>
+    <img class="diagram" src="assets/img/architecture.svg" alt="Architecture of RomRunner">
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2>Good to know</h2>
+    <details><summary>Does RomRunner come with games?</summary>
+      <p>No. RomRunner doesn't include or download any games, BIOS files, keys or firmware. Use dumps of games and hardware you own. The emulators it installs are open-source projects, downloaded from their own official releases.</p></details>
+    <details><summary>How do I install it on a Fire TV stick?</summary>
+      <p>Turn on <em>Developer options → ADB debugging</em> and <em>Install unknown apps</em>, then <code>adb connect &lt;tv-ip&gt;</code> and <code>adb install -r RomRunner-&lt;version&gt;-android-armv7.apk</code>. Newer 64-bit Fire TV models can use the arm64 APK. After that, RomRunner updates itself from the library screen.</p></details>
+    <details><summary>Why does macOS say the app can't be opened?</summary>
+      <p>The app isn't notarized yet. Right-click it and choose <b>Open</b> the first time.</p></details>
+    <details><summary>What does AI help cost?</summary>
+      <p>It uses your own API key. A question costs a fraction of a cent to a few cents depending on the model. Local models through Ollama or LM Studio are free. You can also point it at your own proxy so no key is stored on the device.</p></details>
+    <details><summary>Where are my saves?</summary>
+      <p>In RomRunner's own folder: <code>saves/</code> for battery saves and <code>states/</code> for save states. The ⓘ button in the library shows the exact path on your device.</p></details>
+    <details><summary>Can I play in the browser?</summary>
+      <p>Yes. The web build plays the built-in systems (and N64) through EmulatorJS. ROMs stay in the tab's memory and are never uploaded; in-game saves are kept by the browser.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/img/logo.svg" alt="">RomRunner</a>
+    <div>
+      <a href="https://github.com/migtam628/RomRunner">GitHub</a> ·
+      <a href="https://github.com/migtam628/RomRunner/releases">Releases</a> ·
+      <a href="https://github.com/migtam628/RomRunner#readme">Documentation</a>
+    </div>
+    <div class="small">Screenshots show RomRunner's interface with original stand-in game art.</div>
+  </div>
+</footer>
+
+<script>
+  const REPO = 'migtam628/RomRunner';
+  const RELEASES = `https://github.com/${REPO}/releases/latest`;
+
+  // Systems (name, full name, colour, inside?)
+  const SYSTEMS = [
+    ['NES', 'Famicom · Disk System', '#E5484D', 1], ['Game Boy', 'and Game Boy Color', '#8BB33A', 1],
+    ['GBA', 'Game Boy Advance', '#7C5CFF', 1], ['DS', 'Nintendo DS', '#B0B7C3', 1],
+    ['SNES', 'Super Nintendo', '#9B8FD9', 1], ['Virtual Boy', 'Nintendo', '#C2185B', 1],
+    ['Genesis', 'Mega Drive · SMS · Game Gear', '#3B82F6', 1], ['Sega CD', 'Mega-CD', '#2563EB', 1],
+    ['32X', 'Sega', '#1E40AF', 1], ['PC Engine', 'TurboGrafx-16', '#F97316', 1],
+    ['Neo Geo Pocket', 'and Color', '#0EA5E9', 1], ['WonderSwan', 'and Color', '#14B8A6', 1],
+    ['Atari 2600', 'Atari', '#B45309', 1], ['Atari 7800', 'Atari', '#D97706', 1],
+    ['Lynx', 'Atari', '#F59E0B', 1], ['Arcade', 'FinalBurn Neo', '#EAB308', 1],
+    ['PlayStation', 'PS1', '#94A3B8', 1],
+    ['N64', 'Nintendo 64', '#16A34A', 0], ['PS2', 'PlayStation 2', '#1D4ED8', 0],
+    ['PSP', 'PlayStation Portable', '#475569', 0], ['GameCube / Wii', 'Nintendo', '#6D28D9', 0],
+    ['Wii U', 'Nintendo', '#0891B2', 0], ['3DS', 'Nintendo 3DS', '#DC2626', 0],
+    ['Switch', 'Nintendo Switch', '#14B8C8', 0], ['Xbox', 'Microsoft', '#65A30D', 0],
+    ['Xbox 360', 'Microsoft', '#22C55E', 0], ['PS3', 'PlayStation 3', '#64748B', 0],
+    ['Vita', 'PlayStation Vita', '#3730A3', 0],
+  ];
+  document.getElementById('sys').innerHTML = SYSTEMS.map(([n, f, c, inside]) =>
+    `<div class="sys" style="--c:${c}"><b>${n}</b><span>${f}</span><em class="${inside ? 'in' : ''}">${inside ? 'built in' : 'emulator'}</em></div>`).join('');
+
+  // Downloads. release.json is written when the site is published; without
+  // it every card links to the latest release page.
+  const PLATFORMS = [
+    { id: 'android', os: 'Android phone', match: /-android-arm64\.apk$/, how: 'Sideload the APK. 64-bit phones and newer Fire TV.' },
+    { id: 'firetv', os: 'Fire TV stick', match: /-android-armv7\.apk$/, how: 'Install with adb; works on 32-bit Fire TV sticks and older phones.' },
+    { id: 'windows', os: 'Windows', match: /-windows-x64\.zip$/, how: 'Unzip and run RomRunner.exe. Cores included.' },
+    { id: 'mac', os: 'macOS', match: /-macos\.zip$/, how: 'Unzip, then right-click → Open the first time.' },
+    { id: 'linux', os: 'Linux', match: /-linux-x64\.tar\.gz$/, how: 'Extract and run ./romrunner. Needs GTK 3.' },
+    { id: 'ios', os: 'iPhone & iPad', match: /-ios-unsigned\.ipa$/, how: 'Sign and install with Sideloadly or AltStore.' },
+    { id: 'web', os: 'Web', match: /-web\.zip$/, how: 'Serve the folder over HTTP(S) and open it in a browser.' },
+    { id: 'universal', os: 'Android (all CPUs)', match: /-android\.apk$/, how: 'One larger APK for every CPU type.' },
+  ];
+  function mine() {
+    const ua = navigator.userAgent;
+    if (/AFT|Fire TV/i.test(ua)) return 'firetv';
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Mac/i.test(ua)) return 'mac';
+    if (/Win/i.test(ua)) return 'windows';
+    if (/Linux|X11/i.test(ua)) return 'linux';
+    return null;
+  }
+  function render(release) {
+    const assets = release?.assets || [];
+    const me = mine();
+    document.getElementById('dl').innerHTML = PLATFORMS.map(p => {
+      const a = assets.find(x => p.match.test(x.name));
+      const href = a ? a.url : RELEASES;
+      return `<a class="dl${p.id === me ? ' mine' : ''}" href="${href}">
+        <span class="os">${p.os}${p.id === me ? '<small>This device</small>' : ''}</span>
+        <span class="file">${a ? a.name : 'Latest release'}</span>
+        <span class="how">${p.how}</span></a>`;
+    }).join('');
+    const pick = PLATFORMS.find(p => p.id === me);
+    const asset = pick && assets.find(x => pick.match.test(x.name));
+    if (pick) {
+      document.getElementById('cta-label').textContent = `Download for ${pick.os}`;
+      document.getElementById('cta-main').href = asset ? asset.url : '#download';
+    }
+    if (release?.tag) {
+      document.getElementById('ver').textContent = release.tag;
+      const d = release.published ? new Date(release.published).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+      document.getElementById('cta-note').textContent = `${release.tag}${d ? ' · ' + d : ''} · Free. Bring your own game dumps.`;
+      document.getElementById('release-line').innerHTML =
+        `Latest: <a href="${RELEASES}">${release.tag}</a>${d ? ', ' + d : ''}. Checksums are in <code>SHA256SUMS.txt</code>.`;
+    }
+  }
+  render(null);
+  fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(r => r && render(r)).catch(() => {});
+</script>
+</body>
+</html>

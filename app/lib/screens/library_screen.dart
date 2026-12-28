@@ -12,6 +12,7 @@ import '../services/updater.dart';
 import '../widgets/update_dialog.dart';
 import '../widgets/install_dialog.dart';
 import 'game_screen.dart';
+import 'free_games_screen.dart';
 import 'settings_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
@@ -158,6 +159,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => GameScreen(game: game)));
   }
 
+  Future<void> _openFreeGames() async {
+    final added = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => FreeGamesScreen(owned: List.of(_games))));
+    if (added == true) await _reload();
+  }
+
   Future<void> _openSettings() async {
     final changed = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => const SettingsScreen()));
     if (changed == true) await _reload();
@@ -239,6 +246,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       appBar: AppBar(
         title: const Text('RomRunner', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
         actions: [
+          IconButton(tooltip: 'Free games', onPressed: _openFreeGames, icon: const Icon(Icons.storefront_outlined)),
           IconButton(tooltip: 'Info', onPressed: _showInfo, icon: const Icon(Icons.info_outline_rounded)),
           IconButton(tooltip: 'Settings', onPressed: _openSettings, icon: const Icon(Icons.settings_outlined)),
           if (_library.supportsFolders)
@@ -262,7 +270,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _games.isEmpty
-              ? _EmptyState(onImport: _import, onAddFolder: _library.supportsFolders ? _addFolder : null)
+              ? _EmptyState(
+                  onImport: _import,
+                  onAddFolder: _library.supportsFolders ? _addFolder : null,
+                  onFreeGames: _openFreeGames,
+                )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -311,9 +323,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.onImport, this.onAddFolder});
+  const _EmptyState({required this.onImport, this.onAddFolder, this.onFreeGames});
   final VoidCallback onImport;
   final VoidCallback? onAddFolder;
+  final VoidCallback? onFreeGames;
 
   @override
   Widget build(BuildContext context) {
@@ -357,6 +370,12 @@ class _EmptyState extends StatelessWidget {
                     onPressed: onAddFolder,
                     icon: const Icon(Icons.create_new_folder_outlined),
                     label: const Text('Add folder'),
+                  ),
+                if (onFreeGames != null)
+                  OutlinedButton.icon(
+                    onPressed: onFreeGames,
+                    icon: const Icon(Icons.storefront_outlined),
+                    label: const Text('Free games'),
                   ),
               ],
             ),

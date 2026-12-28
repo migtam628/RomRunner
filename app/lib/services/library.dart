@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:path/path.dart' as p;
 
 import '../models/console.dart';
@@ -36,6 +38,9 @@ abstract class GameLibrary {
   /// Linked folders (empty on platforms where folders aren't linked).
   Future<List<String>> folders();
   Future<void> removeFolder(String path);
+
+  /// Adds a downloaded game (Free Games) to the library as [fileName].
+  Future<Game> addDownloaded(String fileName, Console console, Uint8List bytes);
 }
 
 class FolderResult {

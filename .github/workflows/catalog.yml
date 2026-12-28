@@ -1,0 +1,33 @@
+name: Free games catalog
+
+# Refreshes app/assets/catalog/homebrew.json from Homebrew Hub every week.
+# The app reads the newest catalog from main, so new titles reach players
+# without a release.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the catalog (only games with an open license; every file checked)
+        run: python3 tool/build_catalog.py --check
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- app/assets/catalog/homebrew.json; then echo "No change"; exit 0; fi
+          # Only the "generated" date changed? Then leave it.
+          if ! git diff -U0 -- app/assets/catalog/homebrew.json | grep '^[+-] ' | grep -vq '"generated"'; then
+            echo "Only the date changed"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/assets/catalog/homebrew.json
+          git commit -m "Free games: refresh the homebrew catalog"
+          git push

@@ -1,0 +1,297 @@
+{
+ "source": "Homebrew Hub (hh.gbdev.io)",
+ "generated": "2026-12-28",
+ "games": [
+  {
+   "id": "annalog",
+   "title": "Annalog",
+   "system": "nes",
+   "developer": "Matthew Steele, Jon Moran",
+   "year": "2026",
+   "license": "GPL-3.0-or-later",
+   "assetLicense": null,
+   "description": "A Metroidvania for the NES with programming puzzles. Anna explores the ruins of a fallen high-tech civilization buried under her village, and reprograms the abandoned machines she finds (elevators, cranes, weapons) to get through. Puzzles are open-ended and can be solved in many ways; no coding experience is needed, as the game introduces new programming commands one at a time as you explore.\n\nThe",
+   "tags": [
+    "adventure",
+    "metroidvania",
+    "puzzle"
+   ],
+   "file": "annalog.nes",
+   "url": "https://hh3.gbdev.io/static/database-nes/entries/annalog/annalog.nes",
+   "screenshot": "https://hh3.gbdev.io/static/database-nes/entries/annalog/screenshot1.png",
+   "page": "https://hh.gbdev.io/game/annalog",
+   "source": "https://github.com/mdsteele/annalog"
+  },
+  {
+   "id": "croom",
+   "title": "Concentration Room",
+   "system": "nes",
+   "developer": "Damian Yerrick",
+   "year": "2010",
+   "license": "GPL-3.0-or-later",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Open Source",
+    "Puzzle"
+   ],
+   "file": "croom.nes",
+   "url": "https://hh3.gbdev.io/static/database-nes/entries/croom/croom.nes",
+   "screenshot": "https://hh3.gbdev.io/static/database-nes/entries/croom/croom-title.png",
+   "page": "https://hh.gbdev.io/game/croom",
+   "source": "https://github.com/pinobatch/croom-nes"
+  },
+  {
+   "id": "origamiscienceguy_galactic-quest",
+   "title": "Galactic Quest",
+   "system": "gba",
+   "developer": "origamiscienceguy",
+   "year": "",
+   "license": "GPL-3.0-only",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Turn-based Strategy",
+    "Retro",
+    "Strategy",
+    "event:gbajam24"
+   ],
+   "file": "files/Galactic_Quest_jam.gba",
+   "url": "https://hh3.gbdev.io/static/database-gba/entries/origamiscienceguy_galactic-quest/files/Galactic_Quest_jam.gba",
+   "screenshot": "https://hh3.gbdev.io/static/database-gba/entries/origamiscienceguy_galactic-quest/cover.png",
+   "page": "https://hh.gbdev.io/game/origamiscienceguy_galactic-quest",
+   "source": "https://github.com/origamiscienceguy/Galactic_Quest"
+  },
+  {
+   "id": "breadmakesyoufull_gbadev-containers",
+   "title": "GBADEV Containers",
+   "system": "gba",
+   "developer": "BreadMakesYouFull",
+   "year": "",
+   "license": "Zlib",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "demo",
+    "Educational",
+    "Butano",
+    "event:gbajam24"
+   ],
+   "file": "files/gbadev-containers_jam.gba",
+   "url": "https://hh3.gbdev.io/static/database-gba/entries/breadmakesyoufull_gbadev-containers/files/gbadev-containers_jam.gba",
+   "screenshot": "https://hh3.gbdev.io/static/database-gba/entries/breadmakesyoufull_gbadev-containers/cover.png",
+   "page": "https://hh.gbdev.io/game/breadmakesyoufull_gbadev-containers",
+   "source": "https://github.com/BreadMakesYouFull/gbadev-containers"
+  },
+  {
+   "id": "libbet",
+   "title": "Libbet and the Magic Floor",
+   "system": "gb",
+   "developer": "Damian Yerrick",
+   "year": "2018",
+   "license": "Zlib",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Open Source",
+    "Puzzle"
+   ],
+   "file": "libbet.gb",
+   "url": "https://hh3.gbdev.io/static/database-gb/entries/libbet/libbet.gb",
+   "screenshot": "https://hh3.gbdev.io/static/database-gb/entries/libbet/libbet6x4.png",
+   "page": "https://hh.gbdev.io/game/libbet",
+   "source": "https://github.com/pinobatch/libbet"
+  },
+  {
+   "id": "novathesquirrel",
+   "title": "Nova the Squirrel",
+   "system": "nes",
+   "developer": "Nova Squirrel",
+   "year": "2019",
+   "license": "GPL-3.0-or-later",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Open Source"
+   ],
+   "file": "nova.nes",
+   "url": "https://hh3.gbdev.io/static/database-nes/entries/novathesquirrel/nova.nes",
+   "screenshot": "https://hh3.gbdev.io/static/database-nes/entries/novathesquirrel/1.png",
+   "page": "https://hh.gbdev.io/game/novathesquirrel",
+   "source": "https://github.com/NovaSquirrel/NovaTheSquirrel"
+  },
+  {
+   "id": "zone-booth_pizza-palace",
+   "title": "Pizza Palace",
+   "system": "gb",
+   "developer": "Zone Booth",
+   "year": "",
+   "license": "GPL-3.0-only",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Short"
+   ],
+   "file": "files/pizza_palace.gb",
+   "url": "https://hh3.gbdev.io/static/database-gb/entries/zone-booth_pizza-palace/files/pizza_palace.gb",
+   "screenshot": "https://hh3.gbdev.io/static/database-gb/entries/zone-booth_pizza-palace/cover.png",
+   "page": "https://hh.gbdev.io/game/zone-booth_pizza-palace",
+   "source": "https://github.com/kinostl/Pizza-Palace"
+  },
+  {
+   "id": "pocket-dragster",
+   "title": "Pocket Dragster",
+   "system": "gb",
+   "developer": "Jaensche",
+   "year": "2026",
+   "license": "GPL-3.0-only",
+   "assetLicense": null,
+   "description": "A quarter-mile drag race for the original Game Boy, inspired by the LED handheld racing games of the early 1980s. You pick one of four car classes (Stock, Pro Mod, Funny and Top Fuel), start the engine, wait for the starting lights and launch on green. You then shift through four gears using the tachometer and the engine sound: shifting too early loses time, going past the red line blows the engin",
+   "tags": [
+    "racing",
+    "arcade",
+    "simulation",
+    "sports"
+   ],
+   "file": "PocketDragster.gb",
+   "url": "https://hh3.gbdev.io/static/database-gb/entries/pocket-dragster/PocketDragster.gb",
+   "screenshot": "https://hh3.gbdev.io/static/database-gb/entries/pocket-dragster/title.png",
+   "page": "https://hh.gbdev.io/game/pocket-dragster",
+   "source": "https://github.com/Jaensche/PocketDragster"
+  },
+  {
+   "id": "rhde",
+   "title": "RHDE: Furniture Fight",
+   "system": "nes",
+   "developer": "Damian Yerrick",
+   "year": "2014",
+   "license": "FSFAP",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Open Source",
+    "Strategy"
+   ],
+   "file": "rhde.nes",
+   "url": "https://hh3.gbdev.io/static/database-nes/entries/rhde/rhde.nes",
+   "screenshot": "https://hh3.gbdev.io/static/database-nes/entries/rhde/rhde-title.png",
+   "page": "https://hh.gbdev.io/game/rhde",
+   "source": "https://github.com/pinobatch/rhde-nes"
+  },
+  {
+   "id": "solar-guard",
+   "title": "Solar Guard",
+   "system": "gba",
+   "developer": "Deft Spade",
+   "year": "",
+   "license": "GPL-3.0-only",
+   "assetLicense": null,
+   "description": "A homebrew Game Boy Advance game made for GBA Jam 2021.",
+   "tags": [
+    "Shooter",
+    "Action",
+    "gbajam21"
+   ],
+   "file": "Solar_Guard_GBA_JAM_2021.gba",
+   "url": "https://hh3.gbdev.io/static/database-gba/entries/solar-guard/Solar_Guard_GBA_JAM_2021.gba",
+   "screenshot": "https://hh3.gbdev.io/static/database-gba/entries/solar-guard/cover.png",
+   "page": "https://hh.gbdev.io/game/solar-guard",
+   "source": "https://github.com/Deft-Spade/Solar-Guard"
+  },
+  {
+   "id": "thwaite",
+   "title": "Thwaite",
+   "system": "nes",
+   "developer": "Damian Yerrick",
+   "year": "2011",
+   "license": "GPL-3.0-or-later",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Open Source",
+    "Arcade",
+    "Shooter"
+   ],
+   "file": "thwaite128.nes",
+   "url": "https://hh3.gbdev.io/static/database-nes/entries/thwaite/thwaite128.nes",
+   "screenshot": "https://hh3.gbdev.io/static/database-nes/entries/thwaite/thwaite-title.png",
+   "page": "https://hh.gbdev.io/game/thwaite",
+   "source": "https://github.com/pinobatch/thwaite-nes"
+  },
+  {
+   "id": "ur4guys",
+   "title": "U R 4 GUYS",
+   "system": "gb",
+   "developer": "Wolfman Digital",
+   "year": "2026",
+   "license": "CC-BY-NC-4.0",
+   "assetLicense": null,
+   "description": "You are four guys, but you only have two buttons. An action/arcade game about frantic multitasking. You play as four characters simultaneously. Master the unique controls, climb the leaderboard, and clear the game to unlock a secret.",
+   "tags": [
+    "Arcade",
+    "Action"
+   ],
+   "file": "ur4guys.gbc",
+   "url": "https://hh3.gbdev.io/static/database-gb/entries/ur4guys/ur4guys.gbc",
+   "screenshot": "https://hh3.gbdev.io/static/database-gb/entries/ur4guys/1.png",
+   "page": "https://hh.gbdev.io/game/ur4guys",
+   "source": null
+  },
+  {
+   "id": "waternet",
+   "title": "Waternet",
+   "system": "gb",
+   "developer": "Willems Davy",
+   "year": "2022",
+   "license": "MIT",
+   "assetLicense": null,
+   "description": "A pipe-connecting puzzle game based on the Net and Netslide puzzles from Simon Tatham's Portable Puzzle Collection. In every mode the goal is to connect all the pipes so that water can flow through them from the source. There are three game modes: Rotate, where each pipe is turned in place; Slide, where whole rows and columns are shifted using the arrows around the board; and Roslid, which combine",
+   "tags": [
+    "puzzle"
+   ],
+   "file": "waternet.gbc",
+   "url": "https://hh3.gbdev.io/static/database-gb/entries/waternet/waternet.gbc",
+   "screenshot": "https://hh3.gbdev.io/static/database-gb/entries/waternet/title_gbc.png",
+   "page": "https://hh.gbdev.io/game/waternet",
+   "source": "https://github.com/joyrider3774/waternet"
+  },
+  {
+   "id": "zap-ruder",
+   "title": "Zap Ruder",
+   "system": "nes",
+   "developer": "Damian Yerrick",
+   "year": "2011",
+   "license": "Zlib",
+   "assetLicense": null,
+   "description": "",
+   "tags": [
+    "Open Source",
+    "Arcade"
+   ],
+   "file": "ruder.nes",
+   "url": "https://hh3.gbdev.io/static/database-nes/entries/zap-ruder/ruder.nes",
+   "screenshot": "https://hh3.gbdev.io/static/database-nes/entries/zap-ruder/ruder-title.png",
+   "page": "https://hh.gbdev.io/game/zap-ruder",
+   "source": "https://github.com/pinobatch/zap-ruder"
+  },
+  {
+   "id": "ucity",
+   "title": "µCity",
+   "system": "gb",
+   "developer": "Antonio Niño Díaz",
+   "year": "2018",
+   "license": "GPL-3.0-or-later",
+   "assetLicense": "CC-BY-SA-4.0",
+   "description": "A city-building game for the Game Boy Color: zone land, build roads and power, and keep your citizens happy through disasters.",
+   "tags": [
+    "simulation",
+    "strategy"
+   ],
+   "file": "ucity.gbc",
+   "url": "https://github.com/AntonioND/ucity/releases/download/v1.3/ucity.gbc",
+   "screenshot": null,
+   "page": "https://github.com/AntonioND/ucity",
+   "source": "https://github.com/AntonioND/ucity"
+  }
+ ]
+}

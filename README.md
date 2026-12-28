@@ -138,6 +138,9 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
   - **Web:** picking a folder imports its games into that browser tab for the session.
   - **iOS** doesn't let apps keep folder access between launches, so it uses Add ROMs.
 - **Cover art** appears on each game's card automatically, from the [libretro-thumbnails](https://github.com/libretro-thumbnails/libretro-thumbnails) collection. Games are matched by name: No-Intro / Redump file names (`Super Metroid (Japan, USA).sfc`) match exactly, and looser names (`zelda links awakening.gb`) usually work too, with the USA release preferred. Covers are downloaded once and kept offline; games with no match show the system tile. Switch has no covers. Turn it off in **Settings → Cover art**.
+- **Free games** (storefront icon in the library):
+  - **Homebrew:** new games the homebrew community made for NES, Game Boy and GBA, from [Homebrew Hub](https://hh.gbdev.io). Only games whose authors released them under an open license (GPL, MIT, zlib, Creative Commons…) are listed, with the license shown on each. One tap downloads a game into the library. The list refreshes itself weekly (`tool/build_catalog.py`, run by `.github/workflows/catalog.yml`).
+  - **My server:** browse and download your own game dumps from a NAS, computer or server: any web folder listing (nginx, Apache, Caddy, a NAS web share, or `python3 -m http.server` in your ROMs folder) or a JSON index. Subfolders named after a system are read too, and `http://user:password@host/roms/` logs in. In the browser build the server has to allow CORS.
 - **App icon:** pick one of 12 icons in **Settings → App icon**.
   - **Android, iOS:** changes the launcher / Home Screen icon. On Android the launcher can take a few seconds to update, and some launchers drop a home-screen shortcut, so you may need to add it again.
   - **macOS, Windows, Linux:** changes the Dock, taskbar or window icon while RomRunner is open. The installed app keeps the default icon (Play R) when it isn't running.
@@ -151,6 +154,7 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
 - **AI help when you're stuck:** tap ✨, press F2, or pick **Ask for help (AI)** in the pause menu. See [AI help](#ai-help) below.
 - **Updates:** RomRunner checks GitHub for a new release when the library opens (at most twice a day; turn it off in **Settings → Updates**). On Android, **Update** downloads the APK for your device's CPU (the small armv7 one on 32-bit Fire TV sticks) and opens Android's installer, which updates in place: games, saves and settings stay. The first time, Android asks you to allow RomRunner to install apps. On desktop and iOS it downloads the new build for you to unzip or sideload. **Skip this version** stops the reminder until the next release.
 - **Battery saves** (`.srm`) are written about every 10 seconds and when you quit.
+- **Analog stick:** N64 gets an on-screen stick (the D-pad starts hidden; show it in the layout editor). On Android, a gamepad's left stick drives it and the right stick works the C buttons.
 - **Touch controls** appear on phones and tablets, with a layout per system. They hide once a controller or keyboard is used; the pause menu brings them back. The game runs full screen; swipe from the edge for the system bars.
 - **Edit controls & screen** (pause menu) lets you lay things out your way. RomRunner saves the layout per system, with separate layouts for portrait and landscape:
   - Drag any button, the D-pad, or the game screen itself to move it. Pinch, or use the size slider, to resize it.
@@ -368,7 +372,7 @@ RomRunner is getting its own emulators, written in C from public hardware docume
 
 ### Roadmap
 
-1. Gamepads on iOS, macOS, Windows and Linux.
+1. Gamepads on iOS, macOS, Windows and Linux (Android already has buttons and sticks).
 2. Core options UI (region, palette, renderer); the bridge already supports `rr_set_option`.
 3. Recent and favorite rows in the library.
 4. Return to RomRunner automatically when an external emulator exits (desktop).
@@ -380,4 +384,4 @@ RomRunner is getting its own emulators, written in C from public hardware docume
 
 ## Legal
 
-RomRunner doesn't include or download any games, BIOS files, keys or firmware. The emulators it installs are open-source projects, downloaded from their own official releases. Use dumps of games and hardware you own. The libretro cores and EmulatorJS are GPL-licensed: personal and sideloaded use is fine, but publishing to an app store requires GPL compliance (source availability), and stores review emulators differently.
+RomRunner doesn't include any games, BIOS files, keys or firmware. The only games it downloads are the free homebrew in Free games, from Homebrew Hub, whose authors released them under open licenses; My server only downloads from a server you set up. The emulators it installs are open-source projects, downloaded from their own official releases. Use dumps of games and hardware you own. The libretro cores and EmulatorJS are GPL-licensed: personal and sideloaded use is fine, but publishing to an app store requires GPL compliance (source availability), and stores review emulators differently.

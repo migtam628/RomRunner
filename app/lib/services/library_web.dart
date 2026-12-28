@@ -46,6 +46,16 @@ class WebLibrary implements GameLibrary {
   }
 
   @override
+  Future<Game> addDownloaded(String fileName, Console console, Uint8List bytes) async {
+    final name = fileName.split('/').last;
+    final game = Game(title: Game.titleFromFile(name), console: console, fileName: name, bytes: bytes);
+    _games.removeWhere((g) => g.id == game.id);
+    _games.add(game);
+    _games.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    return game;
+  }
+
+  @override
   Future<void> remove(Game game) async => _games.removeWhere((g) => g.id == game.id);
 
   @override

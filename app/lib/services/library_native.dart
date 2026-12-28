@@ -48,6 +48,16 @@ class NativeLibrary implements GameLibrary {
   }
 
   @override
+  Future<Game> addDownloaded(String fileName, Console console, Uint8List bytes) async {
+    final paths = await AppPaths.get();
+    final name = p.basename(fileName);
+    final dest = File(p.join(paths.romsFor(console), name));
+    await dest.parent.create(recursive: true);
+    await dest.writeAsBytes(bytes, flush: true);
+    return Game(title: Game.titleFromFile(name), console: console, fileName: name, path: dest.path);
+  }
+
+  @override
   Future<ImportResult> importFiles(ConsoleResolver resolve) async {
     final picked = await FilePicker.pickFiles(type: FileType.any);
     if (picked.isEmpty) return const ImportResult();

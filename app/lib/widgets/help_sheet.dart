@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../services/ai_help.dart';
 
 /// The in-game help panel: the paused game's screenshot, a question box with
-/// quick questions, and Claude's answers with their sources. The game stays
+/// quick questions, and the AI's answers with their sources. The game stays
 /// paused while it is open.
 class HelpSheet extends StatefulWidget {
   const HelpSheet({super.key, required this.session, required this.screenshot});
@@ -83,7 +83,7 @@ class _HelpSheetState extends State<HelpSheet> {
     } on AiHelpException catch (e) {
       _error = e.message;
     } catch (e) {
-      _error = 'Couldn\'t reach Claude: ${e.toString().split('\n').first}';
+      _error = 'Couldn\'t reach ${_settings?.provider.label ?? 'the AI'}: ${e.toString().split('\n').first}';
     }
     if (!mounted) return;
     setState(() => _busy = false);
@@ -155,7 +155,7 @@ class _HelpSheetState extends State<HelpSheet> {
               if (turns.isEmpty && !_busy) ...[
                 Text(
                   _attach
-                      ? 'Claude will see this screen. Ask anything, or pick a question.'
+                      ? '${s.provider.label} will see this screen. Ask anything, or pick a question.'
                       : 'Ask anything about this game.',
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
@@ -376,16 +376,40 @@ class _Setup extends StatefulWidget {
 
 class _SetupState extends State<_Setup> {
   final _key = TextEditingController();
+  final _server = TextEditingController();
+  final _model = TextEditingController();
+  AiProvider _provider = AiProvider.anthropic;
+
+  @override
+  void initState() {
+    super.initState();
+    AiSettings.load().then((s) {
+      if (mounted) setState(() => _choose(s.provider, s));
+    });
+  }
+
+  void _choose(AiProvider p, [AiSettings? s]) {
+    _provider = p;
+    _server.text = s?.endpoint ?? '';
+    _model.text = p == AiProvider.custom ? (s?.model ?? '') : '';
+  }
 
   @override
   void dispose() {
     _key.dispose();
+    _server.dispose();
+    _model.dispose();
     super.dispose();
   }
 
+  bool get _local => _provider == AiProvider.ollama || _provider == AiProvider.custom;
+
   Future<void> _save() async {
     final s = await AiSettings.load();
-    s.apiKey = _key.text.trim();
+    s.provider = _provider;
+    if (_key.text.trim().isNotEmpty) s.apiKey = _key.text.trim();
+    if (_local) s.endpoint = _server.text.trim();
+    if (_model.text.trim().isNotEmpty) s.model = _model.text.trim();
     await s.save();
     widget.onSaved();
   }
@@ -393,6 +417,7 @@ class _SetupState extends State<_Setup> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final p = _provider;
     return ListView(
       padding: EdgeInsets.fromLTRB(24, 8, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
       children: [
@@ -401,27 +426,75 @@ class _SetupState extends State<_Setup> {
         Text('Get help when you\'re stuck', style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
         const SizedBox(height: 8),
         Text(
-          'Claude looks at your game screen and tells you where to go or how to get past it, '
-          'checking walkthroughs on the web. It uses your own Anthropic API key '
-          '(create one at console.anthropic.com); the key stays on this device.',
+          'An AI looks at your game screen and tells you where to go or how to get past it. '
+          'Pick the one you have a key for; the key stays on this device.',
           style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 20),
-        TextField(
-          controller: _key,
-          obscureText: true,
-          autocorrect: false,
-          decoration: const InputDecoration(labelText: 'Anthropic API key', hintText: 'sk-ant-…', border: OutlineInputBorder()),
-          onSubmitted: (_) => _save(),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final v in AiProvider.values)
+              ChoiceChip(
+                label: Text(v.label),
+                selected: v == p,
+                onSelected: (_) => setState(() => _choose(v)),
+              ),
+          ],
         ),
-        const SizedBox(height: 12),
-        FilledButton(onPressed: _save, child: const Text('Save and continue')),
         const SizedBox(height: 8),
-        TextButton(
-          onPressed: () => launchUrl(Uri.parse('https://console.anthropic.com/settings/keys'), mode: LaunchMode.externalApplication),
-          child: const Text('Get an API key'),
+        Text(
+          [p.company, if (!p.vision) 'text only: it won\'t see the screen', if (p.webSearch) 'can search the web'].join(' · '),
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          textAlign: TextAlign.center,
         ),
+        const SizedBox(height: 16),
+        if (_local) ...[
+          TextField(
+            controller: _server,
+            autocorrect: false,
+            keyboardType: TextInputType.url,
+            decoration: InputDecoration(
+              labelText: 'Server address',
+              hintText: p.baseUrl.isEmpty ? 'http://192.168.1.20:8000/v1' : p.baseUrl,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (p.needsKey || p == AiProvider.custom) ...[
+          TextField(
+            controller: _key,
+            obscureText: true,
+            autocorrect: false,
+            decoration: InputDecoration(
+              labelText: p == AiProvider.custom ? 'API key (optional)' : '${p.company} API key',
+              hintText: p.keyHint,
+              border: const OutlineInputBorder(),
+            ),
+            onSubmitted: (_) => _save(),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (p == AiProvider.custom) ...[
+          TextField(
+            controller: _model,
+            autocorrect: false,
+            decoration: const InputDecoration(labelText: 'Model id', border: OutlineInputBorder()),
+          ),
+          const SizedBox(height: 12),
+        ],
+        FilledButton(onPressed: _save, child: const Text('Save and continue')),
+        if (p.keyUrl.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => launchUrl(Uri.parse(p.keyUrl), mode: LaunchMode.externalApplication),
+            child: Text(p == AiProvider.ollama ? 'Find a vision model for Ollama' : 'Get a ${p.label} API key'),
+          ),
+        ],
       ],
     );
   }

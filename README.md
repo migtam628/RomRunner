@@ -130,6 +130,28 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
   <img src="docs/assets/img/desktop-settings.png" alt="Settings: cover art, app icon and game folders" width="34%">
 </p>
 
+## Your own game server
+
+Keep your dumps on one machine and download them to any device from **Free games → My servers**.
+
+1. Put the games in a folder, ideally in system subfolders (`GBA/`, `PS1/`, `Mega Drive/`…; the same names RomRunner's library understands). Convert multi-file discs (`.cue`/`.bin`) to `.chd` first (`chdman createcd -i game.cue -o game.chd`): a server download is one file.
+2. Make an index, so games show with their titles and systems ([`tool/make_index.py`](tool/make_index.py), standard library only):
+   ```bash
+   python3 make_index.py /srv/roms            # writes /srv/roms/index.json
+   python3 make_index.py /srv/roms --watch    # keeps it up to date as you add games
+   ```
+3. Share the folder over HTTP. At home, `cd /srv/roms && python3 -m http.server 8000` is enough. On a VPS, put a login and HTTPS in front of it, e.g. with [Caddy](https://caddyserver.com):
+   ```
+   roms.example.com {
+     root * /srv/roms
+     basic_auth {
+       mig <hash from `caddy hash-password`>
+     }
+     file_server browse
+   }
+   ```
+4. In RomRunner: **Free games → My servers → Add a server**, with the address (`http://192.168.1.20:8000/` or `https://roms.example.com/`) and the username and password if you set one. Add more servers the same way.
+
 ## Adding games
 
 - **Add ROMs** copies files into RomRunner's library. `.zip` files are unpacked. A lone `.bin` asks which system it belongs to, and a `.cue` sheet keeps its `.bin` tracks together.
@@ -145,7 +167,7 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
 - **Free games** (storefront icon in the library):
   - **Homebrew:** over 100 new games the homebrew community made for NES, Game Boy/Color, GBA, Genesis and DS, from [Homebrew Hub](https://hh.gbdev.io) and open-source projects on GitHub. Only games whose authors released them under an open license (GPL, MIT, zlib, BSD, Creative Commons…) are listed, with the license and source shown on each; tools, tests and fan games on other people's characters are filtered out. One tap downloads a game into the library under its title. The list refreshes itself weekly (`tool/build_catalog.py`, run by `.github/workflows/catalog.yml`), and the app reads the newest list without an update.
   - **itch.io:** links per system to the many more free games shared on itch.io, which download in the browser; add them with Add ROMs.
-  - **My server:** browse and download your own game dumps from a NAS, computer or server: any web folder listing (nginx, Apache, Caddy, a NAS web share, or `python3 -m http.server` in your ROMs folder) or a JSON index. Subfolders named after a system are read too, and `http://user:password@host/roms/` logs in. In the browser build the server has to allow CORS.
+  - **My servers:** add as many of your own servers as you like (Mac, NAS, VPS…), each with a name and an optional login, and browse them one at a time or all together. Any web folder listing works (nginx, Apache, Caddy, a NAS web share, `python3 -m http.server`), and a folder with an `index.json` from `tool/make_index.py` shows proper titles and systems. See [Your own game server](#your-own-game-server). In the browser build the server has to allow CORS.
 - **App icon:** pick one of 12 icons in **Settings → App icon**.
   - **Android, iOS:** changes the launcher / Home Screen icon. On Android the launcher can take a few seconds to update, and some launchers drop a home-screen shortcut, so you may need to add it again.
   - **macOS, Windows, Linux:** changes the Dock, taskbar or window icon while RomRunner is open. The installed app keeps the default icon (Play R) when it isn't running.

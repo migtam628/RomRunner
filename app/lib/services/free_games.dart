@@ -31,6 +31,7 @@ class CatalogGame {
     this.source,
     this.size,
     this.from,
+    this.auth,
   });
 
   final String id;
@@ -55,8 +56,16 @@ class CatalogGame {
   final String? source;
   final int? size;
 
-  /// Where the catalog found it ("Homebrew Hub", "GitHub").
+  /// Where the catalog found it ("Homebrew Hub", "GitHub", a server's name).
   final String? from;
+
+  /// Authorization header for a game on the player's own server.
+  final String? auth;
+
+  CatalogGame withServer(String server, String? authorization) => CatalogGame(
+        id: '$server|$url', title: title, console: console, file: file, url: url, developer: developer,
+        year: year, license: license, assetLicense: assetLicense, description: description, tags: tags,
+        screenshot: screenshot, page: page, source: source, size: size, from: server, auth: authorization);
 
   /// The name the file has in the library.
   String get fileName => file.split('/').last;
@@ -158,21 +167,34 @@ class FreeGames {
     ];
   }
 
-  // ---- My server ----
+  // ---- My servers ----
 
-  /// The player's server: a folder listing (nginx, Apache, Caddy, python -m
-  /// http.server, a NAS share over HTTP) or a JSON index in the catalog's
-  /// format. `https://user:pass@host/roms/` sends basic auth.
-  Future<String?> serverUrl() async {
+  /// The player's own servers (Mac, NAS, VPS...).
+  Future<List<GameServer>> servers() async {
     try {
       final raw = await kv.readKv('free_games');
-      return raw == null ? null : (jsonDecode(raw) as Map)['server'] as String?;
+      if (raw == null) return [];
+      final j = jsonDecode(raw) as Map;
+      final list = j['servers'] as List?;
+      if (list != null) return [for (final e in list.whereType<Map>()) GameServer.fromJson(e.cast<String, dynamic>())];
+      // Before multiple servers: one address.
+      final one = j['server'] as String?;
+      return one == null || one.isEmpty ? [] : [GameServer.fromAddress(one)];
     } catch (_) {
-      return null;
+      return [];
     }
   }
 
-  Future<void> setServerUrl(String? url) => kv.writeKv('free_games', jsonEncode({'server': url}));
+  Future<void> saveServers(List<GameServer> list) =>
+      kv.writeKv('free_games', jsonEncode({'servers': [for (final s in list) s.toJson()]}));
+
+  /// Games on [server], each tagged with the server's name and login.
+  Future<List<CatalogGame>> browse(GameServer server) async {
+    final games = await browseServer(server.typed);
+    final root = normalizeServer(server.typed);
+    final auth = _auth(root)['authorization'];
+    return [for (final g in games) g.withServer(server.name, auth)];
+  }
 
   static Uri normalizeServer(String typed) {
     var t = typed.trim();
@@ -191,22 +213,35 @@ class FreeGames {
 
   Uri _withoutUser(Uri u) => u.userInfo.isEmpty ? u : u.replace(userInfo: '');
 
-  /// Games on the server. Subfolders one level down are listed too, with
-  /// the folder name used to tell ambiguous files apart (e.g. "PS1/").
+  /// Games on the server: its index.json (tool/make_index.py) when there
+  /// is one, otherwise the folder listing, with subfolders one level down
+  /// and their names used to tell ambiguous files apart (e.g. "PS1/").
   Future<List<CatalogGame>> browseServer(String typed) async {
-    final root = normalizeServer(typed);
+    var root = normalizeServer(typed);
     final headers = _auth(root);
-    final body = await _get(_withoutUser(root), headers);
-    final text = utf8.decode(body, allowMalformed: true);
+    String? text;
+    if (root.path.endsWith('/')) {
+      // A folder made with make_index.py has an index.json.
+      try {
+        final idx = utf8.decode(await _get(_withoutUser(root).resolve('index.json'), headers), allowMalformed: true);
+        if (idx.trimLeft().startsWith('{') || idx.trimLeft().startsWith('[')) {
+          text = idx;
+          root = root.resolve('index.json');
+        }
+      } on FreeGamesException catch (e) {
+        if (e.message.contains('login')) rethrow;
+      }
+    }
+    text ??= utf8.decode(await _get(_withoutUser(root), headers), allowMalformed: true);
     if (text.trimLeft().startsWith('{') || text.trimLeft().startsWith('[')) {
-      final games = parseCatalog(text);
+      final base = _withoutUser(root);
       return [
-        for (final g in games)
-          CatalogGame.fromJson({
-            'id': g.id, 'title': g.title, 'system': g.console.name, 'file': g.file,
-            'url': _withoutUser(root).resolve(g.url).toString(), 'developer': g.developer, 'year': g.year,
-            'license': g.license, 'description': g.description, 'screenshot': g.screenshot, 'size': g.size,
-          })!,
+        for (final g in parseCatalog(text))
+          if (g.console.playsHere)
+            CatalogGame(
+              id: base.resolve(g.url).toString(), title: g.title, console: g.console, file: g.file,
+              url: base.resolve(g.url).toString(), developer: g.developer, year: g.year, license: g.license,
+              description: g.description, screenshot: g.screenshot, size: g.size),
       ];
     }
     final games = <CatalogGame>[];
@@ -287,6 +322,7 @@ class FreeGames {
   Future<(String, Uint8List)> download(CatalogGame g, {void Function(double)? onProgress}) async {
     final uri = Uri.parse(g.url);
     final req = http.Request('GET', _withoutUser(uri))..headers.addAll(_auth(uri));
+    if (g.auth != null) req.headers['authorization'] = g.auth!;
     final http.StreamedResponse res;
     try {
       res = await _client.send(req).timeout(const Duration(seconds: 30));
@@ -344,3 +380,41 @@ const itchTags = <Console, String>{
 };
 
 Uri itchUrl(Console c) => Uri.parse('https://itch.io/games/free/tag-${itchTags[c]}');
+
+/// One of the player's own servers.
+class GameServer {
+  GameServer({required this.name, required this.address, this.user = '', this.password = ''});
+
+  factory GameServer.fromAddress(String typed) {
+    final u = FreeGames.normalizeServer(typed);
+    final info = Uri.decodeComponent(u.userInfo);
+    final colon = info.indexOf(':');
+    return GameServer(
+      name: u.host,
+      address: u.replace(userInfo: '').toString(),
+      user: colon < 0 ? info : info.substring(0, colon),
+      password: colon < 0 ? '' : info.substring(colon + 1),
+    );
+  }
+
+  factory GameServer.fromJson(Map<String, dynamic> j) => GameServer(
+        name: j['name'] as String? ?? '',
+        address: j['address'] as String? ?? '',
+        user: j['user'] as String? ?? '',
+        password: j['password'] as String? ?? '',
+      );
+
+  String name;
+  String address;
+  String user;
+  String password;
+
+  Map<String, dynamic> toJson() => {'name': name, 'address': address, 'user': user, 'password': password};
+
+  /// The address with the login in it, as browseServer takes it.
+  String get typed {
+    if (user.isEmpty) return address;
+    final u = FreeGames.normalizeServer(address);
+    return u.replace(userInfo: '${Uri.encodeComponent(user)}:${Uri.encodeComponent(password)}').toString();
+  }
+}

@@ -94,4 +94,51 @@ void main() {
     expect(name, 'game.gba');
     expect(bytes, rom);
   });
+
+  group('My servers', () {
+    test('an old single address becomes a server with its login split out', () {
+      final s = GameServer.fromAddress('http://me:p%40ss@192.168.1.20:8000/roms');
+      expect((s.name, s.address, s.user, s.password), ('192.168.1.20', 'http://192.168.1.20:8000/roms/', 'me', 'p@ss'));
+      expect(Uri.parse(s.typed).userInfo, 'me:p%40ss');
+      expect(GameServer.fromJson(s.toJson()).typed, s.typed);
+    });
+
+    test("a folder's index.json is used when there is one", () async {
+      final paths = <String>[];
+      final client = MockClient((req) async {
+        paths.add(req.url.path);
+        if (req.url.path == '/roms/index.json') {
+          return http.Response(jsonEncode({
+            'games': [
+              {'title': 'Moon Disc', 'system': 'ps1', 'file': 'Moon Disc.chd', 'url': 'PS1/Moon%20Disc.chd', 'size': 1024},
+              {'title': 'Big Disc', 'system': 'ps2', 'file': 'Big Disc.iso', 'url': 'PS2/Big%20Disc.iso'},
+              {'title': 'Pocket Pilots', 'system': 'nds', 'file': 'Pocket Pilots.nds', 'url': 'NDS/Pocket%20Pilots.nds'},
+            ],
+          }), 200);
+        }
+        return http.Response('no listing', 404);
+      });
+      final games = await FreeGames(client: client)
+          .browse(GameServer(name: 'VPS', address: 'https://vps.example/roms/', user: 'mig', password: 'pw'));
+      expect(paths, ['/roms/index.json']);
+      expect(games.map((g) => '${g.console.name}:${g.title}'), ['PS1:Moon Disc', 'DS:Pocket Pilots'],
+          reason: 'only systems RomRunner plays itself');
+      expect(games.first.url, 'https://vps.example/roms/PS1/Moon%20Disc.chd');
+      expect(games.first.from, 'VPS');
+      expect(games.first.id, startsWith('VPS|'));
+      expect(games.first.auth, 'Basic ${base64Encode(utf8.encode('mig:pw'))}');
+    });
+
+    test("downloads from a server send the server's login", () async {
+      String? auth;
+      final client = MockClient((req) async {
+        auth = req.headers['authorization'];
+        return http.Response.bytes([1, 2, 3], 200);
+      });
+      final g = CatalogGame(id: 'x', title: 'X', console: Console.gba, file: 'x.gba', url: 'https://vps.example/x.gba')
+          .withServer('VPS', 'Basic abc');
+      await FreeGames(client: client).download(g);
+      expect(auth, 'Basic abc');
+    });
+  });
 }

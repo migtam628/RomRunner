@@ -69,7 +69,7 @@ class _FreeGamesScreenState extends State<FreeGamesScreen> {
         child: Scaffold(
           appBar: AppBar(
             title: const Text('Free games'),
-            bottom: const TabBar(tabs: [Tab(text: 'Homebrew'), Tab(text: 'My server')]),
+            bottom: const TabBar(tabs: [Tab(text: 'Homebrew'), Tab(text: 'My servers')]),
           ),
           body: TabBarView(
             children: [
@@ -455,11 +455,13 @@ class _ServerTab extends StatefulWidget {
 }
 
 class _ServerTabState extends State<_ServerTab> with AutomaticKeepAliveClientMixin {
-  final _url = TextEditingController();
-  List<CatalogGame>? _games;
-  String? _error;
-  bool _loading = false;
+  List<GameServer> _servers = [];
+  final Map<String, List<CatalogGame>> _games = {}; // by server name
+  final Map<String, String> _errors = {};
+  final Set<String> _loading = {};
+  String? _selected; // null: all servers
   String _query = '';
+  bool _ready = false;
 
   @override
   bool get wantKeepAlive => true;
@@ -467,38 +469,57 @@ class _ServerTabState extends State<_ServerTab> with AutomaticKeepAliveClientMix
   @override
   void initState() {
     super.initState();
-    widget.free.serverUrl().then((u) {
-      if (u != null && u.isNotEmpty && mounted) {
-        _url.text = u;
-        _browse();
+    widget.free.servers().then((list) {
+      if (!mounted) return;
+      setState(() {
+        _servers = list;
+        _ready = true;
+      });
+      for (final s in list) {
+        _browse(s);
       }
     });
   }
 
-  @override
-  void dispose() {
-    _url.dispose();
-    super.dispose();
-  }
-
-  Future<void> _browse() async {
-    final u = _url.text.trim();
-    if (u.isEmpty) return;
+  Future<void> _browse(GameServer s) async {
     setState(() {
-      _loading = true;
-      _error = null;
+      _loading.add(s.name);
+      _errors.remove(s.name);
     });
     try {
-      final games = await widget.free.browseServer(u);
-      await widget.free.setServerUrl(u);
-      if (mounted) setState(() => _games = games);
+      final games = await widget.free.browse(s);
+      if (mounted) setState(() => _games[s.name] = games);
     } on FreeGamesException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _errors[s.name] = e.message);
     } catch (e) {
-      if (mounted) setState(() => _error = 'Couldn\'t read that address: $e');
+      if (mounted) setState(() => _errors[s.name] = 'Couldn\'t read ${s.address}: $e');
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) setState(() => _loading.remove(s.name));
     }
+  }
+
+  Future<void> _edit([GameServer? existing]) async {
+    final result = await showDialog<_ServerEdit>(
+      context: context,
+      builder: (_) => _ServerDialog(server: existing, taken: {for (final s in _servers) if (s != existing) s.name}),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      if (existing != null) {
+        _games.remove(existing.name);
+        _errors.remove(existing.name);
+        if (_selected == existing.name) _selected = result.server?.name;
+      }
+      if (result.server == null) {
+        _servers.remove(existing);
+      } else if (existing != null) {
+        _servers[_servers.indexOf(existing)] = result.server!;
+      } else {
+        _servers.add(result.server!);
+      }
+    });
+    await widget.free.saveServers(_servers);
+    if (result.server != null) await _browse(result.server!);
   }
 
   @override
@@ -506,60 +527,101 @@ class _ServerTabState extends State<_ServerTab> with AutomaticKeepAliveClientMix
     super.build(context);
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    final games = _games
-        ?.where((g) => _query.isEmpty || g.title.toLowerCase().contains(_query.toLowerCase()))
-        .toList();
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text(
-          'Download your own game dumps from your NAS, computer or server to this device. Point RomRunner at '
-          'a web folder listing (nginx, Apache, Caddy, a NAS web share, or "python3 -m http.server" in your '
-          'ROMs folder) or at a JSON index.',
-          style: muted,
-        ),
-        const SizedBox(height: 12),
-        Row(children: [
-          Expanded(
-            child: TextField(
-              controller: _url,
-              autocorrect: false,
-              keyboardType: TextInputType.url,
-              decoration: const InputDecoration(
-                labelText: 'Server address',
-                hintText: 'http://192.168.1.20:8000/roms/',
-                border: OutlineInputBorder(),
-              ),
-              onSubmitted: (_) => _browse(),
-            ),
-          ),
-          const SizedBox(width: 8),
-          FilledButton(onPressed: _loading ? null : _browse, child: Text(_loading ? 'Loading…' : 'Browse')),
-        ]),
-        const SizedBox(height: 6),
-        Text('Subfolders named after a system (GBA/, PS1/, Genesis/…) are read too. For a login, use '
-            'http://user:password@host/roms/.',
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-        if (_error != null) ...[
+    if (!_ready) return const Center(child: CircularProgressIndicator());
+    if (_servers.isEmpty) {
+      return ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          Icon(Icons.dns_outlined, size: 44, color: theme.colorScheme.primary),
           const SizedBox(height: 12),
-          Card(
-            color: theme.colorScheme.errorContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(_error!, style: TextStyle(color: theme.colorScheme.onErrorContainer)),
+          Text('Your own game servers', style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          Text(
+            'Download the games you dumped yourself from your computer, NAS or VPS to this device. Add as many '
+            'servers as you like: a web folder listing (nginx, Apache, Caddy, a NAS web share, or '
+            '"python3 -m http.server" in your ROMs folder), or a folder with an index.json made by RomRunner\'s '
+            'make_index.py.',
+            style: muted,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          Center(child: FilledButton.icon(onPressed: _edit, icon: const Icon(Icons.add), label: const Text('Add a server'))),
+        ],
+      );
+    }
+    final shown = <CatalogGame>[
+      for (final s in _servers)
+        if (_selected == null || _selected == s.name) ...?_games[s.name],
+    ].where((g) => _query.isEmpty || g.title.toLowerCase().contains(_query.toLowerCase())).toList()
+      ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    final total = _servers.fold<int>(0, (n, s) => n + (_games[s.name]?.length ?? 0));
+    return RefreshIndicator(
+      onRefresh: () => Future.wait([for (final s in _servers) _browse(s)]),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        children: [
+          SizedBox(
+            height: 44,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text('All ($total)'),
+                    selected: _selected == null,
+                    onSelected: (_) => setState(() => _selected = null),
+                  ),
+                ),
+                for (final s in _servers)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: GestureDetector(
+                      onLongPress: () => _edit(s),
+                      child: ChoiceChip(
+                        avatar: _loading.contains(s.name)
+                            ? const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                            : _errors.containsKey(s.name)
+                                ? Icon(Icons.error_outline, size: 16, color: theme.colorScheme.error)
+                                : null,
+                        label: Text('${s.name} (${_games[s.name]?.length ?? 0})'),
+                        selected: _selected == s.name,
+                        onSelected: (_) => setState(() => _selected = s.name),
+                      ),
+                    ),
+                  ),
+                ActionChip(avatar: const Icon(Icons.add, size: 16), label: const Text('Add'), onPressed: _edit),
+              ],
             ),
           ),
-        ],
-        if (games != null) ...[
-          const SizedBox(height: 16),
-          if (_games!.length > 8)
-            TextField(
-              decoration: const InputDecoration(prefixIcon: Icon(Icons.search_rounded), hintText: 'Search', isDense: true),
-              onChanged: (v) => setState(() => _query = v),
+          if (_selected != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _edit(_servers.firstWhere((s) => s.name == _selected)),
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                label: Text('Edit $_selected'),
+              ),
+            ),
+          for (final e in _errors.entries)
+            if (_selected == null || _selected == e.key)
+              Card(
+                color: theme.colorScheme.errorContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text('${e.key}: ${e.value}', style: TextStyle(color: theme.colorScheme.onErrorContainer)),
+                ),
+              ),
+          if (total > 8)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: TextField(
+                decoration: const InputDecoration(prefixIcon: Icon(Icons.search_rounded), hintText: 'Search', isDense: true),
+                onChanged: (v) => setState(() => _query = v),
+              ),
             ),
           const SizedBox(height: 8),
-          Text('${_games!.length} games found', style: muted),
-          for (final g in games)
+          for (final g in shown)
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: CircleAvatar(
@@ -568,7 +630,13 @@ class _ServerTabState extends State<_ServerTab> with AutomaticKeepAliveClientMix
                     style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color.lerp(g.console.color, Colors.white, 0.4))),
               ),
               title: Text(g.title),
-              subtitle: Text(g.fileName, maxLines: 1, overflow: TextOverflow.ellipsis),
+              subtitle: Text(
+                [if (_selected == null && _servers.length > 1) g.from ?? '', g.console.name, if (g.size != null && g.size! > 0) _size(g.size!)]
+                    .where((x) => x.isNotEmpty)
+                    .join(' · '),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               trailing: _DownloadButton(
                 owned: widget.owns(g),
                 progress: widget.progress[g.id],
@@ -580,7 +648,125 @@ class _ServerTabState extends State<_ServerTab> with AutomaticKeepAliveClientMix
                 },
               ),
             ),
+          if (shown.isEmpty && _loading.isEmpty && _errors.isEmpty)
+            Padding(padding: const EdgeInsets.all(24), child: Text('No games found.', style: muted, textAlign: TextAlign.center)),
+          const SizedBox(height: 12),
+          Text('Long-press a server to edit or remove it. Pull down to refresh.', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ],
+      ),
+    );
+  }
+
+  static String _size(int b) => b >= 1 << 30
+      ? '${(b / (1 << 30)).toStringAsFixed(1)} GB'
+      : b >= 1 << 20
+          ? '${(b / (1 << 20)).toStringAsFixed(0)} MB'
+          : '${(b / 1024).ceil()} KB';
+}
+
+class _ServerEdit {
+  const _ServerEdit(this.server);
+
+  /// null: remove.
+  final GameServer? server;
+}
+
+class _ServerDialog extends StatefulWidget {
+  const _ServerDialog({this.server, required this.taken});
+  final GameServer? server;
+  final Set<String> taken;
+
+  @override
+  State<_ServerDialog> createState() => _ServerDialogState();
+}
+
+class _ServerDialogState extends State<_ServerDialog> {
+  late final _name = TextEditingController(text: widget.server?.name ?? '');
+  late final _address = TextEditingController(text: widget.server?.address ?? '');
+  late final _user = TextEditingController(text: widget.server?.user ?? '');
+  late final _password = TextEditingController(text: widget.server?.password ?? '');
+  String? _error;
+
+  @override
+  void dispose() {
+    for (final c in [_name, _address, _user, _password]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _save() {
+    final address = _address.text.trim();
+    if (address.isEmpty) return setState(() => _error = 'Enter the server\'s address.');
+    final Uri uri;
+    try {
+      uri = FreeGames.normalizeServer(address);
+    } catch (_) {
+      return setState(() => _error = 'That doesn\'t look like an address.');
+    }
+    var name = _name.text.trim();
+    if (name.isEmpty) name = uri.host;
+    if (widget.taken.contains(name)) return setState(() => _error = 'You already have a server called $name.');
+    Navigator.of(context).pop(_ServerEdit(GameServer(
+      name: name,
+      address: uri.replace(userInfo: '').toString(),
+      user: _user.text.trim(),
+      password: _password.text,
+    )));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.server == null ? 'Add a server' : 'Edit server'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _name,
+              autofocus: true,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'Name', hintText: 'Mac mini, NAS, VPS…'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _address,
+              autocorrect: false,
+              keyboardType: TextInputType.url,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'Address', hintText: 'http://192.168.1.20:8000/roms/'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _user,
+              autocorrect: false,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'Username (optional)'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _password,
+              obscureText: true,
+              autocorrect: false,
+              decoration: const InputDecoration(labelText: 'Password (optional)'),
+              onSubmitted: (_) => _save(),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        if (widget.server != null)
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(const _ServerEdit(null)),
+            child: Text('Remove', style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          ),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        FilledButton(onPressed: _save, child: const Text('Save')),
       ],
     );
   }

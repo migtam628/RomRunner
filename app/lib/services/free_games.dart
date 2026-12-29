@@ -30,6 +30,7 @@ class CatalogGame {
     this.page,
     this.source,
     this.size,
+    this.from,
   });
 
   final String id;
@@ -54,6 +55,9 @@ class CatalogGame {
   final String? source;
   final int? size;
 
+  /// Where the catalog found it ("Homebrew Hub", "GitHub").
+  final String? from;
+
   /// The name the file has in the library.
   String get fileName => file.split('/').last;
 
@@ -66,19 +70,20 @@ class CatalogGame {
     return safe.isEmpty || ext.isEmpty ? downloaded : '$safe.$ext';
   }
 
-  static Console? _console(String? s) => switch (s) {
+  static Console? consoleFor(String? s) => switch (s) {
         'gb' || 'gbc' => Console.gb,
         'gba' => Console.gba,
         'nes' => Console.nes,
         null => null,
-        _ => Console.values.where((c) => c.name.toLowerCase() == s.toLowerCase()).firstOrNull,
+        // Enum identifiers: snes, genesis, pce, a2600, nds, lynx, ...
+        _ => Console.values.where((c) => c.toString().split('.').last == s).firstOrNull,
       };
 
   static CatalogGame? fromJson(Map<String, dynamic> j) {
     final url = j['url'] as String?;
     final file = (j['file'] as String?) ?? (url == null ? null : Uri.decodeComponent(Uri.parse(url).pathSegments.last));
     if (url == null || file == null) return null;
-    final console = _console(j['system'] as String?) ?? Console.fromExtension(file.split('.').last.toLowerCase());
+    final console = consoleFor(j['system'] as String?) ?? Console.fromExtension(file.split('.').last.toLowerCase());
     if (console == null) return null;
     return CatalogGame(
       id: (j['id'] as String?) ?? url,
@@ -96,6 +101,7 @@ class CatalogGame {
       page: j['page'] as String?,
       source: j['source'] as String?,
       size: (j['size'] as num?)?.toInt(),
+      from: j['from'] as String?,
     );
   }
 
@@ -323,3 +329,18 @@ String licenseName(String? id) => switch (id) {
       'CC0-1.0' => 'Public domain (CC0)',
       _ => id,
     };
+
+/// Places with many more free homebrew games that can't be downloaded
+/// automatically (download them there, then use Add ROMs): itch.io tags.
+const itchTags = <Console, String>{
+  Console.nes: 'nes',
+  Console.gb: 'gameboy',
+  Console.gba: 'game-boy-advance',
+  Console.snes: 'snes',
+  Console.genesis: 'sega-genesis',
+  Console.nds: 'nintendo-ds',
+  Console.pce: 'pc-engine',
+  Console.a2600: 'atari-2600',
+};
+
+Uri itchUrl(Console c) => Uri.parse('https://itch.io/games/free/tag-${itchTags[c]}');

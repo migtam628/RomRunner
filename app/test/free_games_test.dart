@@ -28,6 +28,16 @@ void main() {
     expect(mine.libraryName('Mine (USA).gb'), 'Mine (USA).gb');
   });
 
+  test('catalog systems are read by enum id, beyond the Homebrew Hub ones', () {
+    expect(CatalogGame.consoleFor('pce'), Console.pce);
+    expect(CatalogGame.consoleFor('a2600'), Console.a2600);
+    expect(CatalogGame.consoleFor('genesis'), Console.genesis);
+    expect(CatalogGame.consoleFor('gbc'), Console.gb);
+    final g = CatalogGame.fromJson({'title': 'T', 'system': 'snes', 'file': 't.sfc', 'url': 'https://x/t.sfc', 'from': 'GitHub'})!;
+    expect((g.console, g.from), (Console.snes, 'GitHub'));
+    expect(itchTags.keys, contains(Console.genesis));
+  });
+
   test('server addresses are normalised', () {
     expect(FreeGames.normalizeServer('192.168.1.20:8000/roms').toString(), 'http://192.168.1.20:8000/roms/');
     expect(FreeGames.normalizeServer('nas.local/games/').toString(), 'http://nas.local/games/');

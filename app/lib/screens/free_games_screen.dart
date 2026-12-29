@@ -136,7 +136,8 @@ class _CatalogTabState extends State<_CatalogTab> with AutomaticKeepAliveClientM
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
               child: Text(
                 'New games made by the homebrew community for classic systems. Each one is free, and its '
-                'authors allow it to be shared under the license shown. From Homebrew Hub.',
+                'authors allow it to be shared under the license shown. From Homebrew Hub and open-source '
+                'projects on GitHub.',
                 style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
@@ -192,6 +193,7 @@ class _CatalogTabState extends State<_CatalogTab> with AutomaticKeepAliveClientM
               ),
             ),
           ),
+          SliverToBoxAdapter(child: _ItchCard(console: _filter)),
         ],
       ),
     );
@@ -360,9 +362,12 @@ class _Details extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.verified_outlined),
             title: Text('License: ${licenseName(game.license)}'),
-            subtitle: Text(game.assetLicense != null
-                ? 'Art and music: ${licenseName(game.assetLicense)}'
-                : 'Free to download, play and share under this license'),
+            subtitle: Text([
+              game.assetLicense != null
+                  ? 'Art and music: ${licenseName(game.assetLicense)}'
+                  : 'Free to download, play and share under this license',
+              if (game.from != null) 'From ${game.from}',
+            ].join(' · ')),
           ),
         Wrap(spacing: 8, children: [
           if (game.page != null)
@@ -387,6 +392,53 @@ class _Details extends StatelessWidget {
           label: Text(owned ? 'In your library' : progress != null ? 'Downloading…' : 'Download to library'),
         ),
       ],
+    );
+  }
+}
+
+/// Links to itch.io, where many more free homebrew games live; those are
+/// downloaded in the browser and added with Add ROMs.
+class _ItchCard extends StatelessWidget {
+  const _ItchCard({this.console});
+  final Console? console;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final systems = console == null ? itchTags.keys.toList() : [if (itchTags.containsKey(console)) console!];
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 28),
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('More free homebrew on itch.io', style: theme.textTheme.titleSmall),
+              const SizedBox(height: 4),
+              Text(
+                'Hundreds more free games, shared by their makers. Download one in your browser, then add it '
+                'with Add ROMs.',
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final c in systems)
+                    ActionChip(
+                      avatar: const Icon(Icons.open_in_new_rounded, size: 16),
+                      label: Text(c.name),
+                      onPressed: () => launchUrl(itchUrl(c), mode: LaunchMode.externalApplication),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

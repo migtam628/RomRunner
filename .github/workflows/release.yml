@@ -186,7 +186,7 @@ jobs:
   macos:
     name: macOS
     needs: version
-    runs-on: macos-latest
+    runs-on: macos-15   # macos-latest (macos-26) jobs kept waiting for runners until cancelled
     steps:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
@@ -220,7 +220,7 @@ jobs:
   ios:
     name: iOS (unsigned)
     needs: version
-    runs-on: macos-latest
+    runs-on: macos-15   # macos-latest (macos-26) jobs kept waiting for runners until cancelled
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5

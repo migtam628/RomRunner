@@ -68,31 +68,6 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-das-bhaskar-aethershell",
-   "title": "AetherShell",
-   "system": "nds",
-   "developer": "das-bhaskar",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Draw on your Nintendo DSi. Watch it come alive in AR on your iPhone.",
-   "tags": [
-    "arkit",
-    "augmented-reality",
-    "flipnote",
-    "gemini",
-    "ios"
-   ],
-   "file": "aethershell.nds",
-   "url": "https://github.com/das-bhaskar/AetherShell/releases/download/v2.0.1/aethershell.nds",
-   "size": 361472,
-   "screenshot": "https://img.youtube.com/vi/I389PbAJmVE/0.jpg",
-   "page": "https://github.com/das-bhaskar/AetherShell",
-   "source": "https://github.com/das-bhaskar/AetherShell",
-   "stars": 7,
-   "from": "GitHub"
-  },
-  {
    "id": "aevilia",
    "title": "Aevilia",
    "system": "gb",
@@ -154,29 +129,6 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-alya-can-eat-alya-bangers",
-   "title": "Alya bangers",
-   "system": "nds",
-   "developer": "alya-can-eat",
-   "year": "2026",
-   "license": "GPL-3.0",
-   "assetLicense": null,
-   "description": "Music player for the Nintendo DS",
-   "tags": [
-    "audio-player",
-    "nds",
-    "nintendo-ds"
-   ],
-   "file": "alya-bangers-1.1.nds",
-   "url": "https://github.com/alya-can-eat/alya-bangers/releases/download/1.1/alya-bangers-1.1.nds",
-   "size": 431104,
-   "screenshot": "https://raw.githubusercontent.com/alya-can-eat/alya-bangers/main/docs/nds/img/player.png",
-   "page": "https://github.com/alya-can-eat/alya-bangers",
-   "source": "https://github.com/alya-can-eat/alya-bangers",
-   "stars": 2,
-   "from": "GitHub"
-  },
-  {
    "id": "annalog",
    "title": "Annalog",
    "system": "nes",
@@ -196,29 +148,6 @@
    "page": "https://hh.gbdev.io/game/annalog",
    "source": "https://github.com/mdsteele/annalog",
    "from": "Homebrew Hub"
-  },
-  {
-   "id": "gh-slushi-github-apoorimitiation-ds",
-   "title": "APoorImitiation DS",
-   "system": "nds",
-   "developer": "Slushi-Github",
-   "year": "2025",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "The song “A Poor Imitation” by S-Ame played from... A Nintendo DSi? And MADE WITH HAXE?!",
-   "tags": [
-    "haxe",
-    "haxe-externs",
-    "nintendo-ds"
-   ],
-   "file": "APoorImitationNDS.nds",
-   "url": "https://github.com/Slushi-Github/APoorImitiation-DS/releases/download/1.0.0/APoorImitationNDS.nds",
-   "size": 26901504,
-   "screenshot": "https://raw.githubusercontent.com/Slushi-Github/APoorImitiation-DS/main/docs/MelonDS.png",
-   "page": "https://github.com/Slushi-Github/APoorImitiation-DS",
-   "source": "https://github.com/Slushi-Github/APoorImitiation-DS",
-   "stars": 0,
-   "from": "GitHub"
   },
   {
    "id": "attack-on-voxelburg",
@@ -242,7 +171,7 @@
   },
   {
    "id": "gh-ivanivorontsov-sudo-batrachomyomachia-md",
-   "title": "Batrachomyomachia md",
+   "title": "Batrachomyomachia",
    "system": "genesis",
    "developer": "ivanivorontsov-sudo",
    "year": "2026",
@@ -331,31 +260,6 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-joyrider3774-blockdude_embedded",
-   "title": "Blockdude embedded",
-   "system": "gba",
-   "developer": "joyrider3774",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Blokdude is a remake of the well known TI Caluculator game from Brandon Sterner as well as the blockman game from Soleau Software for embedded systems, consoles and handhelds",
-   "tags": [
-    "3ds-game",
-    "chgame",
-    "dos-game",
-    "game",
-    "gamebuino-meta"
-   ],
-   "file": "GBA_Blockdude.gba",
-   "url": "https://github.com/joyrider3774/blockdude_embedded/releases/download/v1.1/GBA_Blockdude.gba",
-   "size": 309304,
-   "screenshot": "https://raw.githubusercontent.com/joyrider3774/blockdude_embedded/master/metadata/screenshots/title.png",
-   "page": "https://github.com/joyrider3774/blockdude_embedded",
-   "source": "https://github.com/joyrider3774/blockdude_embedded",
-   "stars": 0,
-   "from": "GitHub"
-  },
-  {
    "id": "bloxorz-gba",
    "title": "BLOXORZ.gba",
    "system": "gba",
@@ -418,33 +322,8 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-zzxzzk115-catmariogb",
-   "title": "CatMarioGB",
-   "system": "gb",
-   "developer": "zzxzzk115",
-   "year": "2022",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "GB verion of CatMario.",
-   "tags": [
-    "catmario",
-    "gameboy",
-    "gameboy-color",
-    "gb-studio",
-    "platformer-game"
-   ],
-   "file": "catmario_demo_4.gb",
-   "url": "https://github.com/zzxzzk115/CatMarioGB/releases/download/DemoVersion4/catmario_demo_4.gb",
-   "size": 131072,
-   "screenshot": "https://raw.githubusercontent.com/zzxzzk115/CatMarioGB/main/screenshots/title.png",
-   "page": "https://github.com/zzxzzk115/CatMarioGB",
-   "source": "https://github.com/zzxzzk115/CatMarioGB",
-   "stars": 3,
-   "from": "GitHub"
-  },
-  {
    "id": "gh-joyrider3774-checkers_embedded",
-   "title": "Checkers embedded",
+   "title": "Checkers",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -552,31 +431,6 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-pandymic-delve-nds",
-   "title": "Delve nds",
-   "system": "nds",
-   "developer": "pandymic",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Delve: an endless room-to-room action roguelike for the Nintendo DS. Isometric 3D rooms, pixel-art sprites, four areas with bosses, boons and permanent upgrades. Built with BlocksDS and Nitro Engine. MIT.",
-   "tags": [
-    "blocksds",
-    "c",
-    "game",
-    "isometric",
-    "libnds"
-   ],
-   "file": "delve-v2.5.1.nds",
-   "url": "https://github.com/pandymic/delve-nds/releases/download/v2.5.1/delve-v2.5.1.nds",
-   "size": 2520064,
-   "screenshot": "https://raw.githubusercontent.com/pandymic/delve-nds/main/screenshots/camp.png",
-   "page": "https://github.com/pandymic/delve-nds",
-   "source": "https://github.com/pandymic/delve-nds",
-   "stars": 2,
-   "from": "GitHub"
-  },
-  {
    "id": "gh-pjperez-dmgformer",
    "title": "Dmgformer",
    "system": "gb",
@@ -645,71 +499,6 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-korbosoft-ds-micpassthrough",
-   "title": "Ds micpassthrough",
-   "system": "nds",
-   "developer": "korbosoft",
-   "year": "2025",
-   "license": "GPL-3.0",
-   "assetLicense": null,
-   "description": "Pass a Nintendo DS microphone to your PC",
-   "tags": [
-    "nintendo-ds"
-   ],
-   "file": "ds-micpassthrough.nds",
-   "url": "https://github.com/korbosoft/ds-micpassthrough/releases/download/v2.1.0/ds-micpassthrough.nds",
-   "size": 179200,
-   "screenshot": null,
-   "page": "https://github.com/korbosoft/ds-micpassthrough",
-   "source": "https://github.com/korbosoft/ds-micpassthrough",
-   "stars": 14,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-skoope-code-dsiphotosync-for-twlmenu",
-   "title": "DSiPhotoSync for TWLMenu",
-   "system": "nds",
-   "developer": "skoope-code",
-   "year": "2026",
-   "license": "GPL-3.0",
-   "assetLicense": null,
-   "description": "DSi homebrew app for restoring the stock top screen photo slideshow in TWiLight Menu++",
-   "tags": [],
-   "file": "DSiPhotoSync.nds",
-   "url": "https://github.com/skoope-code/DSiPhotoSync-for-TWLMenu/releases/download/v1.1.2/DSiPhotoSync.nds",
-   "size": 326656,
-   "screenshot": null,
-   "page": "https://github.com/skoope-code/DSiPhotoSync-for-TWLMenu",
-   "source": "https://github.com/skoope-code/DSiPhotoSync-for-TWLMenu",
-   "stars": 5,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-snakeyfr-dsmedic",
-   "title": "DSMedic",
-   "system": "nds",
-   "developer": "snakeyfr",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Health check and repair app for the Nintendo DSi, DSi XL, DS and DS Lite. Tests the NAND, battery, SD card, touch screen, buttons, screens, sound, cameras and Wi-Fi, gives a health score, and repairs many problems. Homebrew for TWiLight Menu++ and flashcarts.",
-   "tags": [
-    "battery-health",
-    "blocksds",
-    "diagnostics",
-    "ds-lite",
-    "dsi"
-   ],
-   "file": "DSMedic_DSpico.nds",
-   "url": "https://github.com/snakeyfr/DSMedic/releases/download/v1.5.0/DSMedic_DSpico.nds",
-   "size": 1061888,
-   "screenshot": "https://raw.githubusercontent.com/snakeyfr/DSMedic/main/docs/screenshots/01_check.png",
-   "page": "https://github.com/snakeyfr/DSMedic",
-   "source": "https://github.com/snakeyfr/DSMedic",
-   "stars": 6,
-   "from": "GitHub"
-  },
-  {
    "id": "dungeon-master",
    "title": "Dungeon Master",
    "system": "gba",
@@ -754,7 +543,7 @@
   },
   {
    "id": "gh-joyrider3774-dynamate_embedded",
-   "title": "Dynamate embedded",
+   "title": "Dynamate",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -870,54 +659,6 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-plazzzma-ezflash2-ds-manager",
-   "title": "Ezflash2 ds manager",
-   "system": "nds",
-   "developer": "Plazzzma",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Write, delete and back up games and saves on an EZ-Flash II GBA flash cart from a Nintendo DS - no original writer needed",
-   "tags": [
-    "ez-flash",
-    "flashcart",
-    "gba",
-    "nintendo-ds",
-    "reverse-engineering"
-   ],
-   "file": "ezf2tool.nds",
-   "url": "https://github.com/Plazzzma/ezflash2-ds-manager/releases/download/v1.4.0/ezf2tool.nds",
-   "size": 378880,
-   "screenshot": null,
-   "page": "https://github.com/Plazzzma/ezflash2-ds-manager",
-   "source": "https://github.com/Plazzzma/ezflash2-ds-manager",
-   "stars": 0,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-cizzuk-falll-4gb",
-   "title": "Falll 4gb",
-   "system": "gb",
-   "developer": "Cizzuk",
-   "year": "2025",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "FALLLL ported with GBDK",
-   "tags": [
-    "gameboy",
-    "gameboy-color",
-    "gbdk-2020"
-   ],
-   "file": "FALLLL.gb",
-   "url": "https://github.com/Cizzuk/falll-4gb/releases/download/release/FALLLL.gb",
-   "size": 32768,
-   "screenshot": "https://raw.githubusercontent.com/Cizzuk/falll-4gb/main/preview.png",
-   "page": "https://github.com/Cizzuk/falll-4gb",
-   "source": "https://github.com/Cizzuk/falll-4gb",
-   "stars": 1,
-   "from": "GitHub"
-  },
-  {
    "id": "feline",
    "title": "Feline",
    "system": "gba",
@@ -983,7 +724,7 @@
   },
   {
    "id": "gh-joyrider3774-formula1_embedded",
-   "title": "Formula1 embedded",
+   "title": "Formula1",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -1048,30 +789,8 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-kkimigawa-gameboy-minesweeper",
-   "title": "Gameboy minesweeper",
-   "system": "gb",
-   "developer": "kkimigawa",
-   "year": "2021",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "GameBoy minesweeper by GBDK",
-   "tags": [
-    "gameboy",
-    "minesweeper"
-   ],
-   "file": "minesweeper.gb",
-   "url": "https://github.com/kkimigawa/gameboy-minesweeper/releases/download/1.0.1/minesweeper.gb",
-   "size": 32768,
-   "screenshot": "https://user-images.githubusercontent.com/13421166/123121027-cc646a00-d47f-11eb-9cd5-ade711e286fc.png",
-   "page": "https://github.com/kkimigawa/gameboy-minesweeper",
-   "source": "https://github.com/kkimigawa/gameboy-minesweeper",
-   "stars": 1,
-   "from": "GitHub"
-  },
-  {
    "id": "gh-wyattferguson-gameoflife-gb",
-   "title": "Gameoflife gb",
+   "title": "Gameoflife",
    "system": "gb",
    "developer": "wyattferguson",
    "year": "2022",
@@ -1090,31 +809,6 @@
    "page": "https://github.com/wyattferguson/gameoflife-gb",
    "source": "https://github.com/wyattferguson/gameoflife-gb",
    "stars": 15,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-pomdap-gb-studio-ci-example",
-   "title": "Gb studio ci example",
-   "system": "gb",
-   "developer": "Pomdap",
-   "year": "2025",
-   "license": "CC0-1.0",
-   "assetLicense": null,
-   "description": "A GB Studio project template with CI/CD GitHub Actions integration, powered by gb-studio-ci.",
-   "tags": [
-    "ci-cd",
-    "game-development",
-    "gameboy",
-    "gbstudio",
-    "template"
-   ],
-   "file": "gb-studio-ci-example.gb",
-   "url": "https://github.com/Pomdap/gb-studio-ci-example/releases/download/v1.0/gb-studio-ci-example.gb",
-   "size": 65536,
-   "screenshot": null,
-   "page": "https://github.com/Pomdap/gb-studio-ci-example",
-   "source": "https://github.com/Pomdap/gb-studio-ci-example",
-   "stars": 2,
    "from": "GitHub"
   },
   {
@@ -1160,30 +854,6 @@
    "page": "https://github.com/cajunpanda/gba-audio-test",
    "source": "https://github.com/cajunpanda/gba-audio-test",
    "stars": 0,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-yanorei32-gba-brainfuck",
-   "title": "Gba brainfuck",
-   "system": "gba",
-   "developer": "yanorei32",
-   "year": "2019",
-   "license": "BSD-2-Clause",
-   "assetLicense": null,
-   "description": "Brainfuck interpreter for GameBoy Advance!",
-   "tags": [
-    "brainfuck",
-    "brainfuck-interpreter",
-    "gba-game",
-    "gba-rom"
-   ],
-   "file": "gba-brainfuck.gba",
-   "url": "https://github.com/yanorei32/gba-brainfuck/releases/download/1.0/gba-brainfuck.gba",
-   "size": 62832,
-   "screenshot": null,
-   "page": "https://github.com/yanorei32/gba-brainfuck",
-   "source": "https://github.com/yanorei32/gba-brainfuck",
-   "stars": 13,
    "from": "GitHub"
   },
   {
@@ -1295,30 +965,6 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-misael-art-genesis-forge",
-   "title": "Genesis forge",
-   "system": "genesis",
-   "developer": "Misael-art",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Fábrica metodológica de jogos para Sega Mega Drive/Genesis com SGDK e agentes de IA.",
-   "tags": [
-    "ai-agents",
-    "gamedev",
-    "mega-drive",
-    "sega-genesis"
-   ],
-   "file": "hamoopig-first-rom.bin",
-   "url": "https://github.com/Misael-art/genesis-forge/releases/download/hamoopig-original-v001-recovered-20260922/hamoopig-first-rom.bin",
-   "size": 2490368,
-   "screenshot": null,
-   "page": "https://github.com/Misael-art/genesis-forge",
-   "source": "https://github.com/Misael-art/genesis-forge",
-   "stars": 0,
-   "from": "GitHub"
-  },
-  {
    "id": "glaciadungeon",
    "title": "Glacia Dungeon",
    "system": "gba",
@@ -1361,28 +1007,6 @@
    "page": "https://github.com/SpectatorEx/Gnome-Runner",
    "source": "https://github.com/SpectatorEx/Gnome-Runner",
    "stars": 6,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-ds-homebrew-godmode9i",
-   "title": "GodMode9i",
-   "system": "nds",
-   "developer": "DS-Homebrew",
-   "year": "2026",
-   "license": "GPL-3.0",
-   "assetLicense": null,
-   "description": "GodMode9i Explorer - A full access file browser for the Nintendo DS and DSi consoles :godmode:",
-   "tags": [
-    "nintendo-ds",
-    "nintendo-dsi"
-   ],
-   "file": "GodMode9i.nds",
-   "url": "https://github.com/DS-Homebrew/GodMode9i/releases/download/v3.10.0/GodMode9i.nds",
-   "size": 1043456,
-   "screenshot": "https://github.com/DS-Homebrew/GodMode9i/raw/master/resources/logo2_small.png",
-   "page": "https://github.com/DS-Homebrew/GodMode9i",
-   "source": "https://github.com/DS-Homebrew/GodMode9i",
-   "stars": 673,
    "from": "GitHub"
   },
   {
@@ -1435,7 +1059,7 @@
   },
   {
    "id": "gh-dmang-dev-hash-bench-gb",
-   "title": "Hash bench gb",
+   "title": "Hash bench",
    "system": "gb",
    "developer": "dmang-dev",
    "year": "2026",
@@ -1546,7 +1170,7 @@
   },
   {
    "id": "gh-ifilot-kakuro-gb",
-   "title": "Kakuro gb",
+   "title": "Kakuro",
    "system": "gb",
    "developer": "ifilot",
    "year": "2026",
@@ -1588,7 +1212,7 @@
   },
   {
    "id": "gh-nightwolf-47-kleleatoms-md",
-   "title": "KleleAtoms MD",
+   "title": "KleleAtoms",
    "system": "genesis",
    "developer": "Nightwolf-47",
    "year": "2025",
@@ -1672,31 +1296,6 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-joyrider3774-mazethingie_embedded",
-   "title": "Mazethingie embedded",
-   "system": "gba",
-   "developer": "joyrider3774",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "A maze generator and player for embedded systems, consoles and handhelds",
-   "tags": [
-    "3ds-game",
-    "chgame",
-    "dos-game",
-    "game",
-    "gamebuino-meta"
-   ],
-   "file": "GBA_Mazethingie.gba",
-   "url": "https://github.com/joyrider3774/mazethingie_embedded/releases/download/v1.1/GBA_Mazethingie.gba",
-   "size": 57948,
-   "screenshot": "https://raw.githubusercontent.com/joyrider3774/mazethingie_embedded/master/metadata/screenshots/title.png",
-   "page": "https://github.com/joyrider3774/mazethingie_embedded",
-   "source": "https://github.com/joyrider3774/mazethingie_embedded",
-   "stars": 2,
-   "from": "GitHub"
-  },
-  {
    "id": "gh-mhughson-mbh-a53-witchnwiz",
    "title": "Mbh A53 witchnwiz",
    "system": "nes",
@@ -1722,56 +1321,6 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-superctr-mdsdrv",
-   "title": "MDSDRV",
-   "system": "genesis",
-   "developer": "superctr",
-   "year": "2020",
-   "license": "Zlib",
-   "assetLicense": null,
-   "description": "Sound driver for Sega Mega Drive",
-   "tags": [
-    "68000",
-    "genesis",
-    "megadrive",
-    "mml",
-    "music-macro-language"
-   ],
-   "file": "main.bin",
-   "url": "https://github.com/superctr/MDSDRV/releases/download/v0.4/main.bin",
-   "size": 110276,
-   "screenshot": null,
-   "page": "https://github.com/superctr/MDSDRV",
-   "source": "https://github.com/superctr/MDSDRV",
-   "stars": 95,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-jfryman-mega-wifi-radar",
-   "title": "Mega wifi radar",
-   "system": "genesis",
-   "developer": "jfryman",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Live ATC-style ADS-B radar for the Sega Mega Drive / Genesis on a MegaWiFi Rev.C cartridge",
-   "tags": [
-    "ads-b",
-    "mega-drive",
-    "megawifi",
-    "radar",
-    "sega-genesis"
-   ],
-   "file": "mega-wifi-radar-v0.7.1-emu.bin",
-   "url": "https://github.com/jfryman/mega-wifi-radar/releases/download/v0.7.1/mega-wifi-radar-v0.7.1-emu.bin",
-   "size": 524288,
-   "screenshot": "https://raw.githubusercontent.com/jfryman/mega-wifi-radar/main/docs/img/boot-departure.png",
-   "page": "https://github.com/jfryman/mega-wifi-radar",
-   "source": "https://github.com/jfryman/mega-wifi-radar",
-   "stars": 1,
-   "from": "GitHub"
-  },
-  {
    "id": "meteorain-gba-jam-2021",
    "title": "MeteoRain (GBA Jam 2021)",
    "system": "gba",
@@ -1793,7 +1342,7 @@
   },
   {
    "id": "gh-nightwolf-47-minesweeper-md",
-   "title": "Minesweeper MD",
+   "title": "Minesweeper",
    "system": "genesis",
    "developer": "Nightwolf-47",
    "year": "2025",
@@ -1835,7 +1384,7 @@
   },
   {
    "id": "gh-kapi21-miss-input-1-2-md",
-   "title": "Miss input 1 2 md",
+   "title": "Miss input 1 2",
    "system": "genesis",
    "developer": "kapi21",
    "year": "2026",
@@ -1860,7 +1409,7 @@
   },
   {
    "id": "gh-henrivsl-missile-defender-ds",
-   "title": "Missile Defender DS",
+   "title": "Missile Defender",
    "system": "nds",
    "developer": "HenriVSL",
    "year": "2026",
@@ -1909,7 +1458,7 @@
   },
   {
    "id": "gh-hackmods-morris-bridge-gba",
-   "title": "Morris bridge gba",
+   "title": "Morris bridge",
    "system": "gba",
    "developer": "hackmods",
    "year": "2026",
@@ -1929,54 +1478,6 @@
    "screenshot": "https://raw.githubusercontent.com/hackmods/morris-bridge-gba/main/docs/images/gordons-hill-run.png",
    "page": "https://github.com/hackmods/morris-bridge-gba",
    "source": "https://github.com/hackmods/morris-bridge-gba",
-   "stars": 0,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-warioware64-myst-nds-port",
-   "title": "Myst nds port",
-   "system": "nds",
-   "developer": "Warioware64",
-   "year": "2026",
-   "license": "Apache-2.0",
-   "assetLicense": null,
-   "description": "Homebrew port of MYST on Nintendo DS",
-   "tags": [
-    "blocksds",
-    "cyan",
-    "myst",
-    "nds",
-    "nintendo-ds"
-   ],
-   "file": "myst-nds-port.nds",
-   "url": "https://github.com/Warioware64/myst-nds-port/releases/download/v1.0.0/myst-nds-port.nds",
-   "size": 909824,
-   "screenshot": "https://raw.githubusercontent.com/Warioware64/myst-nds-port/main/MYST.png",
-   "page": "https://github.com/Warioware64/myst-nds-port",
-   "source": "https://github.com/Warioware64/myst-nds-port",
-   "stars": 2,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-garneek-nds-password-manager",
-   "title": "NDS password manager",
-   "system": "nds",
-   "developer": "Garneek",
-   "year": "2023",
-   "license": "GPL-3.0",
-   "assetLicense": null,
-   "description": "Simple password manager for NDS. Generates password from given master password and short number",
-   "tags": [
-    "nds",
-    "password-generator",
-    "password-manager"
-   ],
-   "file": "password_manager.nds",
-   "url": "https://github.com/Garneek/NDS-password-manager/releases/download/v1.0/password_manager.nds",
-   "size": 403968,
-   "screenshot": null,
-   "page": "https://github.com/Garneek/NDS-password-manager",
-   "source": "https://github.com/Garneek/NDS-password-manager",
    "stars": 0,
    "from": "GitHub"
   },
@@ -2003,31 +1504,6 @@
    "page": "https://github.com/zorchenhimer/nes-runner",
    "source": "https://github.com/zorchenhimer/nes-runner",
    "stars": 38,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-warioware64-nitrooffice",
-   "title": "NitroOffice",
-   "system": "nds",
-   "developer": "Warioware64",
-   "year": "2026",
-   "license": "Apache-2.0",
-   "assetLicense": null,
-   "description": "A nintendo DSi homebrew application to read and write documents",
-   "tags": [
-    "blocksds",
-    "docs",
-    "docx",
-    "dsi",
-    "epub"
-   ],
-   "file": "nitrooffice.nds",
-   "url": "https://github.com/Warioware64/NitroOffice/releases/download/v0.1.2/nitrooffice.nds",
-   "size": 1619456,
-   "screenshot": "https://raw.githubusercontent.com/Warioware64/NitroOffice/main/screenshot/editor.png",
-   "page": "https://github.com/Warioware64/NitroOffice",
-   "source": "https://github.com/Warioware64/NitroOffice",
-   "stars": 5,
    "from": "GitHub"
   },
   {
@@ -2180,7 +1656,7 @@
   },
   {
    "id": "gh-joyrider3774-puztrix_embedded",
-   "title": "Puztrix embedded",
+   "title": "Puztrix",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -2205,7 +1681,7 @@
   },
   {
    "id": "gh-joyrider3774-puzzleland_embedded",
-   "title": "Puzzleland embedded",
+   "title": "Puzzleland",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -2230,7 +1706,7 @@
   },
   {
    "id": "gh-coimbrice-quina-ds",
-   "title": "Quina ds",
+   "title": "Quina",
    "system": "nds",
    "developer": "Coimbrice",
    "year": "2026",
@@ -2299,7 +1775,7 @@
   },
   {
    "id": "gh-joyrider3774-retrotime_embedded",
-   "title": "Retrotime embedded",
+   "title": "Retrotime",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -2381,7 +1857,7 @@
   },
   {
    "id": "gh-heaven-hm-roborun-nes",
-   "title": "Roborun nes",
+   "title": "Roborun",
    "system": "nes",
    "developer": "heaven-hm",
    "year": "2021",
@@ -2405,33 +1881,8 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-rocketrobz-rocketvideoplayer",
-   "title": "RocketVideoPlayer",
-   "system": "nds",
-   "developer": "RocketRobz",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Play videos up to 60 FPS on GBA, and up to 72 FPS on DS, DS Lite, and DSi!",
-   "tags": [
-    "60fps",
-    "72fps",
-    "gameboy-advance",
-    "gameboy-advance-video",
-    "nintendo-ds"
-   ],
-   "file": "RocketVideoPlayer.nds",
-   "url": "https://github.com/RocketRobz/RocketVideoPlayer/releases/download/v2.3.1/RocketVideoPlayer.nds",
-   "size": 279552,
-   "screenshot": "https://raw.githubusercontent.com/RocketRobz/RocketVideoPlayer/master/resources/logo.png",
-   "page": "https://github.com/RocketRobz/RocketVideoPlayer",
-   "source": "https://github.com/RocketRobz/RocketVideoPlayer",
-   "stars": 56,
-   "from": "GitHub"
-  },
-  {
    "id": "gh-joyrider3774-rubido_embedded",
-   "title": "Rubido embedded",
+   "title": "Rubido",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -2455,32 +1906,8 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-danilo94-sega-genesis-chip-8",
-   "title": "Sega Genesis CHIP 8",
-   "system": "genesis",
-   "developer": "danilo94",
-   "year": "2021",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "",
-   "tags": [
-    "chip-8-emulator",
-    "emulator",
-    "mega-drive",
-    "sega"
-   ],
-   "file": "chip8-interpreter.bin",
-   "url": "https://github.com/danilo94/Sega-Genesis-CHIP-8/releases/download/0.0.1/chip8-interpreter.bin",
-   "size": 131072,
-   "screenshot": "https://raw.githubusercontent.com/danilo94/Sega-Genesis-CHIP-8/main/imgs/image.png",
-   "page": "https://github.com/danilo94/Sega-Genesis-CHIP-8",
-   "source": "https://github.com/danilo94/Sega-Genesis-CHIP-8",
-   "stars": 16,
-   "from": "GitHub"
-  },
-  {
    "id": "gh-jonbp-shobdon-airfield-ds",
-   "title": "Shobdon airfield ds",
+   "title": "Shobdon airfield",
    "system": "nds",
    "developer": "jonbp",
    "year": "2026",
@@ -2549,33 +1976,8 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-loganturner-simple-decompress",
-   "title": "Simple decompress",
-   "system": "nds",
-   "developer": "loganturner",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Nintendo DS homebrew: extract ZIP archives from the SD card on-device, with touchscreen password entry",
-   "tags": [
-    "archive-extractor",
-    "blocksds",
-    "decompression",
-    "flashcart",
-    "libnds"
-   ],
-   "file": "simple-decompress.nds",
-   "url": "https://github.com/loganturner/simple-decompress/releases/download/v0.3.0/simple-decompress.nds",
-   "size": 191488,
-   "screenshot": null,
-   "page": "https://github.com/loganturner/simple-decompress",
-   "source": "https://github.com/loganturner/simple-decompress",
-   "stars": 0,
-   "from": "GitHub"
-  },
-  {
    "id": "gh-warioware64-skyjo-ds",
-   "title": "Skyjo DS",
+   "title": "Skyjo",
    "system": "nds",
    "developer": "Warioware64",
    "year": "2026",
@@ -2688,31 +2090,6 @@
    "page": "https://github.com/Farmer-Markus/SnakeDS",
    "source": "https://github.com/Farmer-Markus/SnakeDS",
    "stars": 0,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-donth77-snes-homebrew",
-   "title": "Snes homebrew",
-   "system": "snes",
-   "developer": "donth77",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Original SNES examples written in C with PVSnesLib.",
-   "tags": [
-    "c",
-    "gamedev",
-    "nintendo-snes",
-    "pvsneslib",
-    "snes"
-   ],
-   "file": "gothicvania.sfc",
-   "url": "https://github.com/donth77/snes-homebrew/releases/download/v1.0.0/gothicvania.sfc",
-   "size": 524288,
-   "screenshot": "https://raw.githubusercontent.com/donth77/snes-homebrew/main/media/gothicvania.png",
-   "page": "https://github.com/donth77/snes-homebrew",
-   "source": "https://github.com/donth77/snes-homebrew",
-   "stars": 4,
    "from": "GitHub"
   },
   {
@@ -2931,7 +2308,7 @@
   },
   {
    "id": "gh-warioware64-traffic-escape-ds",
-   "title": "Traffic Escape DS",
+   "title": "Traffic Escape",
    "system": "nds",
    "developer": "Warioware64",
    "year": "2026",
@@ -2951,30 +2328,6 @@
    "page": "https://github.com/Warioware64/Traffic-Escape-DS",
    "source": "https://github.com/Warioware64/Traffic-Escape-DS",
    "stars": 3,
-   "from": "GitHub"
-  },
-  {
-   "id": "gh-kaleidosium-trans-flag-gb",
-   "title": "Trans flag gb",
-   "system": "gb",
-   "developer": "Kaleidosium",
-   "year": "2020",
-   "license": "Unlicense",
-   "assetLicense": null,
-   "description": "Small demo made with C using GBDK which displays the trans pride colors.",
-   "tags": [
-    "c",
-    "gameboy",
-    "gameboy-color",
-    "gbdk-2020"
-   ],
-   "file": "trans.gbc",
-   "url": "https://github.com/Kaleidosium/trans-flag-gb/releases/download/1.0/trans.gbc",
-   "size": 32768,
-   "screenshot": "https://raw.githubusercontent.com/Kaleidosium/trans-flag-gb/master/Screenshot.png",
-   "page": "https://github.com/Kaleidosium/trans-flag-gb",
-   "source": "https://github.com/Kaleidosium/trans-flag-gb",
-   "stars": 2,
    "from": "GitHub"
   },
   {
@@ -3060,7 +2413,7 @@
   },
   {
    "id": "gh-joyrider3774-waternet_embedded",
-   "title": "Waternet embedded",
+   "title": "Waternet",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -3085,7 +2438,7 @@
   },
   {
    "id": "gh-retrogamingnabalkone-wonderfield-gba",
-   "title": "Wonderfield gba",
+   "title": "Wonderfield",
    "system": "gba",
    "developer": "RetrogamingNaBalkone",
    "year": "2026",
@@ -3110,7 +2463,7 @@
   },
   {
    "id": "gh-joyrider3774-worm_embedded",
-   "title": "Worm embedded",
+   "title": "Worm",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",
@@ -3155,7 +2508,7 @@
   },
   {
    "id": "gh-joyrider3774-znax_embedded",
-   "title": "Znax embedded",
+   "title": "Znax",
    "system": "gba",
    "developer": "joyrider3774",
    "year": "2026",

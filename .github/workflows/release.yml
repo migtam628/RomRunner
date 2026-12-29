@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # start the website deploy once the release is out
 
 concurrency:
   group: release-${{ github.ref }}
@@ -347,3 +348,10 @@ jobs:
           generate_release_notes: true
           files: dist/*
           body_path: notes.md
+      - name: Update the website's download links
+        # A release made with GITHUB_TOKEN doesn't trigger other workflows,
+        # and Pages only deploys from main, so start it here.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "Couldn't start the website deploy"
+

@@ -2,14 +2,13 @@ name: Website
 
 # Publishes docs/ to GitHub Pages, with the latest release's download links
 # baked in (docs/release.json), whenever the site changes or a release is
-# published. One-time setup: Settings → Pages → Source: GitHub Actions.
+# published (the release workflow starts this one). Settings → Pages →
+# Source: GitHub Actions.
 
 on:
   push:
     branches: [main]
     paths: ['docs/**', '.github/workflows/pages.yml']
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:

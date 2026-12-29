@@ -58,9 +58,23 @@ IP_WORDS = re.compile(
     r"mega ?man|rockman|donkey kong|castlevania|final fantasy|dragon quest|street fighter|mortal kombat|"
     r"star wars|star trek|marvel|batman|spider-?man|disney|mickey|minecraft|among us|undertale|flappy bird|"
     r"doom|wolfenstein|bomberman|frogger|space invaders|galaga|arkanoid|breakout clone|2048|trogdor|"
-    r"homestar|simpsons|teenage mutant|tmnt|contra|ninja gaiden|bubble bobble|lemmings|sokoban|asteroids)\b",
+    r"homestar|simpsons|teenage mutant|tmnt|contra|ninja gaiden|bubble bobble|lemmings|sokoban|asteroids|myst|"
+    r"blockdude|block dude|syobon)\b|mario",
     re.I,
 )
+
+# Repos under homebrew topics are often tools, tests or libraries; those
+# aren't games. Names or descriptions with these words are skipped unless
+# the repo is clearly a game.
+NOT_GAME = re.compile(
+    r"\b(test|tests|bench|benchmark|driver|emulator|interpreter|chip-?8|manager|shell|player|office|sync|ci|"
+    r"example|examples|demo|demos|library|lib|sdk|engine|template|tool|tools|utility|utilities|passthrough|"
+    r"firmware|menu|launcher|radar|forge|decompress|editor|tracker|loader|bootloader|flasher|photo|password|"
+    r"backup|dumper|music|sound|audio|font|toolkit|framework|starter|boilerplate|tutorial|flag)\b",
+    re.I,
+)
+GAME_HINT = re.compile(r"\b(game|games|platformer|puzzle|shooter|shmup|rpg|arcade|adventure|racing|roguelike|"
+                       r"action|jam|homebrew game|strategy|sim|simulation|runner|card)\b", re.I)
 EXCLUDE = {"jeremyelkayam_trogba", "gbatris"}
 
 # GitHub topics per system. A repo only counts with a ROM in its latest release.
@@ -131,7 +145,16 @@ def is_fan_work(*texts):
 
 def clean_title(name):
     t = re.sub(r"[-_]+", " ", name).strip()
+    # Drop a trailing system or port tag: "Roborun nes", "Znax embedded".
+    t = re.sub(r"\s+(gb|gbc|gba|nes|snes|md|ds|nds|sms|embedded|port|rom)$", "", t, flags=re.I).strip()
     return t[:1].upper() + t[1:] if t else name
+
+
+def looks_like_game(name, description, topics):
+    text = f"{name} {description or ''}"
+    if NOT_GAME.search(text) and not re.search(r"\bgame\b", description or "", re.I):
+        return False
+    return bool(GAME_HINT.search(text) or GAME_HINT.search(" ".join(topics or [])))
 
 
 # ---------------------------------------------------------------- GitHub
@@ -198,6 +221,8 @@ def github_entry(full, systems, from_label="GitHub", extra=None):
     if lic not in OPEN:
         return None
     if is_fan_work(info.get("name"), info.get("description")):
+        return None
+    if not looks_like_game(info.get("name", ""), info.get("description"), info.get("topics")):
         return None
     found = release_rom(full, systems)
     if not found:

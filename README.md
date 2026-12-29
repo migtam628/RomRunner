@@ -12,6 +12,7 @@
   <b><a href="https://github.com/migtam628/RomRunner/releases/latest">Download</a></b> ·
   <b><a href="https://migtam628.github.io/RomRunner/">Website</a></b> ·
   <a href="#systems">Systems</a> ·
+  <a href="#status">Status</a> ·
   <a href="#playing">Playing</a> ·
   <a href="#ai-help">AI help</a> ·
   <a href="#how-it-works">How it works</a>
@@ -34,7 +35,7 @@ Play your own games on **Android, Fire TV, iOS, macOS, Windows, Linux and the we
   <tr>
     <td align="center"><img src="docs/assets/img/phone-help.png" alt="AI help answering where to go next" width="240"><br><b>AI help when you're stuck</b><br><sub>The AI sees the paused screen and answers in short steps, checking guides on the web.</sub></td>
     <td align="center"><img src="docs/assets/img/phone-aisetup.png" alt="Picking an AI provider" width="240"><br><b>Your choice of AI</b><br><sub>Claude, ChatGPT, Gemini, Grok, Kimi, DeepSeek, OpenRouter, or a local model through Ollama.</sub></td>
-    <td align="center"><img src="docs/assets/img/phone-ai.png" alt="AI help settings" width="240"><br><b>Your keys, on your device</b><br><sub>Each provider keeps its own key and model. Point it at your own proxy or local server instead.</sub></td>
+    <td align="center"><img src="docs/assets/img/phone-freegames.png" alt="Free games: homebrew to download" width="240"><br><b>100+ free homebrew games</b><br><sub>Open-licensed games for NES, Game Boy, GBA, Genesis and DS, one tap into your library. Or browse your own server.</sub></td>
   </tr>
 </table>
 
@@ -66,41 +67,44 @@ Every build comes from GitHub Actions; get it from **[Releases](https://github.c
 
 ## Systems
 
+**Status:** ✅ **Tested**: played on real devices (Android phones, Fire TV, macOS). 🧪 **Experimental**: works, still being improved. 🚧 **In development**: RomRunner opens these games in a dedicated emulator, but on real devices that's not reliable yet.
+
 ### Played inside RomRunner
 
-| System | Files | Core |
-|---|---|---|
-| NES / Famicom Disk System | `.nes` `.unf` `.fds` | FCEUmm |
-| Game Boy / Color | `.gb` `.gbc` | Gambatte |
-| Game Boy Advance | `.gba` | mGBA |
-| Nintendo DS | `.nds` (tap the touchscreen) | melonDS DS (melonDS on iOS) |
-| SNES | `.sfc` `.smc` | Snes9x |
-| Virtual Boy | `.vb` | Beetle VB |
-| Genesis / Mega Drive / Master System / Game Gear | `.md` `.gen` `.sms` `.gg` (and `.bin`) | Genesis Plus GX |
-| Sega CD | `.cue`/`.chd`/`.iso` (needs BIOS) | Genesis Plus GX |
-| Sega 32X | `.32x` | PicoDrive |
-| PC Engine / TurboGrafx-16 | `.pce` | Beetle PCE Fast |
-| Neo Geo Pocket / Color | `.ngp` `.ngc` | Beetle NeoPop |
-| WonderSwan / Color | `.ws` `.wsc` | Beetle Cygne |
-| Atari 2600 / 7800 / Lynx | `.a26` `.a78` `.lnx` (Lynx needs BIOS) | Stella / ProSystem / Handy |
-| Arcade | FinalBurn Neo `.zip` romsets | FBNeo |
-| PlayStation | `.cue`+`.bin` `.chd` `.pbp` `.m3u` | PCSX-ReARMed |
+| System | Status | Files | Core |
+|---|:-:|---|---|
+| NES / Famicom Disk System | ✅ | `.nes` `.unf` `.fds` | FCEUmm |
+| Game Boy / Color | ✅ | `.gb` `.gbc` | Gambatte |
+| Game Boy Advance | ✅ | `.gba` | mGBA |
+| Nintendo DS | ✅ | `.nds` (tap the touchscreen) | melonDS DS (melonDS on iOS) |
+| SNES | ✅ | `.sfc` `.smc` | Snes9x |
+| Nintendo 64 | ✅ 🧪 | `.z64` `.n64` `.v64` | RomRunner N64 (in-house, experimental) · external emulator by default |
+| Virtual Boy | ✅ | `.vb` | Beetle VB |
+| Genesis / Mega Drive / Master System / Game Gear | ✅ | `.md` `.gen` `.sms` `.gg` (and `.bin`) | Genesis Plus GX |
+| Sega CD | ✅ | `.cue`/`.chd`/`.iso` (needs BIOS) | Genesis Plus GX |
+| Sega 32X | ✅ | `.32x` | PicoDrive |
+| PC Engine / TurboGrafx-16 | ✅ | `.pce` | Beetle PCE Fast |
+| Neo Geo Pocket / Color | ✅ | `.ngp` `.ngc` | Beetle NeoPop |
+| WonderSwan / Color | ✅ | `.ws` `.wsc` | Beetle Cygne |
+| Atari 2600 / 7800 / Lynx | ✅ | `.a26` `.a78` `.lnx` (Lynx needs BIOS) | Stella / ProSystem / Handy |
+| Arcade | ✅ | FinalBurn Neo `.zip` romsets | FBNeo |
+| PlayStation | ✅ | `.cue`+`.bin` `.chd` `.pbp` `.m3u` | PCSX-ReARMed |
 
 ### Opened in a dedicated emulator
 
-| System | Files | Emulators (RomRunner can install the ones in **bold**) |
-|---|---|---|
-| Nintendo 64 | `.z64` `.n64` `.v64` | **simple64** (Win), **RMG** (Win/Linux), Mupen64Plus, Project64, M64Plus FZ (Android) · built in on web |
-| PlayStation 2 | `.iso` `.chd` `.cso` `.zso` | **PCSX2** · Android: **ARMSX2**, NetherSX2, Play! |
-| PSP | `.iso` `.cso` `.pbp` | **PPSSPP** (Win/macOS/Android) |
-| GameCube / Wii | `.rvz` `.iso` `.gcz` `.wbfs` | Dolphin |
-| Wii U | `.wua` `.wud` `.wux` `.rpx` | **Cemu** |
-| 3DS | `.3ds` `.cci` `.cxi` `.3dsx` | **Azahar** |
-| Switch | `.nsp` `.xci` `.nro` | **Eden**, Citron, Ryujinx, Kenji-NX (Android) |
-| Xbox | `.iso` `.xiso` | **xemu** · Android: X1 BOX |
-| Xbox 360 | `.iso` `.xex` | **Xenia** (Win/Linux) · Android: aX360e |
-| PlayStation 3 | game folders, `.iso` | **RPCS3** · Android: aPS3e |
-| PS Vita | `.psvita` (installed in Vita3K) | **Vita3K** |
+| System | Status | Files | Emulators (RomRunner can install the ones in **bold**) |
+|---|:-:|---|---|
+| Nintendo 64 | ✅ | `.z64` `.n64` `.v64` | **simple64** (Win), **RMG** (Win/Linux), Mupen64Plus, Project64, M64Plus FZ (Android) · built in on web |
+| 3DS | ✅ | `.3ds` `.cci` `.cxi` `.3dsx` | **Azahar** |
+| PlayStation 2 | 🚧 | `.iso` `.chd` `.cso` `.zso` | **PCSX2** · Android: **ARMSX2**, NetherSX2, Play! |
+| PSP | 🚧 | `.iso` `.cso` `.pbp` | **PPSSPP** (Win/macOS/Android) |
+| GameCube / Wii | 🚧 | `.rvz` `.iso` `.gcz` `.wbfs` | Dolphin |
+| Wii U | 🚧 | `.wua` `.wud` `.wux` `.rpx` | **Cemu** |
+| Switch | 🚧 | `.nsp` `.xci` `.nro` | **Eden**, Citron, Ryujinx, Kenji-NX (Android) |
+| Xbox | 🚧 | `.iso` `.xiso` | **xemu** · Android: X1 BOX |
+| Xbox 360 | 🚧 | `.iso` `.xex` | **Xenia** (Win/Linux) · Android: aX360e |
+| PlayStation 3 | 🚧 | game folders, `.iso` | **RPCS3** · Android: aPS3e |
+| PS Vita | 🚧 | `.psvita` (installed in Vita3K) | **Vita3K** |
 
 Shared extensions like `.iso` and `.bin` are recognised by looking inside the disc: PS1, PS2, PSP, PS3, Sega CD, GameCube/Wii, Xbox and Xbox 360 discs are told apart automatically. A folder named after the system (`PS2/`, `Genesis/`…) also settles it.
 
@@ -139,7 +143,8 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
   - **iOS** doesn't let apps keep folder access between launches, so it uses Add ROMs.
 - **Cover art** appears on each game's card automatically, from the [libretro-thumbnails](https://github.com/libretro-thumbnails/libretro-thumbnails) collection. Games are matched by name: No-Intro / Redump file names (`Super Metroid (Japan, USA).sfc`) match exactly, and looser names (`zelda links awakening.gb`) usually work too, with the USA release preferred. Covers are downloaded once and kept offline; games with no match show the system tile. Switch has no covers. Turn it off in **Settings → Cover art**.
 - **Free games** (storefront icon in the library):
-  - **Homebrew:** new games the homebrew community made for NES, Game Boy and GBA, from [Homebrew Hub](https://hh.gbdev.io). Only games whose authors released them under an open license (GPL, MIT, zlib, Creative Commons…) are listed, with the license shown on each. One tap downloads a game into the library. The list refreshes itself weekly (`tool/build_catalog.py`, run by `.github/workflows/catalog.yml`).
+  - **Homebrew:** over 100 new games the homebrew community made for NES, Game Boy/Color, GBA, Genesis and DS, from [Homebrew Hub](https://hh.gbdev.io) and open-source projects on GitHub. Only games whose authors released them under an open license (GPL, MIT, zlib, BSD, Creative Commons…) are listed, with the license and source shown on each; tools, tests and fan games on other people's characters are filtered out. One tap downloads a game into the library under its title. The list refreshes itself weekly (`tool/build_catalog.py`, run by `.github/workflows/catalog.yml`), and the app reads the newest list without an update.
+  - **itch.io:** links per system to the many more free games shared on itch.io, which download in the browser; add them with Add ROMs.
   - **My server:** browse and download your own game dumps from a NAS, computer or server: any web folder listing (nginx, Apache, Caddy, a NAS web share, or `python3 -m http.server` in your ROMs folder) or a JSON index. Subfolders named after a system are read too, and `http://user:password@host/roms/` logs in. In the browser build the server has to allow CORS.
 - **App icon:** pick one of 12 icons in **Settings → App icon**.
   - **Android, iOS:** changes the launcher / Home Screen icon. On Android the launcher can take a few seconds to update, and some launchers drop a home-screen shortcut, so you may need to add it again.
@@ -343,16 +348,23 @@ Linux needs `clang cmake ninja-build pkg-config libgtk-3-dev`. Test the C bridge
 
 ## Status
 
-**Tested:**
-- **Every push:** GitHub Actions builds all seven platforms and checks every emulator download.
-- **C bridge:** ran real cores headless:
-  - NES, Game Boy (passes `cpu_instrs`), GBA, SNES, Genesis and PS1.
-  - DS (melonDS DS and DeSmuME), PC Engine, WonderSwan, Neo Geo Pocket, Virtual Boy, Atari 2600/7800 and 32X.
-- **Linux app, end to end:** library, playing, pause menu, game folders, disc sniffing, and launching N64, PS2, PSP, GameCube, Xbox 360 and PS3 (folder) games. The launches were checked against stand-in emulators that record their arguments.
-- **Installer:** unpacking zip, tar.xz and AppImage downloads and finding the emulator's executable are covered by tests.
-- **Web app in Chromium:** importing ROMs and folders, and full-window play.
+**Current release:** see [Releases](https://github.com/migtam628/RomRunner/releases/latest). Installed apps update themselves from the library screen.
 
-**Not yet tested on real hardware:** Android, Fire TV, iOS and Windows builds; audio; real emulators with real games; and the full download-and-install flow on each OS. macOS was run once, and the file-picker issue it showed is fixed.
+| Area | Status |
+|---|---|
+| Classic systems played inside RomRunner (NES, Game Boy/Color, GBA, DS, SNES, Genesis family, PC Engine, PS1 and the rest of the [built-in list](#played-inside-romrunner)) | ✅ Tested on real devices |
+| N64 | ✅ Tested (Majora's Mask, Ocarina of Time). The built-in RomRunner N64 core is 🧪 experimental |
+| 3DS (through Azahar) | ✅ Tested |
+| PS2, PSP, GameCube/Wii, Wii U, Switch, Xbox, Xbox 360, PS3, Vita | 🚧 In development: launching works in tests, but real-device play still has issues |
+| In-house PS1 core | 🚧 In development (not in the app yet; PS1 plays through PCSX-ReARMed) |
+| Touch controls, pause menu, save states, layout editor | ✅ Tested |
+| N64 analog stick (touch and Android gamepad) | 🧪 New in v0.1.16+ |
+| AI help (Claude) | ✅ Tested · other providers 🧪 new |
+| Free games (homebrew catalog, My server) | 🧪 New |
+| In-app updates | ✅ Android, Fire TV, desktop |
+| iOS | 🧪 Builds unsigned; sideload to try it |
+
+**Automated tests on every push:** all seven platforms build, every emulator download is checked, the C bridge runs real cores headless (NES, Game Boy with `cpu_instrs`, GBA, SNES, Genesis, PS1, DS, PC Engine, WonderSwan, Neo Geo Pocket, Virtual Boy, Atari 2600/7800, 32X), controller and analog-stick input are checked end to end, the N64 core runs 323 hardware test cartridges, and the PS1 core runs JaCzekanski's ps1-tests.
 
 ### Known limitations
 

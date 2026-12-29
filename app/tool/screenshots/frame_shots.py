@@ -92,7 +92,7 @@ def save(im, name, scale=1.0):
     print("wrote", path, im.size)
 
 
-phones = {n: phone(n) for n in ["play", "pause", "editor", "help", "aisetup", "ai"]}
+phones = {n: phone(n) for n in ["play", "pause", "editor", "help", "aisetup", "ai", "freegames"]}
 for n, im in phones.items():
     save(shadowed(im), f"phone-{n}", 0.6)
 save(shadowed(landscape("land")), "landscape", 0.7)

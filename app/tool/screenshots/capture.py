@@ -65,6 +65,15 @@ async def main():
         await pg.wait_for_timeout(2000)
         await pg.screenshot(path=OUT / "settings.png")
         print("settings")
+
+        # Free games, phone-sized, from the empty library's button.
+        pg = await b.new_page(viewport=PHONE, device_scale_factor=3)
+        await pg.goto(f"{BASE}?scene=library")
+        await pg.wait_for_timeout(5000)
+        await pg.mouse.click(206, 583)  # Free games
+        await pg.wait_for_timeout(9000)
+        await pg.screenshot(path=OUT / "freegames.png")
+        print("freegames")
         await b.close()
 
 

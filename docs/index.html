@@ -139,6 +139,12 @@
   .sys span { font-size: 12.5px; color: var(--muted); }
   .sys em { position: absolute; right: 12px; top: 14px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; color: var(--dim); text-transform: uppercase; }
   .sys em.in { color: #B8A8FF; }
+  .sys { padding-bottom: 44px; }
+  .st { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-right: 4px; }
+  .sys .st { position: absolute; left: 16px; bottom: 12px; }
+  .st.ok { color: #6EE7A8; background: rgba(52, 211, 153, .12); }
+  .st.exp { color: #FCD34D; background: rgba(251, 191, 36, .12); }
+  .st.dev { color: #FDA4AF; background: rgba(251, 113, 133, .12); }
   .legend { display: flex; gap: 18px; margin-top: 16px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--accent); }
   .legend span.ext::before { background: var(--dim); }
@@ -181,6 +187,7 @@
     <a class="brand" href="#"><img src="assets/img/logo.svg" alt="">RomRunner</a>
     <div class="links">
       <a href="#features">Features</a>
+      <a href="#free">Free games</a>
       <a href="#ai">AI help</a>
       <a href="#systems">Systems</a>
       <a href="#how">How it works</a>
@@ -219,7 +226,7 @@
       <div><b>28</b><span>systems, from NES to Switch</span></div>
       <div><b>7</b><span>platforms from one codebase</span></div>
       <div><b>9</b><span>AI providers for game help</span></div>
-      <div><b>4</b><span>save-state slots per game</span></div>
+      <div><b>100+</b><span>free homebrew games built in</span></div>
     </div>
 
     <div class="feature">
@@ -272,6 +279,25 @@
   </div>
 </section>
 
+<section id="free" style="padding-top:0">
+  <div class="wrap">
+    <div class="feature" style="margin-top:0">
+      <div class="copy">
+        <div class="kicker">Free games</div>
+        <h3>Over 100 free homebrew games, one tap away</h3>
+        <p>New games the homebrew community made for NES, Game Boy, GBA, Genesis and DS, from Homebrew Hub and open-source projects on GitHub. Only games whose authors released them under an open license are listed, and each shows its license and source.</p>
+        <ul>
+          <li>Download straight into your library, saved under the game's title</li>
+          <li>The list updates itself every week, no app update needed</li>
+          <li>Links to hundreds more free games on itch.io</li>
+          <li><b>My server:</b> browse your NAS or computer and download your own dumps</li>
+        </ul>
+      </div>
+      <div class="phones"><img src="assets/img/phone-freegames.png" alt="Free games: a grid of homebrew games with download buttons" loading="lazy" style="width:60%"></div>
+    </div>
+  </div>
+</section>
+
 <section id="ai" style="background: linear-gradient(180deg, transparent, rgba(124,92,255,.06) 30%, transparent)">
   <div class="wrap">
     <div class="feature flip" style="margin-top:0">
@@ -305,8 +331,13 @@
   <div class="wrap">
     <div class="kicker">Systems</div>
     <h2>28 systems, one library</h2>
-    <p class="sub">Seventeen play right inside RomRunner. The rest open in the best dedicated emulator for your device, which RomRunner can find or install for you on desktop and Android.</p>
+    <p class="sub">The classic systems play right inside RomRunner and are tested on real devices. Newer consoles open in a dedicated emulator, which RomRunner can find or install for you; most of those are still in development.</p>
     <div class="legend"><span>Plays inside RomRunner</span><span class="ext">Opens in a dedicated emulator</span></div>
+    <div class="legend" style="margin-top:8px">
+      <i class="st ok" style="font-style:normal">Tested</i> played on real devices (Android, Fire TV, macOS)
+      <i class="st exp" style="font-style:normal">Experimental</i> works, still improving
+      <i class="st dev" style="font-style:normal">In development</i> not reliable on devices yet
+    </div>
     <div class="sys-grid" id="sys"></div>
   </div>
 </section>
@@ -366,25 +397,31 @@
   const RELEASES = `https://github.com/${REPO}/releases/latest`;
 
   // Systems (name, full name, colour, inside?)
+  // [name, full name, colour, built in?, status]: 'ok' tested on real devices,
+  // 'exp' experimental, 'dev' in development.
   const SYSTEMS = [
-    ['NES', 'Famicom · Disk System', '#E5484D', 1], ['Game Boy', 'and Game Boy Color', '#8BB33A', 1],
-    ['GBA', 'Game Boy Advance', '#7C5CFF', 1], ['DS', 'Nintendo DS', '#B0B7C3', 1],
-    ['SNES', 'Super Nintendo', '#9B8FD9', 1], ['Virtual Boy', 'Nintendo', '#C2185B', 1],
-    ['Genesis', 'Mega Drive · SMS · Game Gear', '#3B82F6', 1], ['Sega CD', 'Mega-CD', '#2563EB', 1],
-    ['32X', 'Sega', '#1E40AF', 1], ['PC Engine', 'TurboGrafx-16', '#F97316', 1],
-    ['Neo Geo Pocket', 'and Color', '#0EA5E9', 1], ['WonderSwan', 'and Color', '#14B8A6', 1],
-    ['Atari 2600', 'Atari', '#B45309', 1], ['Atari 7800', 'Atari', '#D97706', 1],
-    ['Lynx', 'Atari', '#F59E0B', 1], ['Arcade', 'FinalBurn Neo', '#EAB308', 1],
-    ['PlayStation', 'PS1', '#94A3B8', 1],
-    ['N64', 'Nintendo 64', '#16A34A', 0], ['PS2', 'PlayStation 2', '#1D4ED8', 0],
-    ['PSP', 'PlayStation Portable', '#475569', 0], ['GameCube / Wii', 'Nintendo', '#6D28D9', 0],
-    ['Wii U', 'Nintendo', '#0891B2', 0], ['3DS', 'Nintendo 3DS', '#DC2626', 0],
-    ['Switch', 'Nintendo Switch', '#14B8C8', 0], ['Xbox', 'Microsoft', '#65A30D', 0],
-    ['Xbox 360', 'Microsoft', '#22C55E', 0], ['PS3', 'PlayStation 3', '#64748B', 0],
-    ['Vita', 'PlayStation Vita', '#3730A3', 0],
+    ['NES', 'Famicom · Disk System', '#E5484D', 1, 'ok'], ['Game Boy', 'and Game Boy Color', '#8BB33A', 1, 'ok'],
+    ['GBA', 'Game Boy Advance', '#7C5CFF', 1, 'ok'], ['DS', 'Nintendo DS', '#B0B7C3', 1, 'ok'],
+    ['SNES', 'Super Nintendo', '#9B8FD9', 1, 'ok'], ['N64', 'Nintendo 64 · in-house core', '#16A34A', 1, 'exp'],
+    ['Virtual Boy', 'Nintendo', '#C2185B', 1, 'ok'],
+    ['Genesis', 'Mega Drive · SMS · Game Gear', '#3B82F6', 1, 'ok'], ['Sega CD', 'Mega-CD', '#2563EB', 1, 'ok'],
+    ['32X', 'Sega', '#1E40AF', 1, 'ok'], ['PC Engine', 'TurboGrafx-16', '#F97316', 1, 'ok'],
+    ['Neo Geo Pocket', 'and Color', '#0EA5E9', 1, 'ok'], ['WonderSwan', 'and Color', '#14B8A6', 1, 'ok'],
+    ['Atari 2600', 'Atari', '#B45309', 1, 'ok'], ['Atari 7800', 'Atari', '#D97706', 1, 'ok'],
+    ['Lynx', 'Atari', '#F59E0B', 1, 'ok'], ['Arcade', 'FinalBurn Neo', '#EAB308', 1, 'ok'],
+    ['PlayStation', 'PS1', '#94A3B8', 1, 'ok'],
+    ['3DS', 'Nintendo 3DS · Azahar', '#DC2626', 0, 'ok'],
+    ['PS2', 'PlayStation 2', '#1D4ED8', 0, 'dev'], ['PSP', 'PlayStation Portable', '#475569', 0, 'dev'],
+    ['GameCube / Wii', 'Nintendo', '#6D28D9', 0, 'dev'], ['Wii U', 'Nintendo', '#0891B2', 0, 'dev'],
+    ['Switch', 'Nintendo Switch', '#14B8C8', 0, 'dev'], ['Xbox', 'Microsoft', '#65A30D', 0, 'dev'],
+    ['Xbox 360', 'Microsoft', '#22C55E', 0, 'dev'], ['PS3', 'PlayStation 3', '#64748B', 0, 'dev'],
+    ['Vita', 'PlayStation Vita', '#3730A3', 0, 'dev'],
   ];
-  document.getElementById('sys').innerHTML = SYSTEMS.map(([n, f, c, inside]) =>
-    `<div class="sys" style="--c:${c}"><b>${n}</b><span>${f}</span><em class="${inside ? 'in' : ''}">${inside ? 'built in' : 'emulator'}</em></div>`).join('');
+  const STATUS = { ok: ['Tested', 'ok'], exp: ['Experimental', 'exp'], dev: ['In development', 'dev'] };
+  document.getElementById('sys').innerHTML = SYSTEMS.map(([n, f, c, inside, st]) =>
+    `<div class="sys" style="--c:${c}"><b>${n}</b><span>${f}</span>` +
+    `<em class="${inside ? 'in' : ''}">${inside ? 'built in' : 'emulator'}</em>` +
+    `<i class="st ${STATUS[st][1]}">${STATUS[st][0]}</i></div>`).join('');
 
   // Downloads. release.json is written when the site is published; without
   // it every card links to the latest release page.

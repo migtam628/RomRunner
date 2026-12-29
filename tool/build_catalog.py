@@ -59,7 +59,7 @@ IP_WORDS = re.compile(
     r"star wars|star trek|marvel|batman|spider-?man|disney|mickey|minecraft|among us|undertale|flappy bird|"
     r"doom|wolfenstein|bomberman|frogger|space invaders|galaga|arkanoid|breakout clone|2048|trogdor|"
     r"homestar|simpsons|teenage mutant|tmnt|contra|ninja gaiden|bubble bobble|lemmings|sokoban|asteroids|myst|"
-    r"blockdude|block dude|syobon)\b|mario",
+    r"blockdude|block dude|syobon|pong|\w*tris|tetromino\w*)\b|mario|2048",
     re.I,
 )
 
@@ -152,7 +152,7 @@ def clean_title(name):
 
 def looks_like_game(name, description, topics):
     text = f"{name} {description or ''}"
-    if NOT_GAME.search(re.sub(r"[-_]", " ", name)) or re.search(r"\b(studio|proposal)\b", name, re.I):
+    if NOT_GAME.search(re.sub(r"[-_]", " ", name)) or re.search(r"\b(studio|proposal)\b|engine", name, re.I):
         return False  # the name itself says tool / test / engine
     if NOT_GAME.search(text) and not re.search(r"\bgame\b", description or "", re.I):
         return False

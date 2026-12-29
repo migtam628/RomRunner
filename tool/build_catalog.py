@@ -152,6 +152,8 @@ def clean_title(name):
 
 def looks_like_game(name, description, topics):
     text = f"{name} {description or ''}"
+    if NOT_GAME.search(re.sub(r"[-_]", " ", name)) or re.search(r"\b(studio|proposal)\b", name, re.I):
+        return False  # the name itself says tool / test / engine
     if NOT_GAME.search(text) and not re.search(r"\bgame\b", description or "", re.I):
         return False
     return bool(GAME_HINT.search(text) or GAME_HINT.search(" ".join(topics or [])))

@@ -6,45 +6,6 @@
  "generated": "2026-12-29",
  "games": [
   {
-   "id": "2048gb",
-   "title": "2048gb",
-   "system": "gb",
-   "developer": "Sanqui",
-   "year": "",
-   "license": "Zlib",
-   "assetLicense": null,
-   "description": "",
-   "tags": [
-    "Open Source",
-    "Puzzle"
-   ],
-   "file": "2048.gb",
-   "url": "https://hh3.gbdev.io/static/database-gb/entries/2048gb/2048.gb",
-   "screenshot": "https://hh3.gbdev.io/static/database-gb/entries/2048gb/1.png",
-   "page": "https://hh.gbdev.io/game/2048gb",
-   "source": "https://github.com/Sanqui/2048-gb",
-   "from": "Homebrew Hub"
-  },
-  {
-   "id": "adjustris",
-   "title": "adjustris",
-   "system": "gb",
-   "developer": "Dave VanEe",
-   "year": "",
-   "license": "CC0-1.0",
-   "assetLicense": null,
-   "description": "This game was made as an entry for the PDRoms Coding Competition 3.33.",
-   "tags": [
-    "Open Source"
-   ],
-   "file": "adjustris.gb",
-   "url": "https://hh3.gbdev.io/static/database-gb/entries/adjustris/adjustris.gb",
-   "screenshot": "https://hh3.gbdev.io/static/database-gb/entries/adjustris/20110402_adjustris.png",
-   "page": "https://hh.gbdev.io/game/adjustris",
-   "source": "https://github.com/tbsp/Adjustris",
-   "from": "Homebrew Hub"
-  },
-  {
    "id": "aevilia",
    "title": "Aevilia",
    "system": "gb",
@@ -594,31 +555,6 @@
    "from": "GitHub"
   },
   {
-   "id": "gh-metropolar-engineboy-advance",
-   "title": "EngineBoy Advance",
-   "system": "gba",
-   "developer": "METROPOLAR",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Free, open-source GBA game engine. Make Game Boy Advance games without coding, playtest in your browser and export .gba ROMs. Works offline from a USB drive.",
-   "tags": [
-    "game-engine",
-    "game-maker",
-    "gameboy-advance",
-    "gameboy-advance-development",
-    "gba"
-   ],
-   "file": "Willow-and-Tide.gba",
-   "url": "https://github.com/METROPOLAR/EngineBoy-Advance/releases/download/v0.2.0/Willow-and-Tide.gba",
-   "size": 96904,
-   "screenshot": "https://raw.githubusercontent.com/METROPOLAR/EngineBoy-Advance/main/assets/EngineBoy-Advance-Splash.png",
-   "page": "https://github.com/METROPOLAR/EngineBoy-Advance",
-   "source": "https://github.com/METROPOLAR/EngineBoy-Advance",
-   "stars": 0,
-   "from": "GitHub"
-  },
-  {
    "id": "escape-obliterizer-dx",
    "title": "Escape Obliterizer Deluxe",
    "system": "gb",
@@ -824,31 +760,6 @@
    "page": "https://hh.gbdev.io/game/gbamicrojam23",
    "source": "https://github.com/gbadev-org/microjam23",
    "from": "Homebrew Hub"
-  },
-  {
-   "id": "gh-tolik518-gba_pong",
-   "title": "GBA Pong",
-   "system": "gba",
-   "developer": "tolik518",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Pong for GBA",
-   "tags": [
-    "c",
-    "docker",
-    "game-boy-advance",
-    "gameboy-advance",
-    "gameboyadvance"
-   ],
-   "file": "pong.gba",
-   "url": "https://github.com/tolik518/GBA_Pong/releases/download/0.2.0/pong.gba",
-   "size": 458644,
-   "screenshot": "https://returnnull.de/images/pong_github.png",
-   "page": "https://github.com/tolik518/GBA_Pong",
-   "source": "https://github.com/tolik518/GBA_Pong",
-   "stars": 24,
-   "from": "GitHub"
   },
   {
    "id": "breadmakesyoufull_gbadev-containers",
@@ -1651,31 +1562,6 @@
    "page": "https://hh.gbdev.io/game/renegade-rush",
    "source": "https://github.com/QuinnPainter/Renegade-Rush",
    "from": "Homebrew Hub"
-  },
-  {
-   "id": "gh-monteslu-retro-homebrew-games",
-   "title": "Retro homebrew games",
-   "system": "genesis",
-   "developer": "monteslu",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "6 classic games for Sega Genesis/Mega Drive - Tank Battle, Battle 4Tris, Pong, Snake Arena, Space Shooter, Breakout",
-   "tags": [
-    "c",
-    "games",
-    "mega-drive",
-    "retro-gaming",
-    "sega-genesis"
-   ],
-   "file": "battle-4tris.bin",
-   "url": "https://github.com/monteslu/retro-homebrew-games/releases/download/build-26/battle-4tris.bin",
-   "size": 131072,
-   "screenshot": null,
-   "page": "https://github.com/monteslu/retro-homebrew-games",
-   "source": "https://github.com/monteslu/retro-homebrew-games",
-   "stars": 0,
-   "from": "GitHub"
   },
   {
    "id": "gh-joyrider3774-retrotime_embedded",

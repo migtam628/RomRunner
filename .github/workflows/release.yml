@@ -1,8 +1,11 @@
 # Builds every platform and publishes a GitHub Release.
 #
 #   Release:  git tag v0.1.0 && git push origin v0.1.0
-#             (a tag with a dash, like v0.2.0-beta.1, is marked pre-release)
-#   Dry run:  Actions tab -> Release -> Run workflow, or push any branch named
+#             or: gh workflow run release.yml -f version=0.1.0
+#             (Actions tab -> Release -> Run workflow, version 0.1.0); the
+#             tag is created on the commit that was built.
+#             (a version with a dash, like 0.2.0-beta.1, is marked pre-release)
+#   Dry run:  Run workflow with the version empty, or push any branch named
 #             release-test/<something>. Builds and uploads the files as
 #             workflow artifacts; no release is created.
 name: Release
@@ -12,6 +15,11 @@ on:
     tags: ["v*"]
     branches: ["release-test/**"]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 0.1.20 (empty: dry run, nothing published)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,12 +41,20 @@ jobs:
       name: ${{ steps.v.outputs.name }}       # used in file names, e.g. 0.2.0-beta.1
       build: ${{ steps.v.outputs.build }}     # x.y.z only, for platform version fields
       number: ${{ steps.v.outputs.number }}
+      tag: ${{ steps.v.outputs.tag }}         # v0.2.0; empty for dry runs
     steps:
       - id: v
         shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             name="${GITHUB_REF_NAME#v}"
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$INPUT_VERSION" ]]; then
+            name="${INPUT_VERSION#v}"
+            [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "Bad version: $INPUT_VERSION" >&2; exit 1; }
+            echo "tag=v$name" >> "$GITHUB_OUTPUT"
           else
             name="0.0.0-dev.${GITHUB_RUN_NUMBER}"
           fi
@@ -287,7 +303,7 @@ jobs:
     # Mac runner, and that shouldn't hold the release back for every other
     # device. Their files are attached when they build.
     if: >-
-      startsWith(github.ref, 'refs/tags/v') && !cancelled() &&
+      needs.version.outputs.tag != '' && !cancelled() &&
       needs.android.result == 'success' && needs.linux.result == 'success' &&
       needs.windows.result == 'success' && needs.web.result == 'success'
     needs: [version, android, linux, windows, macos, ios, web]
@@ -304,8 +320,8 @@ jobs:
         run: |
           # Since the last published release (a tag whose build failed has none).
           prev=$(gh release list --exclude-drafts --limit 1 --json tagName -q '.[0].tagName' 2>/dev/null || true)
-          [ -n "$prev" ] || prev=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_REF_NAME}^" 2>/dev/null || true)
-          range=${prev:+$prev..}${GITHUB_REF_NAME}
+          [ -n "$prev" ] || prev=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)
+          range=${prev:+$prev..}${GITHUB_SHA}
           {
             echo "## What's new"
             echo
@@ -343,8 +359,10 @@ jobs:
           cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
-          name: ${{ env.APP }} ${{ github.ref_name }}
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          tag_name: ${{ needs.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ env.APP }} ${{ needs.version.outputs.tag }}
+          prerelease: ${{ contains(needs.version.outputs.tag, '-') }}
           generate_release_notes: true
           files: dist/*
           body_path: notes.md

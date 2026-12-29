@@ -283,13 +283,13 @@ jobs:
 
   release:
     name: Publish release
-    # iOS is optional: GitHub sometimes never hands that job a Mac runner,
-    # and that shouldn't hold the release back for every other device.
+    # macOS and iOS are optional: GitHub sometimes never hands those jobs a
+    # Mac runner, and that shouldn't hold the release back for every other
+    # device. Their files are attached when they build.
     if: >-
       startsWith(github.ref, 'refs/tags/v') && !cancelled() &&
       needs.android.result == 'success' && needs.linux.result == 'success' &&
-      needs.windows.result == 'success' && needs.macos.result == 'success' &&
-      needs.web.result == 'success'
+      needs.windows.result == 'success' && needs.web.result == 'success'
     needs: [version, android, linux, windows, macos, ios, web]
     runs-on: ubuntu-latest
     steps:

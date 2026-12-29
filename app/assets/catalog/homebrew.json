@@ -26,29 +26,6 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-herrzatacke-2bit-pxlr-studio",
-   "title": "2bit pxlr studio",
-   "system": "gb",
-   "developer": "HerrZatacke",
-   "year": "2022",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "A custom ROM for the Game Boy Camera",
-   "tags": [
-    "camera",
-    "gameboy",
-    "photography"
-   ],
-   "file": "pxlr.gb",
-   "url": "https://github.com/HerrZatacke/2bit-pxlr-studio/releases/download/0.12.1/pxlr.gb",
-   "size": 65536,
-   "screenshot": "https://raw.githubusercontent.com/HerrZatacke/2bit-pxlr-studio/master/assets/2bitpxlr.png",
-   "page": "https://github.com/HerrZatacke/2bit-pxlr-studio",
-   "source": "https://github.com/HerrZatacke/2bit-pxlr-studio",
-   "stars": 110,
-   "from": "GitHub"
-  },
-  {
    "id": "adjustris",
    "title": "adjustris",
    "system": "gb",
@@ -832,31 +809,6 @@
    "from": "Homebrew Hub"
   },
   {
-   "id": "gh-cajunpanda-gba-audio-test",
-   "title": "Gba audio test",
-   "system": "gba",
-   "developer": "cajunpanda",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "A headless, auto-cycling audio test ROM for the Game Boy Advance",
-   "tags": [
-    "arm7tdmi",
-    "audio",
-    "audio-test",
-    "bare-metal",
-    "game-boy-advance"
-   ],
-   "file": "gba-audio-test.gba",
-   "url": "https://github.com/cajunpanda/gba-audio-test/releases/download/v1.1.0/gba-audio-test.gba",
-   "size": 7080,
-   "screenshot": "https://raw.githubusercontent.com/cajunpanda/gba-audio-test/main/docs/screen-soundbias.png",
-   "page": "https://github.com/cajunpanda/gba-audio-test",
-   "source": "https://github.com/cajunpanda/gba-audio-test",
-   "stars": 0,
-   "from": "GitHub"
-  },
-  {
    "id": "gbamicrojam23",
    "title": "GBA Microjam '23 game",
    "system": "gba",
@@ -1056,31 +1008,6 @@
    "page": "https://hh.gbdev.io/game/grimlight",
    "source": "https://github.com/retroromrunner/grimlight",
    "from": "Homebrew Hub"
-  },
-  {
-   "id": "gh-dmang-dev-hash-bench-gb",
-   "title": "Hash bench",
-   "system": "gb",
-   "developer": "dmang-dev",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "Game Boy / Game Boy Color hashing-algorithm benchmark — 18 algos on a 4.19 MHz SM83 (GBDK-2020)",
-   "tags": [
-    "benchmark",
-    "cryptography",
-    "game-boy",
-    "gameboy",
-    "gameboy-color"
-   ],
-   "file": "hash-bench-gb.gb",
-   "url": "https://github.com/dmang-dev/hash-bench-gb/releases/download/v1.0.0/hash-bench-gb.gb",
-   "size": 32768,
-   "screenshot": null,
-   "page": "https://github.com/dmang-dev/hash-bench-gb",
-   "source": "https://github.com/dmang-dev/hash-bench-gb",
-   "stars": 3,
-   "from": "GitHub"
   },
   {
    "id": "patmorita__hermano-game-boy",
@@ -1630,29 +1557,6 @@
    "page": "https://hh.gbdev.io/game/postbot",
    "source": "https://github.com/MasterIV/PostBot",
    "from": "Homebrew Hub"
-  },
-  {
-   "id": "gh-joematt-proposal",
-   "title": "Proposal",
-   "system": "gba",
-   "developer": "JoeMatt",
-   "year": "2026",
-   "license": "MIT",
-   "assetLicense": null,
-   "description": "A bare-metal Game Boy Advance ROM that plays a demoscene-style marriage proposal — 15+ visual effects, photo slideshow with Ken Burns panning and 7 transition types, MIDI-rendered orchestral music, and a \"Will you marry me?\" finale with JRPG-style YES/NO menu.",
-   "tags": [
-    "gba",
-    "gba-game",
-    "proposal-generator"
-   ],
-   "file": "proposal-demo.gba",
-   "url": "https://github.com/JoeMatt/Proposal/releases/download/v1.0.0/proposal-demo.gba",
-   "size": 11134308,
-   "screenshot": null,
-   "page": "https://github.com/JoeMatt/Proposal",
-   "source": "https://github.com/JoeMatt/Proposal",
-   "stars": 1,
-   "from": "GitHub"
   },
   {
    "id": "gh-joyrider3774-puztrix_embedded",

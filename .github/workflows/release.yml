@@ -297,6 +297,47 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  server:
+    name: Server
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.mod
+      - name: Test
+        working-directory: server
+        run: go test ./...
+      - name: Build
+        working-directory: server
+        run: |
+          v=${{ needs.version.outputs.name }}
+          mkdir -p ../dist
+          for t in linux-amd64 linux-arm64 linux-armv7 macos-arm64 macos-amd64 windows-amd64; do
+            os=${t%-*}; arch=${t#*-}; goarm=
+            [ "$os" = macos ] && os=darwin
+            [ "$arch" = armv7 ] && { arch=arm; goarm=7; }
+            out=build/$t; mkdir -p "$out"
+            exe=romrunner-server; [ "$os" = windows ] && exe=romrunner-server.exe
+            GOOS=$os GOARCH=$arch GOARM=$goarm CGO_ENABLED=0 \
+              go build -trimpath -ldflags "-s -w -X main.Version=$v" -o "$out/$exe" .
+            cp README.md romrunner-server.service docker-compose.yml Caddyfile "$out/"
+            name="RomRunner-Server-$v-$t"
+            if [ "$os" = windows ]; then
+              (cd "$out" && zip -q "../../../dist/$name.zip" ./*)
+            else
+              tar -C "$out" -czf "../dist/$name.tar.gz" .
+            fi
+          done
+          ls -l ../dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: server
+          path: dist/*
+          if-no-files-found: error
+
   release:
     name: Publish release
     # macOS and iOS are optional: GitHub sometimes never hands those jobs a
@@ -305,8 +346,9 @@ jobs:
     if: >-
       needs.version.outputs.tag != '' && !cancelled() &&
       needs.android.result == 'success' && needs.linux.result == 'success' &&
-      needs.windows.result == 'success' && needs.web.result == 'success'
-    needs: [version, android, linux, windows, macos, ios, web]
+      needs.windows.result == 'success' && needs.web.result == 'success' &&
+      needs.server.result == 'success'
+    needs: [version, android, linux, windows, macos, ios, web, server]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -342,6 +384,7 @@ jobs:
             | Linux | `-linux-x64.tar.gz` | Extract, run `./romrunner`. Needs GTK 3. Cores included. |
             | iOS | `-ios-unsigned.ipa` | Sign and install with Sideloadly or AltStore. |
             | Web | `-web.zip` | Serve the folder over HTTP(S); games need internet for EmulatorJS. |
+            | RomRunner Server | `RomRunner-Server-*` | Host your own game library; download games to your phone from **Free games → My servers**. Also `docker pull ghcr.io/migtam628/romrunner-server`. See the README. |
 
             Bring your own ROMs, disc images and BIOS files.
             Switch games open in a Switch emulator you install separately (Eden, Citron or Ryujinx); see the README.

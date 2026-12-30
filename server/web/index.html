@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RomRunner Server</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="login-form" class="card login-card">
+    <img src="logo.svg" alt="" width="64" height="64">
+    <h1 id="login-title">RomRunner Server</h1>
+    <p class="muted">Sign in to your game library.</p>
+    <label>User name<input name="user" autocomplete="username" required autofocus></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="login-error" class="error" hidden></p>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><img src="logo.svg" alt="" width="32" height="32"><span id="server-name">RomRunner Server</span></div>
+    <input id="search" type="search" placeholder="Search games" aria-label="Search games">
+    <div class="top-actions">
+      <button id="btn-upload" class="primary admin-only">Upload</button>
+      <button id="btn-connect">Connect the app</button>
+      <button id="btn-menu" aria-label="Menu" aria-haspopup="true">☰</button>
+      <div id="menu" class="menu" hidden>
+        <div class="menu-who" id="who"></div>
+        <button data-act="connect">Connect the app</button>
+        <button data-act="users" class="admin-only">Users</button>
+        <button data-act="rescan" class="admin-only">Rescan library</button>
+        <button data-act="password">Change password</button>
+        <button data-act="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="systems" class="chips" aria-label="Systems"></nav>
+  <div id="summary" class="summary muted"></div>
+  <div id="uploads" class="uploads" hidden></div>
+  <main id="grid" class="grid"></main>
+  <div id="empty" class="empty" hidden>
+    <h2>No games yet</h2>
+    <p class="muted admin-only">Drop game files anywhere on this page, or use <b>Upload</b>. They're sorted into system folders for you.</p>
+    <p class="muted not-admin">Ask the server's admin to add some games.</p>
+  </div>
+  <div id="drop" class="drop" hidden><div>Drop games to upload</div></div>
+  <input id="file-input" type="file" multiple hidden>
+</div>
+
+<dialog id="dlg-game">
+  <form method="dialog" class="dlg">
+    <div class="dlg-head"><h2 id="g-title"></h2><button value="cancel" aria-label="Close">✕</button></div>
+    <div class="g-body">
+      <img id="g-cover" alt="">
+      <dl id="g-info"></dl>
+    </div>
+    <div class="admin-only g-edit">
+      <label>File name<input id="g-name"></label>
+      <label>System<select id="g-system"></select></label>
+      <p id="g-error" class="error" hidden></p>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" id="g-delete" class="danger admin-only">Delete</button>
+      <span class="spacer"></span>
+      <a id="g-download" class="button">Download</a>
+      <button type="button" id="g-save" class="primary admin-only">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-upload">
+  <form method="dialog" class="dlg">
+    <div class="dlg-head"><h2>Which system?</h2><button value="cancel" aria-label="Close">✕</button></div>
+    <p class="muted">These files could belong to several systems. Pick one for each.</p>
+    <div id="u-list" class="u-list"></div>
+    <div class="dlg-actions"><span class="spacer"></span><button value="cancel">Skip these</button><button id="u-go" class="primary" value="ok">Upload</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-connect">
+  <form method="dialog" class="dlg">
+    <div class="dlg-head"><h2>Connect RomRunner</h2><button value="cancel" aria-label="Close">✕</button></div>
+    <ol class="steps">
+      <li>In RomRunner, open the <b>Free games</b> store (the storefront icon in your library).</li>
+      <li>Go to <b>My servers</b> and tap <b>Add</b>.</li>
+      <li>Enter this address, and your user name and password:</li>
+    </ol>
+    <div class="copy"><code id="c-address"></code><button type="button" id="c-copy">Copy</button></div>
+    <p class="muted small">Your games appear in the app, and you can download any of them to your phone. Downloads resume if the connection drops.<br>
+    Away from home? Put the server behind HTTPS (see the README) so your password travels encrypted.</p>
+    <p id="c-insecure" class="warn small" hidden>This page is open over plain HTTP. That's fine at home, but use HTTPS before opening the server to the internet.</p>
+  </form>
+</dialog>
+
+<dialog id="dlg-users">
+  <form method="dialog" class="dlg">
+    <div class="dlg-head"><h2>Users</h2><button value="cancel" aria-label="Close">✕</button></div>
+    <p class="muted small">Players can browse and download. Admins can also upload, organise and manage users.</p>
+    <table class="users"><tbody id="users-list"></tbody></table>
+    <h3>Add or update a user</h3>
+    <div class="row">
+      <input id="nu-name" placeholder="User name" autocomplete="off">
+      <input id="nu-pass" type="password" placeholder="Password (8+ characters)" autocomplete="new-password">
+      <label class="check"><input id="nu-admin" type="checkbox"> Admin</label>
+      <button type="button" id="nu-save" class="primary">Save</button>
+    </div>
+    <p id="nu-error" class="error" hidden></p>
+  </form>
+</dialog>
+
+<dialog id="dlg-password">
+  <form method="dialog" class="dlg" id="pw-form">
+    <div class="dlg-head"><h2>Change password</h2><button value="cancel" aria-label="Close">✕</button></div>
+    <label>Current password<input id="pw-current" type="password" autocomplete="current-password"></label>
+    <label>New password<input id="pw-new" type="password" autocomplete="new-password" minlength="8"></label>
+    <p id="pw-error" class="error" hidden></p>
+    <div class="dlg-actions"><span class="spacer"></span><button type="button" id="pw-save" class="primary">Change</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+</body>
+</html>

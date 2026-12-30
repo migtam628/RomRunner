@@ -1,0 +1,5 @@
+*_test.go
+romrunner-server
+dist/
+roms/
+data/

@@ -1,0 +1,43 @@
+# RomRunner Server with Docker Compose.
+#
+# At home (plain HTTP on your network):
+#   ROMS=/path/to/your/roms ADMIN_PASSWORD=change-me docker compose up -d
+#   then open http://<this-machine>:8686
+#
+# On the internet with HTTPS (needs a domain pointing at this machine and
+# ports 80/443 open; Caddy gets the certificate):
+#   DOMAIN=games.example.com ROMS=/srv/roms ADMIN_PASSWORD=change-me \
+#     docker compose --profile https up -d
+#   then open https://games.example.com
+services:
+  romrunner:
+    image: ghcr.io/migtam628/romrunner-server:latest
+    build: .
+    restart: unless-stopped
+    environment:
+      ROMRUNNER_NAME: ${SERVER_NAME:-RomRunner Server}
+      ROMRUNNER_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - ${ROMS:-./roms}:/roms
+      - data:/data
+    ports:
+      - "${PORT:-8686}:8686"
+
+  caddy:
+    profiles: [https]
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN to your domain name}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [romrunner]
+
+volumes:
+  data:
+  caddy:

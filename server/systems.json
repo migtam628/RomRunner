@@ -1,0 +1,637 @@
+[
+ {
+  "id": "nes",
+  "name": "NES",
+  "fullName": "Nintendo Entertainment System",
+  "color": "#E5484D",
+  "ext": [
+   "nes",
+   "unf",
+   "unif",
+   "fds"
+  ],
+  "also": [],
+  "hints": [
+   "nes",
+   "famicom",
+   "fds",
+   "nintendoentertainmentsystem"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Nintendo - Nintendo Entertainment System"
+  ]
+ },
+ {
+  "id": "gb",
+  "name": "Game Boy",
+  "fullName": "Game Boy / Game Boy Color",
+  "color": "#8BB33A",
+  "ext": [
+   "gb",
+   "gbc",
+   "dmg",
+   "cgb",
+   "sgb"
+  ],
+  "also": [],
+  "hints": [
+   "gb",
+   "gbc",
+   "gameboy",
+   "gameboycolor",
+   "gameboycolour"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Nintendo - Game Boy Color",
+   "Nintendo - Game Boy"
+  ]
+ },
+ {
+  "id": "gba",
+  "name": "GBA",
+  "fullName": "Game Boy Advance",
+  "color": "#7C5CFF",
+  "ext": [
+   "gba",
+   "agb"
+  ],
+  "also": [],
+  "hints": [
+   "gba",
+   "gameboyadvance"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Nintendo - Game Boy Advance"
+  ]
+ },
+ {
+  "id": "nds",
+  "name": "DS",
+  "fullName": "Nintendo DS",
+  "color": "#B0B7C3",
+  "ext": [
+   "nds",
+   "dsi"
+  ],
+  "also": [],
+  "hints": [
+   "nds",
+   "ds",
+   "nintendods"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Nintendo - Nintendo DS"
+  ]
+ },
+ {
+  "id": "snes",
+  "name": "SNES",
+  "fullName": "Super Nintendo",
+  "color": "#9B8FD9",
+  "ext": [
+   "sfc",
+   "smc",
+   "swc",
+   "fig"
+  ],
+  "also": [],
+  "hints": [
+   "snes",
+   "sfc",
+   "supernintendo",
+   "superfamicom",
+   "supernes"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Nintendo - Super Nintendo Entertainment System"
+  ]
+ },
+ {
+  "id": "vb",
+  "name": "Virtual Boy",
+  "fullName": "Nintendo Virtual Boy",
+  "color": "#C2185B",
+  "ext": [
+   "vb",
+   "vboy"
+  ],
+  "also": [],
+  "hints": [
+   "vb",
+   "virtualboy"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Nintendo - Virtual Boy"
+  ]
+ },
+ {
+  "id": "genesis",
+  "name": "Genesis",
+  "fullName": "Genesis / Mega Drive / Master System / Game Gear",
+  "color": "#3B82F6",
+  "ext": [
+   "md",
+   "gen",
+   "smd",
+   "sms",
+   "gg",
+   "sg"
+  ],
+  "also": [
+   "bin"
+  ],
+  "hints": [
+   "genesis",
+   "megadrive",
+   "md",
+   "segagenesis",
+   "segamegadrive",
+   "mastersystem",
+   "sms",
+   "segamastersystem",
+   "gamegear",
+   "gg",
+   "segagamegear",
+   "sega"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Sega - Master System - Mark III",
+   "Sega - Game Gear",
+   "Sega - Mega Drive - Genesis"
+  ]
+ },
+ {
+  "id": "segacd",
+  "name": "Sega CD",
+  "fullName": "Sega CD / Mega-CD (needs BIOS)",
+  "color": "#2563EB",
+  "ext": [],
+  "also": [
+   "cue",
+   "chd",
+   "iso",
+   "bin",
+   "m3u"
+  ],
+  "hints": [
+   "segacd",
+   "megacd",
+   "scd"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Sega - Mega-CD - Sega CD"
+  ]
+ },
+ {
+  "id": "s32x",
+  "name": "32X",
+  "fullName": "Sega 32X",
+  "color": "#1E40AF",
+  "ext": [
+   "32x"
+  ],
+  "also": [],
+  "hints": [
+   "32x",
+   "sega32x"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Sega - 32X"
+  ]
+ },
+ {
+  "id": "pce",
+  "name": "PC Engine",
+  "fullName": "PC Engine / TurboGrafx-16",
+  "color": "#F97316",
+  "ext": [
+   "pce"
+  ],
+  "also": [],
+  "hints": [
+   "pce",
+   "pcengine",
+   "turbografx",
+   "turbografx16",
+   "tg16"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "NEC - PC Engine - TurboGrafx 16"
+  ]
+ },
+ {
+  "id": "ngp",
+  "name": "Neo Geo Pocket",
+  "fullName": "Neo Geo Pocket / Color",
+  "color": "#0EA5E9",
+  "ext": [
+   "ngp",
+   "ngc"
+  ],
+  "also": [],
+  "hints": [
+   "ngp",
+   "ngpc",
+   "neogeopocket",
+   "neogeopocketcolor"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "SNK - Neo Geo Pocket Color",
+   "SNK - Neo Geo Pocket"
+  ]
+ },
+ {
+  "id": "ws",
+  "name": "WonderSwan",
+  "fullName": "WonderSwan / Color",
+  "color": "#14B8A6",
+  "ext": [
+   "ws",
+   "wsc"
+  ],
+  "also": [],
+  "hints": [
+   "ws",
+   "wsc",
+   "wonderswan",
+   "wonderswancolor"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Bandai - WonderSwan Color",
+   "Bandai - WonderSwan"
+  ]
+ },
+ {
+  "id": "a2600",
+  "name": "Atari 2600",
+  "fullName": "Atari 2600",
+  "color": "#B45309",
+  "ext": [
+   "a26"
+  ],
+  "also": [],
+  "hints": [
+   "atari2600",
+   "2600",
+   "vcs"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Atari - 2600"
+  ]
+ },
+ {
+  "id": "a7800",
+  "name": "Atari 7800",
+  "fullName": "Atari 7800",
+  "color": "#D97706",
+  "ext": [
+   "a78"
+  ],
+  "also": [],
+  "hints": [
+   "atari7800",
+   "7800"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Atari - 7800"
+  ]
+ },
+ {
+  "id": "lynx",
+  "name": "Lynx",
+  "fullName": "Atari Lynx (needs BIOS)",
+  "color": "#F59E0B",
+  "ext": [
+   "lnx"
+  ],
+  "also": [],
+  "hints": [
+   "lynx",
+   "atarilynx"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Atari - Lynx"
+  ]
+ },
+ {
+  "id": "arcade",
+  "name": "Arcade",
+  "fullName": "Arcade (FinalBurn Neo romsets)",
+  "color": "#EAB308",
+  "ext": [],
+  "also": [
+   "zip"
+  ],
+  "hints": [
+   "arcade",
+   "fbneo",
+   "fba",
+   "mame",
+   "neogeo",
+   "cps1",
+   "cps2",
+   "cps3"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "FBNeo - Arcade Games"
+  ]
+ },
+ {
+  "id": "ps1",
+  "name": "PS1",
+  "fullName": "PlayStation",
+  "color": "#94A3B8",
+  "ext": [
+   "cue",
+   "chd",
+   "pbp",
+   "m3u",
+   "ccd"
+  ],
+  "also": [
+   "iso",
+   "bin",
+   "img"
+  ],
+  "hints": [
+   "ps1",
+   "psx",
+   "playstation",
+   "ps",
+   "sonyplaystation",
+   "playstation1"
+  ],
+  "builtIn": true,
+  "thumbs": [
+   "Sony - PlayStation"
+  ]
+ },
+ {
+  "id": "n64",
+  "name": "N64",
+  "fullName": "Nintendo 64",
+  "color": "#16A34A",
+  "ext": [
+   "z64",
+   "n64",
+   "v64"
+  ],
+  "also": [],
+  "hints": [
+   "n64",
+   "nintendo64"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Nintendo - Nintendo 64"
+  ]
+ },
+ {
+  "id": "ps2",
+  "name": "PS2",
+  "fullName": "PlayStation 2",
+  "color": "#1D4ED8",
+  "ext": [
+   "zso"
+  ],
+  "also": [
+   "iso",
+   "chd",
+   "cso",
+   "bin",
+   "img",
+   "gz",
+   "mdf",
+   "nrg",
+   "isz"
+  ],
+  "hints": [
+   "ps2",
+   "playstation2",
+   "sonyplaystation2"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Sony - PlayStation 2"
+  ]
+ },
+ {
+  "id": "psp",
+  "name": "PSP",
+  "fullName": "PlayStation Portable",
+  "color": "#475569",
+  "ext": [
+   "cso"
+  ],
+  "also": [
+   "iso",
+   "chd",
+   "pbp"
+  ],
+  "hints": [
+   "psp",
+   "playstationportable"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Sony - PlayStation Portable"
+  ]
+ },
+ {
+  "id": "gcwii",
+  "name": "GameCube / Wii",
+  "fullName": "GameCube / Wii",
+  "color": "#6D28D9",
+  "ext": [
+   "gcm",
+   "gcz",
+   "rvz",
+   "wbfs",
+   "wia",
+   "tgc"
+  ],
+  "also": [
+   "iso",
+   "ciso"
+  ],
+  "hints": [
+   "gc",
+   "gamecube",
+   "ngc",
+   "wii",
+   "nintendogamecube",
+   "nintendowii"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Nintendo - Wii",
+   "Nintendo - GameCube"
+  ]
+ },
+ {
+  "id": "wiiu",
+  "name": "Wii U",
+  "fullName": "Wii U",
+  "color": "#0891B2",
+  "ext": [
+   "wua",
+   "wud",
+   "wux",
+   "rpx",
+   "wuhb"
+  ],
+  "also": [],
+  "hints": [
+   "wiiu",
+   "nintendowiiu"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Nintendo - Wii U"
+  ]
+ },
+ {
+  "id": "n3ds",
+  "name": "3DS",
+  "fullName": "Nintendo 3DS",
+  "color": "#DC2626",
+  "ext": [
+   "3ds",
+   "cci",
+   "cxi",
+   "3dsx",
+   "z3dsx",
+   "zcci",
+   "zcxi"
+  ],
+  "also": [],
+  "hints": [
+   "3ds",
+   "n3ds",
+   "nintendo3ds"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Nintendo - Nintendo 3DS"
+  ]
+ },
+ {
+  "id": "nswitch",
+  "name": "Switch",
+  "fullName": "Nintendo Switch",
+  "color": "#14B8C8",
+  "ext": [
+   "nsp",
+   "xci",
+   "nro"
+  ],
+  "also": [],
+  "hints": [
+   "switch",
+   "nsw",
+   "nintendoswitch"
+  ],
+  "builtIn": false,
+  "thumbs": []
+ },
+ {
+  "id": "xbox",
+  "name": "Xbox",
+  "fullName": "Xbox",
+  "color": "#65A30D",
+  "ext": [
+   "xiso"
+  ],
+  "also": [
+   "iso"
+  ],
+  "hints": [
+   "xbox",
+   "microsoftxbox",
+   "originalxbox"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Microsoft - Xbox"
+  ]
+ },
+ {
+  "id": "xbox360",
+  "name": "Xbox 360",
+  "fullName": "Xbox 360",
+  "color": "#22C55E",
+  "ext": [
+   "xex",
+   "zar"
+  ],
+  "also": [
+   "iso"
+  ],
+  "hints": [
+   "xbox360",
+   "x360",
+   "360",
+   "microsoftxbox360"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Microsoft - Xbox 360"
+  ]
+ },
+ {
+  "id": "ps3",
+  "name": "PS3",
+  "fullName": "PlayStation 3",
+  "color": "#111827",
+  "ext": [
+   "ps3"
+  ],
+  "also": [
+   "iso"
+  ],
+  "hints": [
+   "ps3",
+   "playstation3",
+   "sonyplaystation3"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Sony - PlayStation 3"
+  ]
+ },
+ {
+  "id": "vita",
+  "name": "Vita",
+  "fullName": "PlayStation Vita (installed in Vita3K)",
+  "color": "#3730A3",
+  "ext": [
+   "psvita"
+  ],
+  "also": [],
+  "hints": [
+   "psvita",
+   "vita",
+   "playstationvita"
+  ],
+  "builtIn": false,
+  "thumbs": [
+   "Sony - PlayStation Vita"
+  ]
+ }
+]

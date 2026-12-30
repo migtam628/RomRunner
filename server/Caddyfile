@@ -1,0 +1,16 @@
+# HTTPS in front of RomRunner Server. Caddy fetches and renews the
+# certificate for $DOMAIN by itself.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy romrunner:8686 {
+		# Uploads can be big and slow; don't buffer or time them out.
+		flush_interval -1
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+	request_body {
+		max_size 32GB
+	}
+}

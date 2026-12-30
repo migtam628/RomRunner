@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -93,6 +94,49 @@ void main() {
     final (name, bytes) = await FreeGames(client: client).download(g, onProgress: progress.add);
     expect(name, 'game.gba');
     expect(bytes, rom);
+  });
+
+  test('a download that drops resumes from where it stopped', () async {
+    final rom = List.generate(1000, (i) => i % 251);
+    final ranges = <String?>[];
+    final client = MockClient.streaming((req, _) async {
+      final range = req.headers['range'];
+      ranges.add(range);
+      if (range == null) {
+        // Half the file, then the connection dies.
+        final c = StreamController<List<int>>();
+        c.add(rom.sublist(0, 400));
+        c.addError(const SocketException('connection reset'));
+        c.close();
+        return http.StreamedResponse(c.stream, 200, contentLength: rom.length);
+      }
+      final start = int.parse(RegExp(r'bytes=(\d+)-').firstMatch(range)!.group(1)!);
+      return http.StreamedResponse(Stream.value(rom.sublist(start)), 206,
+          contentLength: rom.length - start, headers: {'content-range': 'bytes $start-999/1000'});
+    });
+    final g = CatalogGame(id: 'x', title: 'X', console: Console.gba, file: 'x.gba', url: 'https://vps.example/x.gba', size: 1000);
+    final (_, bytes) = await FreeGames(client: client).download(g);
+    expect(ranges, [null, 'bytes=400-']);
+    expect(bytes, rom);
+  });
+
+  test('a server that ignores the range restarts the download cleanly', () async {
+    final rom = List.generate(300, (i) => i % 7);
+    var calls = 0;
+    final client = MockClient.streaming((req, _) async {
+      calls++;
+      if (calls == 1) {
+        final c = StreamController<List<int>>();
+        c.add(rom.sublist(0, 100));
+        c.addError(const SocketException('reset'));
+        c.close();
+        return http.StreamedResponse(c.stream, 200, contentLength: rom.length);
+      }
+      return http.StreamedResponse(Stream.value(rom), 200, contentLength: rom.length);
+    });
+    final g = CatalogGame(id: 'x', title: 'X', console: Console.gba, file: 'x.gba', url: 'https://vps.example/x.gba');
+    final (_, bytes) = await FreeGames(client: client).download(g);
+    expect(bytes, rom, reason: 'no duplicated first part');
   });
 
   group('My servers', () {

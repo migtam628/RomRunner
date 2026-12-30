@@ -537,10 +537,10 @@ class _ServerTabState extends State<_ServerTab> with AutomaticKeepAliveClientMix
           Text('Your own game servers', style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
           const SizedBox(height: 8),
           Text(
-            'Download the games you dumped yourself from your computer, NAS or VPS to this device. Add as many '
-            'servers as you like: a web folder listing (nginx, Apache, Caddy, a NAS web share, or '
-            '"python3 -m http.server" in your ROMs folder), or a folder with an index.json made by RomRunner\'s '
-            'make_index.py.',
+            'Download the games you dumped yourself from your computer, NAS or VPS to this device. The easiest '
+            'is RomRunner Server: one small program with a web page to upload and sort your games. Any web '
+            'folder listing works too (nginx, Caddy, a NAS share, "python3 -m http.server"). Add as many '
+            'servers as you like.',
             style: muted,
             textAlign: TextAlign.center,
           ),
@@ -735,7 +735,7 @@ class _ServerDialogState extends State<_ServerDialog> {
               autocorrect: false,
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'Address', hintText: 'http://192.168.1.20:8000/roms/'),
+              decoration: const InputDecoration(labelText: 'Address', hintText: 'http://192.168.1.20:8686/'),
             ),
             const SizedBox(height: 8),
             TextField(

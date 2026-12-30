@@ -321,20 +321,42 @@ class FreeGames {
   /// and bytes to add to the library.
   Future<(String, Uint8List)> download(CatalogGame g, {void Function(double)? onProgress}) async {
     final uri = Uri.parse(g.url);
-    final req = http.Request('GET', _withoutUser(uri))..headers.addAll(_auth(uri));
-    if (g.auth != null) req.headers['authorization'] = g.auth!;
-    final http.StreamedResponse res;
-    try {
-      res = await _client.send(req).timeout(const Duration(seconds: 30));
-    } catch (_) {
-      throw FreeGamesException('Couldn\'t download ${g.title}. Check your connection and try again.');
-    }
-    if (res.statusCode != 200) throw FreeGamesException('Download failed (HTTP ${res.statusCode}).');
-    final total = res.contentLength ?? g.size ?? 0;
     final bytes = BytesBuilder(copy: false);
-    await for (final chunk in res.stream) {
-      bytes.add(chunk);
-      if (total > 0) onProgress?.call((bytes.length / total).clamp(0, 1).toDouble());
+    var total = g.size ?? 0;
+    // A dropped connection (phones switching networks, a sleeping Wi-Fi)
+    // resumes where it stopped when the server supports ranges (RomRunner
+    // Server, nginx, Caddy, python http.server all do).
+    for (var attempt = 0;; attempt++) {
+      final req = http.Request('GET', _withoutUser(uri))..headers.addAll(_auth(uri));
+      if (g.auth != null) req.headers['authorization'] = g.auth!;
+      if (bytes.length > 0) req.headers['range'] = 'bytes=${bytes.length}-';
+      try {
+        final res = await _client.send(req).timeout(const Duration(seconds: 30));
+        if (res.statusCode == 401) throw FreeGamesException('The server wants a login. Check the user name and password.');
+        if (res.statusCode == 206 && bytes.length > 0) {
+          final start = RegExp(r'bytes (\d+)-').firstMatch(res.headers['content-range'] ?? '')?.group(1);
+          if (start != '${bytes.length}') throw const _Restart();
+        } else if (res.statusCode == 200) {
+          if (bytes.length > 0) bytes.clear(); // the server ignored the range: start over
+          total = res.contentLength ?? total;
+        } else {
+          throw FreeGamesException('Download failed (HTTP ${res.statusCode}).');
+        }
+        await for (final chunk in res.stream.timeout(const Duration(seconds: 45))) {
+          bytes.add(chunk);
+          if (total > 0) onProgress?.call((bytes.length / total).clamp(0, 1).toDouble());
+        }
+        if (total > 0 && bytes.length < total) throw const _Restart(keep: true);
+        break;
+      } on FreeGamesException {
+        rethrow;
+      } catch (e) {
+        if (e is _Restart && !e.keep) bytes.clear();
+        if (attempt >= 5) {
+          throw FreeGamesException('Couldn\'t download ${g.title}. Check your connection and try again.');
+        }
+        await Future<void>.delayed(Duration(seconds: 1 << attempt.clamp(0, 4)));
+      }
     }
     var data = bytes.takeBytes();
     var name = g.fileName;
@@ -348,6 +370,11 @@ class FreeGames {
     }
     return (name, data);
   }
+}
+
+class _Restart implements Exception {
+  const _Restart({this.keep = false});
+  final bool keep; // keep what arrived and ask for the rest
 }
 
 /// Human name for an SPDX license id.

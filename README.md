@@ -60,6 +60,7 @@ Every build comes from GitHub Actions; get it from **[Releases](https://github.c
 | Linux | `RomRunner-<ver>-linux-x64.tar.gz` | Extract and run `./romrunner`. Needs GTK 3. Cores included. |
 | iOS | `RomRunner-<ver>-ios-unsigned.ipa` | Sign and install with Sideloadly or AltStore. |
 | Web | `RomRunner-<ver>-web.zip` | Serve the folder over HTTP(S). Needs internet (EmulatorJS loads from its CDN). |
+| RomRunner Server | `RomRunner-Server-<ver>-<linux-amd64, linux-arm64, linux-armv7, macos-arm64, macos-amd64, windows-amd64>` | Host your own game library; see [Your own game server](#your-own-game-server). Also `ghcr.io/migtam628/romrunner-server`. |
 
 `SHA256SUMS.txt` on each release has checksums.
 
@@ -132,7 +133,28 @@ Shared extensions like `.iso` and `.bin` are recognised by looking inside the di
 
 ## Your own game server
 
-Keep your dumps on one machine and download them to any device from **Free games → My servers**.
+Keep your game dumps on one machine (a PC, Mac mini, Raspberry Pi, NAS or VPS) and download any of them to your phone, tablet or Fire TV from **Free games → My servers**, at home or away.
+
+<p align="center">
+  <img src="docs/assets/img/server-web.png" alt="RomRunner Server's web page: games by system with box art" width="720"><br>
+  <sub>RomRunner Server's web page. Drop games on it to upload; they're sorted into system folders.</sub>
+</p>
+
+**[RomRunner Server](server/README.md)** is the easy way: one small program (or a Docker image) with a web page to upload, browse, rename, move and delete games, user accounts, box art, and downloads that resume when the connection drops. RomRunner reads it directly.
+
+```bash
+# Download RomRunner-Server-<ver>-<platform> from Releases, then:
+./romrunner-server -roms /path/to/your/roms        # the first admin password is printed
+
+# or with Docker
+docker run -d -p 8686:8686 -v /path/to/your/roms:/roms -v romrunner-data:/data \
+  -e ROMRUNNER_ADMIN_PASSWORD='something long' ghcr.io/migtam628/romrunner-server
+```
+
+Open `http://<that-machine>:8686`, sign in, and drop games on the page. Then in RomRunner: **Free games → My servers → Add a server**, with the address the page's **Connect the app** button shows and your user name and password. For access from outside your home, the server's [README](server/README.md#away-from-home) sets up HTTPS with Caddy in one command, or use Tailscale/WireGuard.
+
+<details>
+<summary>Or use any web server you already have</summary>
 
 1. Put the games in a folder, ideally in system subfolders (`GBA/`, `PS1/`, `Mega Drive/`…; the same names RomRunner's library understands). Convert multi-file discs (`.cue`/`.bin`) to `.chd` first (`chdman createcd -i game.cue -o game.chd`): a server download is one file.
 2. Make an index, so games show with their titles and systems ([`tool/make_index.py`](tool/make_index.py), standard library only):
@@ -152,6 +174,8 @@ Keep your dumps on one machine and download them to any device from **Free games
    ```
 4. In RomRunner: **Free games → My servers → Add a server**, with the address (`http://192.168.1.20:8000/` or `https://roms.example.com/`) and the username and password if you set one. Add more servers the same way.
 
+</details>
+
 ## Adding games
 
 - **Add ROMs** copies files into RomRunner's library. `.zip` files are unpacked. A lone `.bin` asks which system it belongs to, and a `.cue` sheet keeps its `.bin` tracks together.
@@ -167,7 +191,7 @@ Keep your dumps on one machine and download them to any device from **Free games
 - **Free games** (storefront icon in the library):
   - **Homebrew:** over 100 new games the homebrew community made for NES, Game Boy/Color, GBA, Genesis and DS, from [Homebrew Hub](https://hh.gbdev.io) and open-source projects on GitHub. Only games whose authors released them under an open license (GPL, MIT, zlib, BSD, Creative Commons…) are listed, with the license and source shown on each; tools, tests and fan games on other people's characters are filtered out. One tap downloads a game into the library under its title. The list refreshes itself weekly (`tool/build_catalog.py`, run by `.github/workflows/catalog.yml`), and the app reads the newest list without an update.
   - **itch.io:** links per system to the many more free games shared on itch.io, which download in the browser; add them with Add ROMs.
-  - **My servers:** add as many of your own servers as you like (Mac, NAS, VPS…), each with a name and an optional login, and browse them one at a time or all together. Any web folder listing works (nginx, Apache, Caddy, a NAS web share, `python3 -m http.server`), and a folder with an `index.json` from `tool/make_index.py` shows proper titles and systems. See [Your own game server](#your-own-game-server). In the browser build the server has to allow CORS.
+  - **My servers:** add as many of your own servers as you like (Mac, NAS, VPS…), each with a name and an optional login, and browse them one at a time or all together. [RomRunner Server](server/README.md) works out of the box, with box art; any web folder listing works too (nginx, Apache, Caddy, a NAS web share, `python3 -m http.server`), and a folder with an `index.json` from `tool/make_index.py` shows proper titles and systems. Downloads resume if the connection drops. See [Your own game server](#your-own-game-server). In the browser build the server has to allow CORS.
 - **App icon:** pick one of 12 icons in **Settings → App icon**.
   - **Android, iOS:** changes the launcher / Home Screen icon. On Android the launcher can take a few seconds to update, and some launchers drop a home-screen shortcut, so you may need to add it again.
   - **macOS, Windows, Linux:** changes the Dock, taskbar or window icon while RomRunner is open. The installed app keeps the default icon (Play R) when it isn't running.
@@ -330,7 +354,8 @@ The emulation loop and audio run natively, so a slow UI frame never stutters the
 ### Project layout
 
 ```
-.github/workflows/      ci.yml (checks), release.yml (all platforms → GitHub Release)
+.github/workflows/      ci.yml (checks), release.yml (all platforms → GitHub Release),
+                        server.yml (server tests, Docker image)
 app/                    Flutter app, with runners for all 7 platforms
   lib/models/           systems, games, RetroPad buttons
   lib/services/         library (native/web), game folders, disc sniffing, core download,
@@ -344,6 +369,7 @@ app/                    Flutter app, with runners for all 7 platforms
 packages/romrunner_core/  FFI plugin: the C libretro host
   src/romrunner_core.c    the bridge (one file, rr_* API)
   test/headless.c         headless test harness
+server/                 RomRunner Server (Go, standard library): library, accounts, web page
 tool/fetch_cores.sh     downloads prebuilt cores from the libretro buildbot, per platform
 tool/build_n64.sh       builds RomRunner's own N64 core and puts it where the app looks
 tool/test_bridge.sh     builds the bridge headless and runs a ROM through a core
@@ -382,7 +408,8 @@ Linux needs `clang cmake ninja-build pkg-config libgtk-3-dev`. Test the C bridge
 | Touch controls, pause menu, save states, layout editor | ✅ Tested |
 | N64 analog stick (touch and Android gamepad) | 🧪 New in v0.1.16+ |
 | AI help (Claude) | ✅ Tested · other providers 🧪 new |
-| Free games (homebrew catalog, My server) | 🧪 New |
+| Free games (homebrew catalog, My servers) | 🧪 New |
+| RomRunner Server (self-hosted game library) | 🧪 New: Go tests on every push; try it and report issues |
 | In-app updates | ✅ Android, Fire TV, desktop |
 | iOS | 🧪 Builds unsigned; sideload to try it |
 
@@ -418,4 +445,4 @@ RomRunner is getting its own emulators, written in C from public hardware docume
 
 ## Legal
 
-RomRunner doesn't include any games, BIOS files, keys or firmware. The only games it downloads are the free homebrew in Free games, from Homebrew Hub, whose authors released them under open licenses; My server only downloads from a server you set up. The emulators it installs are open-source projects, downloaded from their own official releases. Use dumps of games and hardware you own. The libretro cores and EmulatorJS are GPL-licensed: personal and sideloaded use is fine, but publishing to an app store requires GPL compliance (source availability), and stores review emulators differently.
+RomRunner doesn't include any games, BIOS files, keys or firmware. The only games it downloads are the free homebrew in Free games, from Homebrew Hub, whose authors released them under open licenses; My servers and RomRunner Server only handle the games you put on your own server. The emulators it installs are open-source projects, downloaded from their own official releases. Use dumps of games and hardware you own. The libretro cores and EmulatorJS are GPL-licensed: personal and sideloaded use is fine, but publishing to an app store requires GPL compliance (source availability), and stores review emulators differently.

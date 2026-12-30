@@ -188,6 +188,7 @@
     <div class="links">
       <a href="#features">Features</a>
       <a href="#free">Free games</a>
+      <a href="#server">Server</a>
       <a href="#ai">AI help</a>
       <a href="#systems">Systems</a>
       <a href="#how">How it works</a>
@@ -294,6 +295,23 @@
         </ul>
       </div>
       <div class="phones"><img src="assets/img/phone-freegames.png" alt="Free games: a grid of homebrew games with download buttons" loading="lazy" style="width:60%"></div>
+    </div>
+    <div class="feature flip" id="server">
+      <div class="copy">
+        <div class="kicker">RomRunner Server · new</div>
+        <h3>Your game library, on your own server</h3>
+        <p>One small program for a PC, Mac, Raspberry Pi, NAS or VPS (or a Docker image). Drop your game dumps on its web page and download any of them to your phone or TV from RomRunner, at home or away.</p>
+        <ul>
+          <li>Upload by drag and drop; games are sorted into system folders for you</li>
+          <li>Browse by system with box art, search, rename, move and delete</li>
+          <li>Accounts for the family: admins manage, players download</li>
+          <li>Downloads resume when the connection drops</li>
+          <li>HTTPS in one command with the included Caddy setup</li>
+        </ul>
+        <p style="margin-top:16px"><code>docker run -p 8686:8686 -v ~/roms:/roms ghcr.io/migtam628/romrunner-server</code></p>
+        <p><a href="https://github.com/migtam628/RomRunner/blob/main/server/README.md">Set it up →</a></p>
+      </div>
+      <div><img src="assets/img/server-web.png" alt="RomRunner Server's web page: games by system with box art and an Upload button" loading="lazy" style="width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.08)"></div>
     </div>
   </div>
 </section>

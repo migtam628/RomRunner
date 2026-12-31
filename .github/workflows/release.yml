@@ -432,6 +432,7 @@ jobs:
       - name: Checksums
         run: |
           cd dist
+          rm -f openbios.bin OPENBIOS-LICENSE.txt   # already inside the apps
           sha256sum -- * > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2

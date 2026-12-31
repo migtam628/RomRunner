@@ -29,6 +29,7 @@ Play your own games on **Android, Fire TV, iOS, macOS, Windows, Linux and the we
 - **RomRunner Server:** host your own game library on a PC, Mac, Raspberry Pi, NAS or VPS and download any game to your phone or TV. Web page for uploads, accounts, box art, Docker image. See [Your own game server](#your-own-game-server).
 - **My servers** replaces the Free games screen: tap the server icon in the library to browse and download from your servers. The free homebrew catalog is turned off for now.
 - **Downloads resume** where they stopped if the connection drops.
+- **RomRunner's own PS1 emulator (experimental):** switch it on in Settings on Android or Linux. Works without a BIOS file, thanks to the free OpenBIOS.
 - **N64 analog stick** on the touch controls and Android gamepads, and **AI help** with your choice of 9 providers.
 
 ## Highlights

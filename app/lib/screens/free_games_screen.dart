@@ -6,9 +6,14 @@ import '../models/game.dart';
 import '../services/free_games.dart';
 import '../services/library.dart';
 
-/// Free Games: homebrew whose authors allow it to be shared, and games from
-/// the player's own server. Downloads go straight into the library.
-/// Pops with true when anything was added.
+/// The homebrew catalog tab is switched off for now; the screen shows only
+/// My servers. Set to true to bring the Homebrew tab back.
+const bool kShowHomebrew = false;
+
+/// Game downloads: games from the player's own servers and, when
+/// [kShowHomebrew] is on, homebrew whose authors allow it to be shared.
+/// Downloads go straight into the library. Pops with true when anything was
+/// added.
 class FreeGamesScreen extends StatefulWidget {
   const FreeGamesScreen({super.key, required this.owned});
 
@@ -64,26 +69,31 @@ class _FreeGamesScreenState extends State<FreeGamesScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) Navigator.of(context).pop(_added);
       },
-      child: DefaultTabController(
-        length: 2,
-        child: Scaffold(
-          appBar: AppBar(
-            title: const Text('Free games'),
-            bottom: const TabBar(tabs: [Tab(text: 'Homebrew'), Tab(text: 'My servers')]),
-          ),
-          body: TabBarView(
-            children: [
-              _CatalogTab(
-                load: ({bool refresh = false}) => _free.catalog(refresh: refresh),
-                owns: _owns,
-                progress: _progress,
-                onDownload: _download,
+      child: kShowHomebrew
+          ? DefaultTabController(
+              length: 2,
+              child: Scaffold(
+                appBar: AppBar(
+                  title: const Text('Free games'),
+                  bottom: const TabBar(tabs: [Tab(text: 'Homebrew'), Tab(text: 'My servers')]),
+                ),
+                body: TabBarView(
+                  children: [
+                    _CatalogTab(
+                      load: ({bool refresh = false}) => _free.catalog(refresh: refresh),
+                      owns: _owns,
+                      progress: _progress,
+                      onDownload: _download,
+                    ),
+                    _ServerTab(free: _free, owns: _owns, progress: _progress, onDownload: _download),
+                  ],
+                ),
               ),
-              _ServerTab(free: _free, owns: _owns, progress: _progress, onDownload: _download),
-            ],
-          ),
-        ),
-      ),
+            )
+          : Scaffold(
+              appBar: AppBar(title: const Text('My servers')),
+              body: _ServerTab(free: _free, owns: _owns, progress: _progress, onDownload: _download),
+            ),
     );
   }
 }

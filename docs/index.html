@@ -187,7 +187,6 @@
     <a class="brand" href="#"><img src="assets/img/logo.svg" alt="">RomRunner</a>
     <div class="links">
       <a href="#features">Features</a>
-      <a href="#free">Free games</a>
       <a href="#server">Server</a>
       <a href="#ai">AI help</a>
       <a href="#systems">Systems</a>
@@ -227,7 +226,7 @@
       <div><b>28</b><span>systems, from NES to Switch</span></div>
       <div><b>7</b><span>platforms from one codebase</span></div>
       <div><b>9</b><span>AI providers for game help</span></div>
-      <div><b>100+</b><span>free homebrew games built in</span></div>
+      <div><b>1</b><span>small server for your whole game library</span></div>
     </div>
 
     <div class="feature">
@@ -271,7 +270,7 @@
         <ul>
           <li>Zips are unpacked; <code>.cue</code> sheets keep their tracks together</li>
           <li>BIOS files are recognised and installed automatically</li>
-          <li>Free games: open-licensed homebrew in one tap, or your own server</li>
+          <li>My servers: download your own games from your server to any device</li>
           <li>In-app updates from GitHub releases, including on Fire TV</li>
         </ul>
       </div>
@@ -282,21 +281,7 @@
 
 <section id="free" style="padding-top:0">
   <div class="wrap">
-    <div class="feature" style="margin-top:0">
-      <div class="copy">
-        <div class="kicker">Free games</div>
-        <h3>Over 100 free homebrew games, one tap away</h3>
-        <p>New games the homebrew community made for NES, Game Boy, GBA, Genesis and DS, from Homebrew Hub and open-source projects on GitHub. Only games whose authors released them under an open license are listed, and each shows its license and source.</p>
-        <ul>
-          <li>Download straight into your library, saved under the game's title</li>
-          <li>The list updates itself every week, no app update needed</li>
-          <li>Links to hundreds more free games on itch.io</li>
-          <li><b>My servers:</b> add your Mac, NAS or VPS and download your own dumps from any device</li>
-        </ul>
-      </div>
-      <div class="phones"><img src="assets/img/phone-freegames.png" alt="Free games: a grid of homebrew games with download buttons" loading="lazy" style="width:60%"></div>
-    </div>
-    <div class="feature flip" id="server">
+    <div class="feature flip" id="server" style="margin-top:0">
       <div class="copy">
         <div class="kicker">RomRunner Server · new</div>
         <h3>Your game library, on your own server</h3>
@@ -384,7 +369,7 @@
     <div class="kicker">FAQ</div>
     <h2>Good to know</h2>
     <details><summary>Does RomRunner come with games?</summary>
-      <p>It doesn't include any commercial games, BIOS files, keys or firmware; use dumps of games and hardware you own. <b>Free games</b> in the library lists 100+ new homebrew games for NES, Game Boy, GBA, Genesis and DS whose authors released them under open licenses (from Homebrew Hub and GitHub), ready to download in one tap. <b>My servers</b> downloads your own dumps from servers you set up (a computer, NAS or VPS; <a href="https://github.com/migtam628/RomRunner#your-own-game-server">how</a>).</p></details>
+      <p>It doesn't include any commercial games, BIOS files, keys or firmware; use dumps of games and hardware you own. <b>My servers</b> downloads your own dumps from servers you set up (a computer, NAS or VPS; <a href="https://github.com/migtam628/RomRunner#your-own-game-server">how</a>).</p></details>
     <details><summary>How do I install it on a Fire TV stick?</summary>
       <p>Turn on <em>Developer options → ADB debugging</em> and <em>Install unknown apps</em>, then <code>adb connect &lt;tv-ip&gt;</code> and <code>adb install -r RomRunner-&lt;version&gt;-android-armv7.apk</code>. Newer 64-bit Fire TV models can use the arm64 APK. After that, RomRunner updates itself from the library screen.</p></details>
     <details><summary>Why does macOS say the app can't be opened?</summary>

@@ -246,7 +246,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
       appBar: AppBar(
         title: const Text('RomRunner', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
         actions: [
-          IconButton(tooltip: 'Free games', onPressed: _openFreeGames, icon: const Icon(Icons.storefront_outlined)),
+          IconButton(
+              tooltip: kShowHomebrew ? 'Free games' : 'My servers',
+              onPressed: _openFreeGames,
+              icon: Icon(kShowHomebrew ? Icons.storefront_outlined : Icons.dns_outlined)),
           IconButton(tooltip: 'Info', onPressed: _showInfo, icon: const Icon(Icons.info_outline_rounded)),
           IconButton(tooltip: 'Settings', onPressed: _openSettings, icon: const Icon(Icons.settings_outlined)),
           if (_library.supportsFolders)
@@ -374,8 +377,8 @@ class _EmptyState extends StatelessWidget {
                 if (onFreeGames != null)
                   OutlinedButton.icon(
                     onPressed: onFreeGames,
-                    icon: const Icon(Icons.storefront_outlined),
-                    label: const Text('Free games'),
+                    icon: Icon(kShowHomebrew ? Icons.storefront_outlined : Icons.dns_outlined),
+                    label: Text(kShowHomebrew ? 'Free games' : 'My servers'),
                   ),
               ],
             ),

@@ -6,8 +6,10 @@ name: Free games catalog
 # without a release.
 
 on:
-  schedule:
-    - cron: '17 6 * * 1'
+  # Weekly rebuild paused while the Homebrew tab is off in the app
+  # (kShowHomebrew in free_games_screen.dart). Run it by hand if needed.
+  # schedule:
+  #   - cron: '17 6 * * 1'
   workflow_dispatch:
 
 permissions:

@@ -165,7 +165,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   secondary: const Icon(Icons.science_outlined),
                   title: const Text('RomRunner PS1 emulator (experimental)'),
                   subtitle: const Text('Plays .cue, .bin and .iso games with RomRunner\'s own emulator instead of '
-                      'PCSX-ReARMed. Needs a PS1 BIOS file. Memory card saves are shared; save states are not.'),
+                      'PCSX-ReARMed. Early: some games may not run. Memory card saves are shared; save states are not.'),
                   value: _ownPs1!,
                   onChanged: _setOwnPs1,
                 ),

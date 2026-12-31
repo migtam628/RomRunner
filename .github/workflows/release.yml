@@ -65,9 +65,29 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Building $name (build $GITHUB_RUN_NUMBER)"
 
+  openbios:
+    # The free PS1 BIOS the app ships for RomRunner's own PS1 core. A release
+    # goes out without it if it doesn't build.
+    name: OpenBIOS
+    needs: version
+    runs-on: ubuntu-24.04   # 26.04 has no MIPS compiler
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gcc-mipsel-linux-gnu g++-mipsel-linux-gnu
+          tool/build_openbios.sh bios
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ps1-bios
+          path: bios/*
+          if-no-files-found: error
+
   android:
     name: Android + Fire TV
-    needs: version
+    needs: [version, openbios]
+    if: ${{ !cancelled() && needs.version.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -80,6 +100,11 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: ps1-bios
+          path: app/assets/bios
       - name: Fetch libretro cores
         run: tool/fetch_cores.sh android
       - name: Build RomRunner N64 and PS1
@@ -134,7 +159,8 @@ jobs:
 
   linux:
     name: Linux
-    needs: version
+    needs: [version, openbios]
+    if: ${{ !cancelled() && needs.version.result == 'success' }}
     # Pinned: binaries built on a newer Ubuntu need a newer glibc to run.
     runs-on: ubuntu-24.04
     steps:
@@ -143,6 +169,11 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q clang cmake ninja-build pkg-config libgtk-3-dev
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: ps1-bios
+          path: app/assets/bios
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}

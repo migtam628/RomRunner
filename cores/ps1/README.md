@@ -22,18 +22,18 @@ The machine is one plain struct (`src/ps1.h`), so save states are a single copy.
 
 ## BIOS
 
-Games need a BIOS. The core looks in the system folder for a console BIOS dump (`scph5501.bin`, `scph1001.bin`, `scph7001.bin` and others) or `openbios.bin`, the free BIOS written from scratch by the pcsx-redux project (MIT). Without either, it answers the BIOS console-output calls itself, which is enough for test programs but not for games.
+Games need a BIOS. The core looks in the system folder for a console BIOS dump (`scph5501.bin`, `scph1001.bin`, `scph7001.bin` and others) or `openbios.bin`, the free BIOS written from scratch by the pcsx-redux project (MIT); release builds of the app carry OpenBIOS (`tool/build_openbios.sh`). Without either, it answers the BIOS console-output calls itself, which is enough for test programs but not for games.
 
 Not supported yet: `.chd`, `.pbp` and `.m3u` images, changing discs, a second memory card, and rumble.
 
 ## Test programs
 
-CI runs JaCzekanski's [ps1-tests](https://github.com/JaCzekanski/ps1-tests) (MIT) twice on every push: without a BIOS and booted through OpenBIOS (built in CI from [pcsx-redux/nugget](https://github.com/pcsx-redux/nugget)). Each program prints `pass` / `fail` per check; any check listed in `test/suite_baseline.txt` or `test/suite_baseline_openbios.txt` that stops passing fails CI.
+CI runs JaCzekanski's [ps1-tests](https://github.com/JaCzekanski/ps1-tests) (MIT) twice on every push: without a BIOS and booted through OpenBIOS (built in CI from [pcsx-redux/nugget](https://github.com/pcsx-redux/nugget)). CI also makes a small disc image and boots it through OpenBIOS: CD drive, file system, SYSTEM.CNF and program. Each program prints `pass` / `fail` per check; any check listed in `test/suite_baseline.txt` or `test/suite_baseline_openbios.txt` that stops passing fails CI.
 
 | | Checks passing |
 |---|---|
 | No BIOS | 53 of 60 |
-| OpenBIOS | 53 of 62 |
+| OpenBIOS | 68 of 75 |
 
 Drawing tests are judged by their reference VRAM picture (from the test sources, `--refs`): the displayed area must match exactly. Rules worked out against those references are noted in `src/raster.c` (fill rule, interpolation rounding, line stepping, the X-flip offset, CLUT cache reloads). One test has a known unmatched area: `gpu/lines` never sets one vertex colour, so that segment shows the console's stack contents (skipped, see `IGNORE` in `test/suites.py`). The video decoder's pictures are compared within one step of 31 per channel: its transform is a step or two in 255 away from the console's on some pixels.
 

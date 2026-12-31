@@ -21,7 +21,7 @@ static retro_input_state_t input_cb;
 /* BIOS images tried in the system folder, most compatible first. */
 static const char *const bios_names[] = {
     "scph5501.bin", "scph1001.bin", "scph7001.bin", "scph7003.bin", "scph5500.bin", "scph5502.bin",
-    "scph7502.bin", "scph101.bin", "psxonpsp660.bin", "ps1_rom.bin", "openbios.bin", NULL,
+    "scph7502.bin", "scph101.bin", "psxonpsp660.bin", "ps1_rom.bin", "openbios.bin", "romrunner_openbios.bin", NULL,
 };
 
 RETRO_API unsigned retro_api_version(void) { return RETRO_API_VERSION; }

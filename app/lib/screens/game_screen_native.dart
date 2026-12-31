@@ -87,6 +87,19 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
     _boot();
   }
 
+  /// RomRunner's own PS1 core needs a BIOS: release builds carry the free
+  /// OpenBIOS, used when the system folder has none from a console.
+  Future<void> _installOpenBios(String system) async {
+    try {
+      final data = await rootBundle.load('assets/bios/openbios.bin');
+      final f = File('$system/romrunner_openbios.bin');
+      if (f.existsSync() && f.lengthSync() == data.lengthInBytes) return;
+      await f.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
+    } catch (_) {
+      // Not in this build: the core asks for a BIOS file instead.
+    }
+  }
+
   Future<void> _boot() async {
     try {
       final paths = await AppPaths.get();
@@ -104,6 +117,8 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
           'Run tool/fetch_cores.sh for this platform and rebuild.',
         );
       }
+      if (!mounted) return;
+      if (widget.core == Console.ps1.inHouse) await _installOpenBios(paths.system);
       if (!mounted) return;
       _core.setDirectories(system: paths.system, saves: paths.saves);
       // iOS forbids JIT, so the PS1 core must use its interpreter there.

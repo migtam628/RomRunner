@@ -1,0 +1,1 @@
+Release builds put `openbios.bin` here (tool/build_openbios.sh): OpenBIOS, the free PS1 BIOS from the pcsx-redux project, under the MIT licence. RomRunner's own PS1 core uses it when the system folder has no BIOS from a console.

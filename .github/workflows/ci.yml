@@ -149,7 +149,7 @@ jobs:
 
   ps1-suites:
     name: PS1 test programs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # 26.04 has no MIPS compiler for OpenBIOS
     steps:
       - uses: actions/checkout@v5
       - name: Build the core's runner

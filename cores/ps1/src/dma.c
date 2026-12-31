@@ -1,17 +1,13 @@
 /* DMA controller: 7 channels (0 MDEC in, 1 MDEC out, 2 GPU, 3 CD-ROM,
- * 4 SPU, 5 PIO, 6 ordering-table clear). Transfers complete at once when
- * started; DICR raises IRQ3 per channel.
+ * 4 SPU, 5 PIO, 6 ordering-table clear). GPU, CD-ROM and table transfers
+ * complete at once when started; the MDEC channels move words as the
+ * decoder asks for them, and SPU transfers report back after the time they
+ * take. DICR raises IRQ3 per channel.
  *
  * CHCR: bit 0 direction (1 = from RAM), bit 1 step backwards, bits 9-10
  * sync mode (0 all at once, 1 blocks, 2 linked list), bit 24 busy, bit 28
  * start (sync mode 0). */
 #include "ps1.h"
-
-uint32_t cdrom_dma_word(PS1 *p);
-void spu_dma_write(PS1 *p, uint32_t v);
-uint32_t spu_dma_read(PS1 *p);
-void mdec_dma_in(PS1 *p, uint32_t v);
-uint32_t mdec_dma_out(PS1 *p);
 
 static void update_dicr_irq(PS1 *p) {
   uint32_t d = p->dma.dicr;
@@ -51,6 +47,8 @@ static uint32_t word_to_ram(PS1 *p, int n) {
 }
 
 static void run(PS1 *p, int n) {
+  p->dma.left[n] = 0;
+  p->dma.busy[n] = 0;
   DmaChannel *c = &p->dma.ch[n];
   uint32_t chcr = c->chcr;
   uint32_t sync = (chcr >> 9) & 3;
@@ -97,19 +95,62 @@ static void run(PS1 *p, int n) {
   } else {
     uint32_t bs = c->bcr & 0xFFFF, blocks = c->bcr >> 16;
     if (bs == 0) bs = 0x10000;
+    if (blocks == 0) blocks = 0x10000;
     words = bs * blocks;
+  }
+  if (n <= 1) {   /* paced by the decoder: dma_tick moves the words */
+    p->dma.left[n] = words;
+    p->dma.addr[n] = addr;
+    c->chcr &= ~0x10000000u;
+    dma_tick(p, 0);
+    return;
   }
   for (uint32_t i = 0; i < words; i++) {
     if (from_ram) word_from_ram(p, n, ram_rd(p, addr));
     else ram_wr(p, addr, word_to_ram(p, n));
     addr += (uint32_t)step;
   }
-  p->cpu.cycles += words;
   if (sync == 1) {
     c->madr = addr & 0xFFFFFF;
     c->bcr &= 0xFFFF;   /* block count runs down to 0 */
   }
+  if (n == 4) {         /* sound memory is slow; the CPU runs on meanwhile */
+    c->chcr &= ~0x10000000u;
+    p->dma.busy[n] = (int32_t)words * 16;
+    return;
+  }
+  p->cpu.cycles += words;
   finish(p, n);
+}
+
+/* Moves what the MDEC can take or give, and ends transfers whose time is up. */
+void dma_tick(PS1 *p, int32_t cycles) {
+  Dma *d = &p->dma;
+  if (d->busy[4]) {
+    d->busy[4] -= cycles;
+    if (d->busy[4] <= 0) { d->busy[4] = 0; finish(p, 4); }
+  }
+  bool moved = d->left[0] || d->left[1];
+  while (moved) {
+    moved = false;
+    for (int n = 0; n < 2; n++) {
+      DmaChannel *c = &d->ch[n];
+      if (!d->left[n]) continue;
+      while (d->left[n] && (n == 0 ? mdec_wants(p) : mdec_has(p))) {
+        if (n == 0) mdec_dma_in(p, ram_rd(p, d->addr[n]));
+        else ram_wr(p, d->addr[n], mdec_dma_out(p));
+        d->addr[n] += (c->chcr & 2) ? (uint32_t)-4 : 4u;
+        d->left[n]--;
+        moved = true;
+      }
+      if (((c->chcr >> 9) & 3) == 1) {
+        uint32_t bs = c->bcr & 0xFFFF;
+        c->madr = d->addr[n] & 0xFFFFFF;
+        if (bs) c->bcr = bs | ((d->left[n] + bs - 1) / bs) << 16;
+      }
+      if (!d->left[n]) finish(p, n);
+    }
+  }
 }
 
 uint32_t dma_read(PS1 *p, uint32_t off) {
@@ -135,7 +176,11 @@ void dma_write(PS1 *p, uint32_t off, uint32_t v) {
     }
     bool enabled = p->dma.dpcr & (8u << (ch * 4));
     uint32_t sync = (c->chcr >> 9) & 3;
-    bool start = (c->chcr & 0x01000000u) && (sync != 0 || (c->chcr & 0x10000000u));
+    /* Mode 0 starts on its trigger bit, or when the device asks (the SPU
+     * in a DMA mode, the CD drive with data waiting). */
+    bool asked = (ch == 4 && spu_wants_dma(p)) || (ch == 3 && (cdrom_read(p, 0, 1) & 0x40));
+    bool start = (c->chcr & 0x01000000u) && (sync != 0 || (c->chcr & 0x10000000u) || asked);
+    if (reg == 8 && !(c->chcr & 0x01000000u)) p->dma.left[ch] = 0, p->dma.busy[ch] = 0;   /* stopped */
     if (reg == 8 && start && enabled) run(p, (int)ch);
     return;
   }

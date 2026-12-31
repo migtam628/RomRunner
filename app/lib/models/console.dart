@@ -210,6 +210,7 @@ enum Console {
     also: ['iso', 'bin', 'img'],
     core: 'pcsx_rearmed',
     ejsCore: 'psx',
+    inHouse: 'romrunner_ps1',
     color: Color(0xFF94A3B8),
     face: [PadButton('□', Pad.y), PadButton('△', Pad.x), PadButton('✕', Pad.b), PadButton('○', Pad.a)],
     shoulders: [PadButton('L1', Pad.l), PadButton('R1', Pad.r), PadButton('L2', Pad.l2), PadButton('R2', Pad.r2)],
@@ -376,6 +377,11 @@ enum Console {
 
   /// Whether this build can offer RomRunner's own core for the system.
   bool get hasInHouse => !kIsWeb && inHouse.isNotEmpty;
+
+  /// Whether RomRunner's own core reads this file's format. Its PS1 core
+  /// plays plain disc images; .chd, .pbp and .m3u stay with PCSX-ReARMed.
+  bool inHousePlays(String path) =>
+      this != Console.ps1 || const ['cue', 'iso', 'bin', 'img'].contains(path.split('.').last.toLowerCase());
 
   /// Whether this build opens the system in another app.
   bool get launchesExternally => !kIsWeb && external && core.isEmpty;

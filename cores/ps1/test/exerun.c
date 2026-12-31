@@ -1,6 +1,7 @@
-/* Runs a PS-EXE (test programs, homebrew) and reports what it printed.
+/* Runs a PS-EXE (test programs, homebrew), or boots a disc image through a
+ * BIOS, and reports what it printed.
  *
- *   exerun <program.exe> <frames> [bios.bin] [screenshot.ppm]
+ *   exerun <program.exe | disc.cue> <frames> [bios.bin] [screenshot.ppm]
  *
  * Without a BIOS image the core answers console-output BIOS calls itself.
  * Prints the tty output, then "frames N, pc X". */
@@ -33,7 +34,8 @@ int main(int argc, char **argv) {
   uint8_t *bios = argc > 3 && strcmp(argv[3], "-") ? read_file(argv[3], &bios_size) : NULL;
 
   PS1 *p = (PS1 *)calloc(1, sizeof(PS1));
-  if (!ps1_load_exe(p, exe, exe_size)) { fprintf(stderr, "not a PS-EXE\n"); return 2; }
+  if (!ps1_load_exe(p, exe, exe_size) && !(p->disc = disc_open(argv[1]))) { fprintf(stderr, "not a PS-EXE or a disc image\n"); return 2; }
+  memset(p->pad[0].stick, 0x80, 4);
   if (bios && !ps1_load_bios(p, bios, bios_size)) { fprintf(stderr, "BIOS must be 512 KB\n"); return 2; }
   p->pad[0].connected = true;
   ps1_reset(p);
@@ -77,6 +79,7 @@ int main(int argc, char **argv) {
       fclose(f);
     }
   }
+  disc_close(p->disc);
   free(p);
   free(exe);
   free(bios);

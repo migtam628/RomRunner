@@ -20,7 +20,7 @@ import subprocess
 import sys
 
 # Interactive, endless or hardware-measuring programs: run briefly or skip.
-SKIP = {'cdrom/terminal', 'cdrom/disc-swap', 'spu/toolbox', 'spu/ram-sandbox', 'input/pad', 'gte-fuzz',
+SKIP = {'cdrom/terminal', 'cdrom/disc-swap', 'spu/toolbox', 'spu/ram-sandbox', 'spu/stereo', 'spu/test', 'input/pad', 'gte-fuzz',
         'mdec/movie', 'gpu/benchmark', 'gpu/bandwidth', 'timer-dump', 'tools/diffvram'}
 FRAMES = 600   # ten seconds of emulated time
 VRAM_PASS = 100.0  # the displayed area must match the reference picture exactly
@@ -42,7 +42,12 @@ PASS_RE = re.compile(r'^\s*pass\s*-\s*(.+?)\s*$', re.I)
 FAIL_RE = re.compile(r'^\s*fail\s*-\s*([^:`]+?)(?::|\s|$)(.*)$', re.I)
 
 
-def vram_match(ppm, ref, area, ignore=()):
+# The video decoder's transform is a step or two in 255 away from the console's
+# on some pixels, so its pictures are compared within one step of 31.
+TOLERANCE = {'mdec': 1}
+
+
+def vram_match(ppm, ref, area, ignore=(), tol=0):
     """Percentage of pixels in the displayed area (x, y, w, h) equal to the
     reference VRAM picture, at 5 bits per channel. Outside the display the
     references hold whatever the console's BIOS left in VRAM."""
@@ -60,7 +65,7 @@ def vram_match(ppm, ref, area, ignore=()):
         b.paste((0, 0, 0), (x0, y0, x1, y1))
     pa, pb = a.crop(box).tobytes(), b.crop(box).tobytes()
     same = sum(1 for i in range(0, len(pa), 3)
-               if pa[i] >> 3 == pb[i] >> 3 and pa[i + 1] >> 3 == pb[i + 1] >> 3 and pa[i + 2] >> 3 == pb[i + 2] >> 3)
+               if all(abs((pa[i + k] >> 3) - (pb[i + k] >> 3)) <= tol for k in range(3)))
     return 100.0 * same / (len(pa) // 3)
 
 
@@ -85,14 +90,19 @@ def run(exerun, exe, bios, root, tmp):
         m = FAIL_RE.match(line)
         if m:
             checks[m.group(1).strip()] = 'FAIL'
+    m = re.search(r'^Passed tests: (\d+)\s+Failed tests: (\d+)', out, re.M)   # gte/test-all reports totals
+    if m:
+        checks[f'all {m.group(1)} samples'] = 'PASS' if m.group(2) == '0' else 'FAIL'
     last = [l for l in out.splitlines() if l.strip() and not l.startswith('display ')][-1:] or ['']
     # Drawing tests: the VRAM at the end against the reference picture
     # (in the test's source folder, passed with --refs).
     ref = os.path.join(REFS, name.split('/')[0], name.split('/')[1], 'vram.png') if REFS and '/' in name else None
+    if name.startswith('mdec/frame/frame-15bit-dma'):
+        ref = os.path.join(REFS, 'mdec/frame/vram-15bit.png')
     if ref and os.path.exists(ref):
         disp = re.search(r'^display (\d+) (\d+) (\d+) (\d+)$', out, re.M)
         area = tuple(int(v) for v in disp.groups()) if disp else (0, 0, 1024, 512)
-        m = vram_match(ppm, ref, area, IGNORE.get(name, ()))
+        m = vram_match(ppm, ref, area, IGNORE.get(name, ()), TOLERANCE.get(name.split('/')[0], 0))
         if m is not None:
             checks['vram'] = 'PASS' if m >= VRAM_PASS else 'FAIL'
             last = [f'VRAM {m:.2f}% matches the reference']

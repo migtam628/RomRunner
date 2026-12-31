@@ -376,7 +376,7 @@ packages/romrunner_core/  FFI plugin: the C libretro host
   test/headless.c         headless test harness
 server/                 RomRunner Server (Go, standard library): library, accounts, web page
 tool/fetch_cores.sh     downloads prebuilt cores from the libretro buildbot, per platform
-tool/build_n64.sh       builds RomRunner's own N64 core and puts it where the app looks
+tool/build_core.sh      builds RomRunner's own N64 or PS1 core and puts it where the app looks
 tool/test_bridge.sh     builds the bridge headless and runs a ROM through a core
 tool/android_signing.sh creates the Android release key and stores it in repo secrets
 docs/                   the website (GitHub Pages) and the README's images
@@ -409,7 +409,7 @@ Linux needs `clang cmake ninja-build pkg-config libgtk-3-dev`. Test the C bridge
 | N64 | ✅ Tested (Majora's Mask, Ocarina of Time). The built-in RomRunner N64 core is 🧪 experimental |
 | 3DS (through Azahar) | ✅ Tested |
 | PS2, PSP, GameCube/Wii, Wii U, Switch, Xbox, Xbox 360, PS3, Vita | 🚧 In development: launching works in tests, but real-device play still has issues |
-| In-house PS1 core | 🚧 In development (not in the app yet; PS1 plays through PCSX-ReARMed) |
+| In-house PS1 core | 🚧 In development: an experimental switch in Settings on Android and Linux; PS1 plays through PCSX-ReARMed by default |
 | Touch controls, pause menu, save states, layout editor | ✅ Tested |
 | N64 analog stick (touch and Android gamepad) | 🧪 New in v0.1.16+ |
 | AI help (Claude) | ✅ Tested · other providers 🧪 new |
@@ -434,8 +434,8 @@ Linux needs `clang cmake ninja-build pkg-config libgtk-3-dev`. Test the C bridge
 
 RomRunner is getting its own emulators, written in C from public hardware documentation with no code from other emulators. Each one plugs into the same bridge as the libretro cores, and each is tested on every push. The libretro core for a system stays as the fallback until the in-house one is ready.
 
-- **N64** (`cores/n64/`): stages 1 and 2 of 5 are done (main processor, memory, boot without a BIOS, video, controllers, EEPROM, save states, the RSP), and stage 3, the RDP graphics chip in software, has its first pass. 238 of 323 community hardware test cartridges pass, and krom's N64NICCC 3D demo renders correctly. Releases ship it on Android, iOS, macOS, Windows and Linux as an experimental choice for N64 (`tool/build_n64.sh <platform>` builds it locally). See [cores/n64/README.md](cores/n64/README.md).
-- **PS1** (`cores/ps1/`): stages 1 and 2 of 5 (CPU, memory, DMA, timers, controller, and the GPU rasteriser). All 11 drawing tests in JaCzekanski's ps1-tests match the console's VRAM pixel for pixel; 53 checks pass when booted through OpenBIOS, the free BIOS CI builds from pcsx-redux. See [cores/ps1/README.md](cores/ps1/README.md).
+- **N64** (`cores/n64/`): stages 1 and 2 of 5 are done (main processor, memory, boot without a BIOS, video, controllers, EEPROM, save states, the RSP), and stage 3, the RDP graphics chip in software, has its first pass. 238 of 323 community hardware test cartridges pass, and krom's N64NICCC 3D demo renders correctly. Releases ship it on Android, iOS, macOS, Windows and Linux as an experimental choice for N64 (`tool/build_core.sh n64 <platform>` builds it locally). See [cores/n64/README.md](cores/n64/README.md).
+- **PS1** (`cores/ps1/`): stages 1 to 3 of 5 are done (CPU, memory, DMA, timers, the GPU rasteriser and the GTE geometry chip), and stage 4 (CD drive, sound, memory card, video decoder) has its first pass. All 11 drawing tests in JaCzekanski's ps1-tests match the console's VRAM pixel for pixel, and all 1,150 geometry samples match. Android and Linux builds ship it as an experimental switch in Settings. See [cores/ps1/README.md](cores/ps1/README.md).
 
 ### Roadmap
 

@@ -11,11 +11,6 @@
  */
 #include "ps1.h"
 
-uint32_t cdrom_read(PS1 *p, uint32_t off);
-void cdrom_write(PS1 *p, uint32_t off, uint32_t v);
-uint32_t mdec_read(PS1 *p, uint32_t off);
-void mdec_write(PS1 *p, uint32_t off, uint32_t v);
-
 void irq_raise(PS1 *p, uint32_t bits) { p->i_stat |= bits; }
 
 static uint32_t io_read(PS1 *p, uint32_t pa, int size) {
@@ -30,15 +25,15 @@ static uint32_t io_read(PS1 *p, uint32_t pa, int size) {
     return v >> ((pa & 3) * 8);
   }
   if (off >= 0x100 && off < 0x130) return timer_read(p, off - 0x100);
-  if (off >= 0x800 && off < 0x804) return cdrom_read(p, off - 0x800);
+  if (off >= 0x800 && off < 0x804) return cdrom_read(p, off - 0x800, size);
   if (off == 0x810) return gpu_read(p);
   if (off == 0x814) return gpu_stat(p);
   if (off == 0x820 || off == 0x824) return mdec_read(p, off - 0x820);
   if (off >= 0xC00 && off < 0x1000) {   /* SPU: 16-bit registers */
     uint32_t i = (off - 0xC00) >> 1;
-    uint32_t v = p->spu_regs[i] & 0xFFFF;
-    if (size == 4) v |= (p->spu_regs[i + 1] & 0xFFFF) << 16;
-    return v;
+    uint32_t v = spu_read(p, i);
+    if (size == 4) v |= spu_read(p, i + 1) << 16;
+    return size == 1 ? v >> ((pa & 1) * 8) : v;
   }
   return 0;
 }
@@ -63,8 +58,8 @@ static void io_write(PS1 *p, uint32_t pa, int size, uint32_t v) {
   if (off == 0x820 || off == 0x824) { mdec_write(p, off - 0x820, v); return; }
   if (off >= 0xC00 && off < 0x1000) {
     uint32_t i = (off - 0xC00) >> 1;
-    p->spu_regs[i] = v & 0xFFFF;
-    if (size == 4 && i + 1 < sizeof p->spu_regs / sizeof p->spu_regs[0]) p->spu_regs[i + 1] = v >> 16;
+    spu_write(p, i, v & 0xFFFF);
+    if (size == 4) spu_write(p, i + 1, v >> 16);
     return;
   }
   /* 0x1F802000+: expansion 2, handled by the caller */

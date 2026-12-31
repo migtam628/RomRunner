@@ -133,7 +133,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Future<void> _play(Game game) async {
     final c = game.console;
-    if (c.hasInHouse && (await ExternalSupport.instance.current(c))?.id == ExternalSupport.builtIn) {
+    if (c.hasInHouse && c.inHousePlays(game.path ?? '') && (await ExternalSupport.instance.current(c))?.id == ExternalSupport.builtIn) {
       if (!mounted) return;
       await Navigator.of(context).push(MaterialPageRoute(builder: (_) => GameScreen(game: game, core: c.inHouse)));
       return;

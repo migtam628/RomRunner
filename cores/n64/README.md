@@ -9,7 +9,7 @@ make          # build/romrunner_n64_libretro.so (.dylib on macOS)
 make test     # CPU and system tests
 ```
 
-CMake builds it for Windows (MSVC), Android (NDK), iOS and universal macOS; `tool/build_n64.sh <platform>` runs that and copies the library where the app finds it.
+CMake builds it for Windows (MSVC), Android (NDK), iOS and universal macOS; `tool/build_core.sh n64 <platform>` runs that and copies the library where the app finds it.
 
 ## Status
 

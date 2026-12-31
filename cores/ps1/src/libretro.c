@@ -9,6 +9,7 @@
 
 static PS1 *g_p;
 static uint8_t *g_bios, *g_exe;
+static bool g_pal;
 static uint32_t g_frame[640 * 576];
 
 static retro_environment_t env_cb;
@@ -28,9 +29,9 @@ RETRO_API unsigned retro_api_version(void) { return RETRO_API_VERSION; }
 RETRO_API void retro_get_system_info(struct retro_system_info *info) {
   memset(info, 0, sizeof *info);
   info->library_name = "RomRunner PS1";
-  info->library_version = "0.1";
-  info->valid_extensions = "exe|psexe|psx";
-  info->need_fullpath = false;
+  info->library_version = "0.2";
+  info->valid_extensions = "cue|iso|img|bin|exe|psexe|psx";
+  info->need_fullpath = true;   /* discs are read as they play */
 }
 
 RETRO_API void retro_get_system_av_info(struct retro_system_av_info *info) {
@@ -79,23 +80,54 @@ static uint8_t *load_bios(void) {
   return NULL;
 }
 
+/* A PS-EXE program, or NULL if the file isn't one. */
+static uint8_t *load_exe(const char *path, size_t *size) {
+  FILE *f = fopen(path, "rb");
+  if (!f) return NULL;
+  char magic[8];
+  uint8_t *d = NULL;
+  if (fread(magic, 1, 8, f) == 8 && !memcmp(magic, "PS-X EXE", 8) && !fseek(f, 0, SEEK_END)) {
+    long n = ftell(f);
+    if (n >= 0x800 && n <= 0x200800) {
+      rewind(f);
+      d = (uint8_t *)malloc((size_t)n);
+      if (d) *size = fread(d, 1, (size_t)n, f);
+    }
+  }
+  fclose(f);
+  return d;
+}
+
+static void message(const char *text) {
+  struct retro_message m = {text, 300};
+  if (env_cb) env_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &m);
+}
+
 RETRO_API bool retro_load_game(const struct retro_game_info *game) {
-  if (!game || !game->data) return false;
+  if (!game || !game->path) return false;
   enum retro_pixel_format fmt = RETRO_PIXEL_FORMAT_XRGB8888;
   if (env_cb) env_cb(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt);
   g_p = (PS1 *)calloc(1, sizeof(PS1));
   if (!g_p) return false;
-  g_exe = (uint8_t *)malloc(game->size);
-  if (!g_exe) { free(g_p); g_p = NULL; return false; }
-  memcpy(g_exe, game->data, game->size);
-  if (!ps1_load_exe(g_p, g_exe, game->size)) {
-    free(g_exe); free(g_p);
-    g_exe = NULL; g_p = NULL;
-    return false;
-  }
   g_bios = load_bios();
   if (g_bios) ps1_load_bios(g_p, g_bios, BIOS_SIZE);
+  size_t exe_size = 0;
+  g_exe = load_exe(game->path, &exe_size);
+  if (g_exe) {
+    ps1_load_exe(g_p, g_exe, exe_size);
+  } else {
+    g_p->disc = disc_open(game->path);
+    if (!g_p->disc || !g_bios) {   /* a disc needs a BIOS to start it */
+      message(g_p->disc ? "PS1 games need a BIOS file in the system folder" : "This disc image can't be read");
+      retro_unload_game();
+      return false;
+    }
+    g_p->pal = disc_region(g_p->disc) == 'E';
+  }
+  g_pal = g_p->pal;
   g_p->pad[0].connected = true;
+  for (int i = 0; i < 2; i++) memset(g_p->pad[i].stick, 0x80, 4);
+  card_format(g_p->card[0]);
   ps1_reset(g_p);
   return true;
 }
@@ -106,6 +138,7 @@ RETRO_API bool retro_load_game_special(unsigned type, const struct retro_game_in
 }
 
 RETRO_API void retro_unload_game(void) {
+  if (g_p) disc_close(g_p->disc);
   free(g_p); free(g_bios); free(g_exe);
   g_p = NULL; g_bios = NULL; g_exe = NULL;
 }
@@ -132,6 +165,10 @@ static void read_input(void) {
     for (size_t i = 0; i < sizeof map / sizeof map[0]; i++)
       if (input_cb(port, RETRO_DEVICE_JOYPAD, 0, map[i].id)) b |= map[i].bit;
     g_p->pad[port].buttons = b;
+    static const uint8_t which[4][2] = {{RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X}, {RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y},
+                                        {RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_X}, {RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_Y}};
+    for (int i = 0; i < 4; i++)
+      g_p->pad[port].stick[i] = (uint8_t)((input_cb(port, RETRO_DEVICE_ANALOG, which[i][0], which[i][1]) >> 8) + 128);
   }
 }
 
@@ -142,25 +179,46 @@ RETRO_API void retro_run(void) {
   uint32_t w = 0, h = 0;
   gpu_render(g_p, g_frame, 640, 576, &w, &h);
   if (video_cb) video_cb(g_frame, w, h, (size_t)w * 4);
-  /* Silence until the SPU (stage 4): 735 stereo frames per video frame. */
-  static int16_t silence[2 * 900];
-  if (audio_batch_cb) audio_batch_cb(silence, g_p->pal ? 886 : 744);
+  if (audio_batch_cb && g_p->audio_len) audio_batch_cb(&g_p->audio[0][0], g_p->audio_len);
+  if (g_p->pal != g_pal) {   /* the game switched between 50 and 60 Hz */
+    g_pal = g_p->pal;
+    struct retro_system_av_info av;
+    retro_get_system_av_info(&av);
+    if (env_cb) env_cb(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &av);
+  }
 }
 
-/* Save states: the whole machine is one struct; pointers at its end are left out. */
-RETRO_API size_t retro_serialize_size(void) { return offsetof(PS1, bios); }
+/* Save states: a tag, then the whole machine as one struct (pointers and
+ * memory cards at its end are left out). The tag keeps states made by
+ * another core or an older layout from loading as garbage. */
+#define STATE_SIZE offsetof(PS1, bios)
+static void state_tag(uint8_t t[16]) {
+  memset(t, 0, 16);
+  memcpy(t, "RRPS1", 5);
+  wr32le(t + 8, (uint32_t)STATE_SIZE);
+}
+RETRO_API size_t retro_serialize_size(void) { return 16 + STATE_SIZE; }
 RETRO_API bool retro_serialize(void *data, size_t size) {
-  if (!g_p || size < offsetof(PS1, bios)) return false;
-  memcpy(data, g_p, offsetof(PS1, bios));
+  if (!g_p || size < 16 + STATE_SIZE) return false;
+  state_tag((uint8_t *)data);
+  memcpy((uint8_t *)data + 16, g_p, STATE_SIZE);
   return true;
 }
 RETRO_API bool retro_unserialize(const void *data, size_t size) {
-  if (!g_p || size < offsetof(PS1, bios)) return false;
-  memcpy(g_p, data, offsetof(PS1, bios));
+  uint8_t tag[16];
+  state_tag(tag);
+  if (!g_p || size < 16 + STATE_SIZE || memcmp(data, tag, 16)) return false;
+  memcpy(g_p, (const uint8_t *)data + 16, STATE_SIZE);
   return true;
 }
 
 RETRO_API void retro_cheat_reset(void) {}
 RETRO_API void retro_cheat_set(unsigned index, bool enabled, const char *code) { (void)index; (void)enabled; (void)code; }
-RETRO_API void *retro_get_memory_data(unsigned id) { return (g_p && id == RETRO_MEMORY_SYSTEM_RAM) ? g_p->ram : NULL; }
-RETRO_API size_t retro_get_memory_size(unsigned id) { return (g_p && id == RETRO_MEMORY_SYSTEM_RAM) ? RAM_SIZE : 0; }
+RETRO_API void *retro_get_memory_data(unsigned id) {
+  if (g_p && id == RETRO_MEMORY_SAVE_RAM) return g_p->card[0];   /* memory card, slot 1 */
+  return (g_p && id == RETRO_MEMORY_SYSTEM_RAM) ? g_p->ram : NULL;
+}
+RETRO_API size_t retro_get_memory_size(unsigned id) {
+  if (g_p && id == RETRO_MEMORY_SAVE_RAM) return CARD_SIZE;
+  return (g_p && id == RETRO_MEMORY_SYSTEM_RAM) ? RAM_SIZE : 0;
+}

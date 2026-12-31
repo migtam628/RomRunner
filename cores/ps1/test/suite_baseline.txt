@@ -5,6 +5,8 @@ cpu/code-in-io: testCodeInRam
 cpu/code-in-io: testCodeInSPU
 cpu/cop: testCop0Disabled
 cpu/cop: testCop0Enabled
+dma/dpcr: testSPUDMARead
+dma/dpcr: writeToSPURAM
 dma/otc-test: testOtcBigTransfer
 dma/otc-test: testOtcControlBitsAfterTransfer
 dma/otc-test: testOtcControlBitsAfterTransferWithChopping
@@ -37,3 +39,16 @@ gpu/transparency: vram
 gpu/triangle: vram
 gpu/uv-interpolation: vram
 gpu/vram-to-vram-overlap: vram
+gte/test-all: all 1150 samples
+mdec/4bit: vram
+mdec/8bit: vram
+mdec/frame/frame-15bit-dma: vram
+spu/memory-transfer: testControlBitsAreCopiedToStatusRegister
+spu/memory-transfer: testDMAReadFromSpuRam
+spu/memory-transfer: testDMAReadTiming
+spu/memory-transfer: testDMAReadToRamSyncMode0
+spu/memory-transfer: testDMAWriteTiming
+spu/memory-transfer: testDMAWriteToRamSyncMode0
+spu/memory-transfer: testDMAWriteToSpuRam
+spu/memory-transfer: testDtcRegister
+spu/memory-transfer: testManualWriteToSpuRam

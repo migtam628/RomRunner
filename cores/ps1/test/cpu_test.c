@@ -211,7 +211,7 @@ int main(void) {
   CHECK("cop2 disabled: CE = 2", (R(26) >> 28) & 3, 2);
 
   fresh();
-  PROG(LUI(1, 0x4000), MTC0(1, 12), NOP, LUI(2, 0x1234), MTC2(2, 9), NOP, MFC2(3, 9), NOP, ADDU(4, 3, 0));
+  PROG(LUI(1, 0x4000), MTC0(1, 12), NOP, LUI(2, 0x1234), MTC2(2, 24), NOP, MFC2(3, 24), NOP, ADDU(4, 3, 0));
   steps(9);
   CHECK("cop2 enabled: register round trip", R(4), 0x12340000);
 

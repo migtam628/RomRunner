@@ -446,7 +446,29 @@ done:
   c->gpr[0] = 0;
 }
 
+/* Ordinary code in RAM with no interrupt waiting skips the checks cpu_step
+ * makes for BIOS entry points, sideloading, faults and interrupts. */
 void cpu_run(PS1 *p, uint32_t cycles) {
-  uint64_t end = p->cpu.cycles + cycles;
-  while (p->cpu.cycles < end) cpu_step(p);
+  Cpu *c = &p->cpu;
+  uint64_t end = c->cycles + cycles;
+  while (c->cycles < end) {
+    uint32_t pc = c->pc, pa = pc & 0x1FFFFFFFu;
+    bool plain = pa - 0x100u < 0x00800000u - 0x100u && !(pc & 3) && ((0x31u >> (pc >> 29)) & 1) && !(p->i_stat & p->i_mask) &&
+                 !(c->cop0[C0_CAUSE] & 0x700u) && !p->exe_pending;
+    if (!plain) { cpu_step(p); continue; }
+    c->pend_reg = c->load_reg;
+    c->pend_val = c->load_val;
+    c->load_reg = 0;
+    c->write_reg = 0;
+    c->cur_pc = pc;
+    c->cur_delay = c->in_delay;
+    c->in_delay = false;
+    c->branch_taken = c->branch_taken && c->cur_delay;
+    c->cycles += 1;
+    c->pc = c->next_pc;
+    c->next_pc += 4;
+    execute(p, rd32le(p->ram + (pa & (RAM_SIZE - 1))));
+    if (c->pend_reg && c->pend_reg != c->write_reg) c->gpr[c->pend_reg] = c->pend_val;
+    c->gpr[0] = 0;
+  }
 }

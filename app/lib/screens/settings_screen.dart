@@ -27,6 +27,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   List<String> _folders = const [];
   Map<Console, EmulatorChoice?> _chosen = const {};
 
+  /// RomRunner's own PS1 core: null when this build doesn't ship it.
+  bool? _ownPs1;
+
   /// Set when games were added, so the library refreshes on return.
   bool _changed = false;
 
@@ -80,6 +83,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
       } catch (_) {}
     }
     if (mounted) setState(() => _chosen = map);
+    if (await _ext.hasBuiltIn(Console.ps1)) {
+      final on = (await _ext.current(Console.ps1))?.id == ExternalSupport.builtIn;
+      if (mounted) setState(() => _ownPs1 = on);
+    }
+  }
+
+  Future<void> _setOwnPs1(bool on) async {
+    await _ext.choose(
+        Console.ps1, on ? ExternalSupport.builtInChoice(Console.ps1) : const EmulatorChoice('libretro', 'PCSX-ReARMed'));
+    if (mounted) setState(() => _ownPs1 = on);
   }
 
   Future<void> _pickFor(Console c) async {
@@ -144,6 +157,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
               ),
             ),
+            if (_ownPs1 != null) ...[
+              const SizedBox(height: 12),
+              Card(
+                margin: EdgeInsets.zero,
+                child: SwitchListTile(
+                  secondary: const Icon(Icons.science_outlined),
+                  title: const Text('RomRunner PS1 emulator (experimental)'),
+                  subtitle: const Text('Plays .cue, .bin and .iso games with RomRunner\'s own emulator instead of '
+                      'PCSX-ReARMed. Needs a PS1 BIOS file. Memory card saves are shared; save states are not.'),
+                  value: _ownPs1!,
+                  onChanged: _setOwnPs1,
+                ),
+              ),
+            ],
             if (!kIsWeb) ...[
               const SizedBox(height: 28),
               const UpdatesSection(),

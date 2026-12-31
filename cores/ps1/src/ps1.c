@@ -36,6 +36,14 @@ void ps1_reset(PS1 *p) {
   p->ram_size = 0x00000B88;
   cpu_reset(p);
   gpu_reset(p);
+  cd_reset(p);
+  spu_reset(p);
+  mdec_reset(p);
+  p->sio.card_new[0] = p->sio.card_new[1] = true;
+  for (int i = 0; i < 2; i++) {
+    p->pad[i].analog = p->pad[i].config = false;
+    if (!(p->card[i][0] == 'M' && p->card[i][1] == 'C')) card_format(p->card[i]);
+  }
   for (int i = 0; i < 3; i++) p->tmr[i].mode = 0x400;
   if (exe) {
     if (bios) p->exe_pending = true;
@@ -90,10 +98,22 @@ void ps1_tty_putc(PS1 *p, char ch) {
   if (getenv("RRPS1_TTY")) fputc(ch, stderr);
 }
 
+/* Everything that runs beside the CPU. */
+void ps1_tick(PS1 *p, uint32_t cycles) {
+  timers_tick(p, cycles);
+  sio_tick(p);
+  cd_tick(p, (int32_t)cycles);
+  spu_tick(p, cycles);
+  mdec_tick(p, (int32_t)cycles);
+  dma_tick(p, (int32_t)cycles);
+}
+
 /* One frame, ending just before vblank starts: by then the game has
  * finished drawing the picture it wants shown, and the next call raises
  * the vblank interrupt on its first line. */
 void ps1_run_frame(PS1 *p) {
+  p->audio_len = 0;
+  if (p->bios || p->gpu.pal) p->pal = p->gpu.pal;   /* the game sets the video standard */
   uint32_t lines = p->pal ? PAL_LINES : NTSC_LINES;
   uint32_t per_line = p->pal ? PAL_LINE : NTSC_LINE;
   Gpu *g = &p->gpu;
@@ -116,12 +136,15 @@ void ps1_run_frame(PS1 *p) {
     p->in_vblank = vblank;
     /* The line in slices so timers, SIO /ACK and DMA land close to when
      * they should. */
-    for (uint32_t done = 0; done < per_line; done += 128) {
-      uint32_t slice = per_line - done < 128 ? per_line - done : 128;
+    while (p->line_cycles < per_line) {
+      uint32_t left = per_line - p->line_cycles, slice = left < 128 ? left : 128;
+      uint64_t from = p->cpu.cycles;
       cpu_run(p, slice);
-      timers_tick(p, slice);
-      sio_tick(p);
+      uint32_t took = (uint32_t)(p->cpu.cycles - from);   /* a DMA can run past the slice */
+      ps1_tick(p, took);
+      p->line_cycles += took;
     }
+    p->line_cycles -= per_line;
     timers_hblank(p);
     p->line = (l + 1) % lines;
   } while (p->line != vis_end && ++guard < lines);

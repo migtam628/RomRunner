@@ -188,11 +188,21 @@ jobs:
           python3 cores/ps1/test/suites.py --exerun cores/ps1/build/exerun --tests ps1-tests --refs ps1-tests-src \
             --bios openbios.bin --baseline cores/ps1/test/suite_baseline_openbios.txt \
             --summary "$GITHUB_STEP_SUMMARY" --update-baseline-to openbios_baseline.txt
-      - uses: actions/upload-artifact@v6
+      - name: Boot a disc through OpenBIOS
+        # The whole start-up path: BIOS, CD drive, ISO 9660, SYSTEM.CNF, program.
         if: steps.openbios.outcome == 'success'
+        run: |
+          python3 cores/ps1/test/make_disc.py ps1-tests/gte/test-all/test-all.exe boot.cue
+          RRPS1_TTY=1 cores/ps1/build/exerun boot.cue 3000 openbios.bin boot.ppm > boot.txt 2>&1 || true
+          tail -c 6000 boot.txt
+          grep -q "Passed tests: 1150" boot.txt
+      - uses: actions/upload-artifact@v6
+        if: always() && steps.openbios.outcome == 'success'
         with:
           name: openbios
           path: |
+            boot.txt
+            boot.ppm
             openbios.bin
             openbios_baseline.txt
 

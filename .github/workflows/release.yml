@@ -384,7 +384,7 @@ jobs:
             | Linux | `-linux-x64.tar.gz` | Extract, run `./romrunner`. Needs GTK 3. Cores included. |
             | iOS | `-ios-unsigned.ipa` | Sign and install with Sideloadly or AltStore. |
             | Web | `-web.zip` | Serve the folder over HTTP(S); games need internet for EmulatorJS. |
-            | RomRunner Server | `RomRunner-Server-*` | Host your own game library; download games to your phone from **Free games → My servers**. Also `docker pull ghcr.io/migtam628/romrunner-server`. See the README. |
+            | RomRunner Server | `RomRunner-Server-*` | Host your own game library; download games to your phone from **My servers** (the server icon in the library). Also `docker pull ghcr.io/migtam628/romrunner-server`. See the README. |
 
             Bring your own ROMs, disc images and BIOS files.
             Switch games open in a Switch emulator you install separately (Eden, Citron or Ryujinx); see the README.

@@ -6,7 +6,7 @@ Host your own game library and download any game to your phone, tablet or TV fro
 
 - **One small program** (about 3 MB, no dependencies) for Linux, macOS, Windows, a Raspberry Pi, a NAS or a VPS. Docker image too.
 - **Web page** to upload games by drag and drop, browse by system with box art, search, rename, move to another system, and delete (deleted games go to a `.trash` folder, not gone).
-- **Works with RomRunner out of the box:** add the server under **Free games → My servers** and your library shows up in the app. Tap a game to download it into your library.
+- **Works with RomRunner out of the box:** add the server under **My servers** (the server icon in RomRunner's library) and your games show up in the app. Tap a game to download it into your library.
 - **Downloads resume** when the connection drops (phone switching from Wi-Fi to mobile data, a tunnel, a sleeping router).
 - **Accounts:** admins upload and organise; players browse and download. Passwords are stored as salted PBKDF2 hashes; sign-in attempts are rate-limited.
 - **Sorts games like the app does:** by folder name (`GBA/`, `PS1/`, `Mega Drive/`…) and file extension, so a `.bin` in `Genesis/` is a cartridge and a `.chd` in `PS1/` is a disc.
@@ -74,8 +74,8 @@ Games go in `/var/lib/romrunner/roms`. To use another folder, `sudo systemctl ed
 
 ## Connect RomRunner
 
-1. In RomRunner, open **Free games** (the storefront icon in the library).
-2. Go to **My servers** and tap **Add**.
+1. In RomRunner, tap the **server icon** at the top of the library to open **My servers**. (Versions before 0.1.21: the storefront icon, then the **My servers** tab.)
+2. Tap **Add**.
 3. Enter the server's address (for example `http://192.168.1.20:8686/` or `https://games.example.com/`), your user name and password.
 
 The web page's **Connect the app** button shows the address to use. RomRunner lists the games for systems it plays on that device, with box art and sizes; tap one to download it into the library.

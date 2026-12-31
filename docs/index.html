@@ -200,7 +200,7 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow"><b id="ver">New</b> AI help with your choice of 9 providers</span>
+      <span class="eyebrow"><b id="ver">New</b> RomRunner Server: your game library on your own server</span>
       <h1>Your games.<br><span class="grad">Every screen.</span></h1>
       <p class="lead">RomRunner keeps one library of the games you own and plays them on your phone, your TV, your computer and in the browser, with touch controls, save states and an AI guide for when you're stuck.</p>
       <div class="cta">
@@ -210,7 +210,7 @@
         </a>
         <a class="btn btn-ghost" href="#download">All platforms</a>
       </div>
-      <div class="cta-note" id="cta-note">Free. Bring your own game dumps.</div>
+      <div class="cta-note" id="cta-note">Free: no ads, no account. Bring your own game dumps.</div>
       <div class="platforms">
         <span class="chip">Android</span><span class="chip">Fire TV</span><span class="chip">iOS</span><span class="chip">macOS</span>
         <span class="chip">Windows</span><span class="chip">Linux</span><span class="chip">Web</span>
@@ -391,6 +391,7 @@
       <a href="https://github.com/migtam628/RomRunner/releases">Releases</a> ·
       <a href="https://github.com/migtam628/RomRunner#readme">Documentation</a>
     </div>
+    <div><b>Developed by Mig Tam</b> · free for everyone</div>
     <div class="small">Screenshots show RomRunner's interface with original stand-in game art.</div>
   </div>
 </footer>
@@ -468,7 +469,7 @@
     if (release?.tag) {
       document.getElementById('ver').textContent = release.tag;
       const d = release.published ? new Date(release.published).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-      document.getElementById('cta-note').textContent = `${release.tag}${d ? ' · ' + d : ''} · Free. Bring your own game dumps.`;
+      document.getElementById('cta-note').textContent = `${release.tag}${d ? ' · ' + d : ''} · Free: no ads, no account. Bring your own game dumps.`;
       document.getElementById('release-line').innerHTML =
         `Latest: <a href="${RELEASES}">${release.tag}</a>${d ? ', ' + d : ''}. Checksums are in <code>SHA256SUMS.txt</code>.`;
     }

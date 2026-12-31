@@ -18,11 +18,18 @@
   <a href="#how-it-works">How it works</a>
 </p>
 
-Play your own games on **Android, Fire TV, iOS, macOS, Windows, Linux and the web** from one library. RomRunner plays 17 systems itself through [libretro](https://www.libretro.com/) cores. For 11 more (PS2, PS3, Switch, GameCube/Wii, Xbox and others), it opens games in a dedicated emulator, and on desktop and Android it can download that emulator for you.
+Play your own games on **Android, Fire TV, iOS, macOS, Windows, Linux and the web** from one library. **RomRunner is free:** no price, no ads, no account, no tracking. RomRunner plays 17 systems itself through [libretro](https://www.libretro.com/) cores. For 11 more (PS2, PS3, Switch, GameCube/Wii, Xbox and others), it opens games in a dedicated emulator, and on desktop and Android it can download that emulator for you.
 
 <p align="center">
   <img src="docs/assets/img/hero.png" alt="The RomRunner library on desktop, and a game with touch controls on a phone" width="900">
 </p>
+
+## What's new
+
+- **RomRunner Server:** host your own game library on a PC, Mac, Raspberry Pi, NAS or VPS and download any game to your phone or TV. Web page for uploads, accounts, box art, Docker image. See [Your own game server](#your-own-game-server).
+- **My servers** replaces the Free games screen: tap the server icon in the library to browse and download from your servers. The free homebrew catalog is turned off for now.
+- **Downloads resume** where they stopped if the connection drops.
+- **N64 analog stick** on the touch controls and Android gamepads, and **AI help** with your choice of 9 providers.
 
 ## Highlights
 
@@ -445,3 +452,7 @@ RomRunner is getting its own emulators, written in C from public hardware docume
 ## Legal
 
 RomRunner doesn't include any games, BIOS files, keys or firmware. My servers and RomRunner Server only handle the games you put on your own server. The emulators it installs are open-source projects, downloaded from their own official releases. Use dumps of games and hardware you own. The libretro cores and EmulatorJS are GPL-licensed: personal and sideloaded use is fine, but publishing to an app store requires GPL compliance (source availability), and stores review emulators differently.
+
+---
+
+<p align="center"><b>Developed by Mig Tam</b> · RomRunner is free for everyone.</p>
